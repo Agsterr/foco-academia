@@ -23,6 +23,7 @@ import 'package:foco_academia_mobile/screens/home_workouts_screen.dart';
 import 'package:foco_academia_mobile/screens/my_programs_screen.dart';
 import 'package:foco_academia_mobile/screens/premium_screen.dart';
 import 'package:foco_academia_mobile/screens/profile_screen.dart';
+import 'package:foco_academia_mobile/screens/program_editor_screen.dart';
 import 'package:foco_academia_mobile/screens/weight_screen.dart';
 import 'package:foco_academia_mobile/screens/invite_screen.dart';
 import 'package:foco_academia_mobile/screens/login_screen.dart';
@@ -462,6 +463,22 @@ void main() {
         await _settle(t);
       },
     );
+
+    // Montar a própria ficha: escolher exercício com a miniatura do movimento e ver o boneco em ação.
+    await _shot(tester, '15_escolher_exercicio', const ProgramEditorScreen(), interact: (t) async {
+      await t.tap(find.byWidgetPredicate((w) => w.key.toString().contains('add-exercise-')).first);
+      await _settle(t);
+    });
+    await _shot(tester, '16_movimento_exercicio', const ProgramEditorScreen(), interact: (t) async {
+      await t.tap(find.byWidgetPredicate((w) => w.key.toString().contains('add-exercise-')).first);
+      await _settle(t);
+      await t.enterText(find.byKey(const Key('exercise-search')), 'Remada baixa');
+      await t.pump();
+      await t.tap(find.byTooltip('Ver o movimento').first);
+      for (var i = 0; i < 4; i++) {
+        await t.pump(const Duration(milliseconds: 250));
+      }
+    });
 
     AuthService.instance.token = null;
     await _shot(tester, '09_login', const LoginScreen());

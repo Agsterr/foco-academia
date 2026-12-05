@@ -10,6 +10,7 @@ import '../services/calorie_estimator.dart';
 import '../services/calories_service.dart';
 import '../services/workout_service.dart';
 import '../widgets/exercise_media_view.dart';
+import '../widgets/gym_movement.dart';
 import 'login_screen.dart';
 import '../core/ui/error_text.dart';
 
@@ -480,6 +481,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                       mediaType: exercise.mediaType,
                       name: exercise.name,
                     ),
+                    // Sem foto ou vídeo do instrutor, mostra o boneco fazendo o movimento.
+                    if ((exercise.videoUrl ?? '').isEmpty || exercise.mediaType == 'NONE')
+                      GymMovementCard(name: exercise.name, color: AppTheme.glowOf(gradient)),
                     if (exercise.variationNotes != null && exercise.variationNotes!.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Container(
