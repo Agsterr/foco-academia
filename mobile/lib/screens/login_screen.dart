@@ -159,7 +159,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou ou entre com o Google.',
+                            AuthService.googleEnabled
+                                ? 'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou ou entre com o Google.'
+                                : 'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou.',
                             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
                           ),
                           const SizedBox(height: 18),

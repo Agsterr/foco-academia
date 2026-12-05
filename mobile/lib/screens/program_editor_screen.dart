@@ -4,6 +4,7 @@ import '../core/ui/insets.dart';
 import '../data/exercise_library.dart';
 import '../services/auth_service.dart';
 import '../services/workout_service.dart';
+import '../widgets/gym_movement.dart';
 import 'premium_screen.dart';
 
 /// Montagem de ficha própria: dias da semana, exercícios da biblioteca (ou digitados), séries e repetições.
@@ -203,7 +204,10 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
       child: Row(
         children: [
           Expanded(
-            child: Text(e.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+            child: InkWell(
+              onTap: () => showMovementSheet(context, name: e.name, description: e.description),
+              child: Text(e.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+            ),
           ),
           SizedBox(
             width: 52,
@@ -327,10 +331,17 @@ class _ExercisePickerState extends State<_ExercisePicker> {
                     ),
                   for (final e in _results)
                     ListTile(
+                      key: Key('lib-${e.name}'),
+                      leading: GymMovementThumb(name: e.name),
                       title: Text(e.name),
                       subtitle: Text(
                         '${muscleLabels[e.muscle] ?? e.muscle} · ${e.sets}×${e.reps}',
                         style: const TextStyle(fontSize: 12),
+                      ),
+                      trailing: IconButton(
+                        tooltip: 'Ver o movimento',
+                        icon: const Icon(Icons.play_circle_outline_rounded),
+                        onPressed: () => showMovementSheet(context, name: e.name, description: e.description),
                       ),
                       onTap: () => Navigator.pop(
                         context,
