@@ -73,6 +73,13 @@ public class ApiControllers {
         return authService.login(request);
     }
 
+    @PostMapping("/auth/google")
+    public AuthResponse loginWithGoogle(@Valid @RequestBody GoogleLoginRequest request,
+                                        jakarta.servlet.http.HttpServletRequest httpRequest) {
+        loginRateLimiter.check(httpRequest);
+        return authService.loginWithGoogle(request);
+    }
+
     @PostMapping("/auth/refresh")
     public TokenRefreshResponse refresh(
             @RequestHeader(value = "Authorization", required = false) String authorization

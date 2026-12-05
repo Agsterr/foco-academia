@@ -147,14 +147,14 @@ jobs:
         working-directory: mobile
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --dart-define=GOOGLE_SERVER_CLIENT_ID=${{ vars.GOOGLE_SERVER_CLIENT_ID }}
 
       - name: Build AAB (Google Play)
         run: |
           set -euo pipefail
           bash scripts/prepare-play-manifest.sh
           cd mobile
-          flutter build appbundle --release --dart-define=PLAY_STORE=true
+          flutter build appbundle --release --dart-define=PLAY_STORE=true --dart-define=GOOGLE_SERVER_CLIENT_ID=${{ vars.GOOGLE_SERVER_CLIENT_ID }}
           cd ..
           git checkout -- mobile/android/app/src/main/AndroidManifest.xml
 

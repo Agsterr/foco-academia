@@ -85,6 +85,25 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  Future<void> _submitGoogle() async {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final entered = await AuthService.instance.loginWithGoogle();
+      if (!mounted || !entered) return; // fechou a janela do Google: fica na tela
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => appHome()),
+      );
+    } catch (e) {
+      if (mounted) setState(() => _error = _friendlyError(e));
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
   /// Convite que chegou sem o link abrir o app (ex.: copiou o código da mensagem).
   Future<void> _enterInviteCode() async {
     final code = await showDialog<String>(context: context, builder: (_) => const InviteCodeDialog());
@@ -140,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou.',
+                            'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou ou entre com o Google.',
                             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
                           ),
                           const SizedBox(height: 18),
@@ -223,6 +242,27 @@ class _LoginScreenState extends State<LoginScreen> {
                             icon: Icons.login_rounded,
                             label: 'Entrar',
                           ),
+                          if (AuthService.googleEnabled) ...[
+                            const SizedBox(height: 16),
+                            Row(
+                              children: [
+                                const Expanded(child: Divider()),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Text('ou', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
+                                ),
+                                const Expanded(child: Divider()),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            OutlinedButton.icon(
+                              key: const Key('login-google'),
+                              onPressed: _loading ? null : _submitGoogle,
+                              icon: const _GoogleG(),
+                              label: const Text('Entrar com o Google'),
+                              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+                            ),
+                          ],
                           const SizedBox(height: 16),
                           OutlinedButton.icon(
                             key: const Key('open-register'),
@@ -269,6 +309,25 @@ class _LoginScreenState extends State<LoginScreen> {
         ],
       ),
       ),
+    );
+  }
+}
+
+/// "G" colorido do Google, desenhado em código (sem depender de imagem).
+class _GoogleG extends StatelessWidget {
+  const _GoogleG();
+
+  @override
+  Widget build(BuildContext context) {
+    return ShaderMask(
+      shaderCallback: (bounds) => const LinearGradient(
+        begin: Alignment.topRight,
+        end: Alignment.bottomLeft,
+        colors: [Color(0xFFEA4335), Color(0xFFFBBC05), Color(0xFF34A853), Color(0xFF4285F4)],
+        stops: [0.15, 0.4, 0.65, 0.9],
+      ).createShader(bounds),
+      blendMode: BlendMode.srcIn,
+      child: const Text('G', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1)),
     );
   }
 }

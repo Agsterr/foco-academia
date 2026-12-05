@@ -1,5 +1,6 @@
 package br.com.focodev.academia.service;
 
+import br.com.focodev.academia.auth.GoogleIdTokenVerifier;
 import br.com.focodev.academia.domain.Academy;
 import br.com.focodev.academia.domain.AppClientType;
 import br.com.focodev.academia.domain.User;
@@ -34,6 +35,7 @@ public class AuthService {
     private final DeviceService deviceService;
     private final TenantService tenantService;
     private final br.com.focodev.academia.billing.BillingService billingService;
+    private final GoogleIdTokenVerifier googleVerifier;
 
     @Value("${app.jwt.refresh-grace-days:30}")
     private long refreshGraceDays;
@@ -81,6 +83,37 @@ public class AuthService {
         User user = userRepository.findByEmailWithAcademy(request.email().trim().toLowerCase())
                 .orElseThrow(() -> new ApiException("Credenciais inválidas"));
 
+        return finishLogin(user, request.academySlug(), request.deviceId(), request.deviceLabel(),
+                request.appClient(), request.appVersion());
+    }
+
+    /**
+     * Entrar com a conta Google. A conta é a mesma do e-mail: quem já tem cadastro com esse e-mail
+     * (aluno, instrutor, gestor) entra nela; quem não tem vira aluno avulso, com o teste grátis.
+     */
+    @Transactional
+    public AuthResponse loginWithGoogle(GoogleLoginRequest request) {
+        GoogleIdTokenVerifier.GoogleIdentity identity = googleVerifier.verify(request.idToken());
+        User user = userRepository.findByEmailWithAcademy(identity.email()).orElse(null);
+        if (user != null && user.getRole() == UserRole.ADMIN) {
+            throw new ApiException("Administrador da plataforma entra só com e-mail e senha.");
+        }
+        if (user == null) {
+            user = new User();
+            user.setEmail(identity.email());
+            // Conta criada pelo Google não tem senha: o hash é de um valor aleatório que ninguém conhece.
+            user.setPasswordHash(passwordEncoder.encode(UUID.randomUUID().toString()));
+            user.setName(identity.name().isBlank() ? identity.email().substring(0, identity.email().indexOf('@')) : identity.name().trim());
+            user.setRole(UserRole.ALUNO);
+            user.setLastLoginAt(Instant.now());
+            user = userRepository.save(user);
+            billingService.startTrial(user);
+        }
+        return finishLogin(user, null, request.deviceId(), request.deviceLabel(), request.appClient(), request.appVersion());
+    }
+
+    private AuthResponse finishLogin(User user, String academySlug, String deviceId, String deviceLabel,
+                                     AppClientType appClient, String appVersion) {
         if (!user.isActive()) {
             throw new ApiException("Conta desativada");
         }
@@ -90,15 +123,15 @@ public class AuthService {
         boolean academyOwner = user.getAcademy() != null
                 && (user.getRole() == UserRole.GESTOR
                     || (user.getAcademy().getOwner() != null && user.getAcademy().getOwner().getId().equals(user.getId())));
-        boolean slugBlank = request.academySlug() == null || request.academySlug().isBlank();
+        boolean slugBlank = academySlug == null || academySlug.isBlank();
         if (academyOwner && slugBlank) {
             tenantService.requireActiveAcademy(user);
         } else if (independentStudent) {
-            if (request.academySlug() != null && !request.academySlug().isBlank()) {
+            if (academySlug != null && !academySlug.isBlank()) {
                 throw new ApiException("Sua conta não é vinculada a uma academia. Deixe o código da academia em branco.");
             }
         } else if (user.getRole() == UserRole.ADMIN) {
-            if (request.academySlug() != null && !request.academySlug().isBlank()) {
+            if (academySlug != null && !academySlug.isBlank()) {
                 throw new ApiException("Administrador da plataforma não usa código de academia");
             }
         } else if (slugBlank && user.getAcademy() != null) {
@@ -108,16 +141,16 @@ public class AuthService {
             if (slugBlank) {
                 throw new ApiException("Código da academia é obrigatório");
             }
-            Academy academy = tenantService.requireActiveAcademyBySlug(request.academySlug());
+            Academy academy = tenantService.requireActiveAcademyBySlug(academySlug);
             tenantService.requireUserBelongsToAcademy(user, academy);
         }
 
         deviceService.registerDevice(
                 user,
-                request.deviceId(),
-                request.deviceLabel(),
-                request.appClient(),
-                request.appVersion()
+                deviceId,
+                deviceLabel,
+                appClient,
+                appVersion
         );
 
         user.setLastLoginAt(Instant.now());

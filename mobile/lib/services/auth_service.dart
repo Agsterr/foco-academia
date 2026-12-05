@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
@@ -67,6 +68,28 @@ class AuthService {
     'API_URL',
     defaultValue: 'https://academia.focodev.com.br',
   );
+
+  /// ID de cliente OAuth (tipo "Aplicativo da Web") do Google Cloud. Não é segredo; vem do build
+  /// (`--dart-define=GOOGLE_SERVER_CLIENT_ID=...`). Vazio = o botão "Entrar com o Google" some.
+  static const googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+  static bool get googleEnabled => googleServerClientId.isNotEmpty;
+
+  static const _googleKey = 'login_google';
+
+  /// Pede o token de identidade ao Google. [silent] só reaproveita uma conta já escolhida antes.
+  /// Substituível nos testes. Devolve null se a pessoa cancelou.
+  Future<String?> Function({required bool silent}) googleIdTokenProvider = _googleIdToken;
+
+  static final GoogleSignIn _googleSignIn = GoogleSignIn(
+    scopes: const ['email'],
+    serverClientId: googleServerClientId.isEmpty ? null : googleServerClientId,
+  );
+
+  static Future<String?> _googleIdToken({required bool silent}) async {
+    final account = silent ? await _googleSignIn.signInSilently() : await _googleSignIn.signIn();
+    if (account == null) return null;
+    return (await account.authentication).idToken;
+  }
 
   String? token;
   String? academySlug;
@@ -310,6 +333,14 @@ class AuthService {
 
   /// Entra de novo com o login lembrado, sem o aluno digitar nada.
   Future<bool> reloginWithSavedCredentials() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_googleKey) ?? false) {
+      try {
+        return await loginWithGoogle(silent: true);
+      } catch (_) {
+        return false;
+      }
+    }
     final saved = await savedCredentials();
     // Código da academia vazio = aluno avulso (conta criada no app).
     if (saved == null || saved.password.isEmpty) return false;
@@ -392,6 +423,7 @@ class AuthService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('academy_slug', slug);
     await OnlineAuthGate.instance.markOnlineAuthSuccess();
+    await prefs.remove(_googleKey);
     if (remember) {
       await _rememberCredentials(email, password);
     } else {
@@ -421,6 +453,38 @@ class AuthService {
     await _startSession(jsonDecode(response.body) as Map<String, dynamic>, slug, email, password, remember);
   }
 
+  /// Entra (ou cria a conta de aluno) com a conta Google do celular.
+  /// Devolve false se a pessoa fechou a janela do Google sem escolher uma conta.
+  Future<bool> loginWithGoogle({bool silent = false}) async {
+    if (!googleEnabled && googleIdTokenProvider == _googleIdToken) {
+      throw Exception('Entrar com o Google não está disponível nesta versão do app.');
+    }
+    final idToken = await googleIdTokenProvider(silent: silent);
+    if (idToken == null || idToken.isEmpty) return false;
+    final response = await http.post(
+      Uri.parse('$apiBase/api/auth/google'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'idToken': idToken,
+        'deviceId': deviceId,
+        'deviceLabel': 'Flutter Android',
+        'appClient': 'MOBILE',
+        'appVersion': AppUpdateService.loginAppVersion(),
+      }),
+    );
+    if (response.statusCode != 200) {
+      throw Exception(_errorMessage(response, 'Não foi possível entrar com o Google'));
+    }
+    final data = jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    // Sem senha para lembrar: esquece o login por e-mail e passa a renovar a sessão pelo Google.
+    await forgetCredentials();
+    final slug = (data['user'] is Map ? (data['user'] as Map)['academySlug'] as String? : null) ?? '';
+    await _startSession(data, slug, '', '', false);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_googleKey, true);
+    return true;
+  }
+
   Future<void> logout() async {
     token = null;
     role = null;
@@ -429,6 +493,13 @@ class AuthService {
     await prefs.remove('token');
     await prefs.remove('user_role');
     await prefs.remove('user_name');
+    if (prefs.getBool(_googleKey) ?? false) {
+      await prefs.remove(_googleKey);
+      // Solta a conta Google escolhida: o próximo "Entrar com o Google" deixa escolher de novo.
+      try {
+        await _googleSignIn.signOut();
+      } catch (_) {}
+    }
   }
 
   /// Exclui a conta do aluno (apaga dados pessoais e anonimiza). Pede a senha para confirmar.
