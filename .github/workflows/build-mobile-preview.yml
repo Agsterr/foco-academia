@@ -92,7 +92,7 @@ jobs:
 
       - name: Build APK
         working-directory: mobile
-        run: flutter build apk --release
+        run: flutter build apk --release --dart-define=GOOGLE_SERVER_CLIENT_ID=${{ vars.GOOGLE_SERVER_CLIENT_ID }}
 
       - name: Enviar APK como artifact
         uses: actions/upload-artifact@v4

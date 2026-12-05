@@ -128,11 +128,47 @@ class FigureJoints {
   }
 }
 
+/// Equipamento desenhado junto do boneco (treinos de academia).
+enum FigureProp {
+  none,
+
+  /// Banco deitado ou inclinado, na direção do tronco.
+  bench,
+
+  /// Assento (cadeira, máquina sentada) embaixo do quadril.
+  seat,
+
+  /// Banco só embaixo das costas (elevação de quadril).
+  shoulderBench,
+
+  /// Barra fixa na altura das mãos.
+  bar,
+
+  /// Banco embaixo das mãos (mergulho no banco).
+  handBench,
+}
+
 /// Um exercício desenhado: sequência de poses que se repete em ciclo (a última volta para a primeira).
 class FigureAnimation {
-  const FigureAnimation(this.poses, {this.wall = false, this.cycleMs = 1600});
+  const FigureAnimation(
+    this.poses, {
+    this.wall = false,
+    this.cycleMs = 1600,
+    this.prop = FigureProp.none,
+    this.load = false,
+    this.loadBothHands = true,
+  });
 
   final List<FigurePose> poses;
+
+  /// Equipamento desenhado atrás/embaixo do boneco.
+  final FigureProp prop;
+
+  /// Desenha o peso (anilha da barra ou do halter) nas mãos.
+  final bool load;
+
+  /// Falso nos exercícios de um braço só: o peso aparece só na mão de perto.
+  final bool loadBothHands;
 
   /// Desenha uma parede atrás do boneco (cadeirinha).
   final bool wall;
@@ -171,9 +207,13 @@ class ExerciseFigure extends StatefulWidget {
     this.size = 220,
     this.animate = true,
     this.showFloor = true,
+    this.phase = 0,
   });
 
   final FigureAnimation animation;
+
+  /// Momento do ciclo (0..1) mostrado quando [animate] é falso.
+  final double phase;
   final Color color;
   final double size;
   final bool animate;
@@ -221,7 +261,7 @@ class _ExerciseFigureState extends State<ExerciseFigure> with SingleTickerProvid
           builder: (context, _) => CustomPaint(
             painter: _FigurePainter(
               animation: widget.animation,
-              t: widget.animate ? _controller.value : 0,
+              t: widget.animate ? _controller.value : widget.phase,
               color: widget.color,
               showFloor: widget.showFloor,
             ),
@@ -247,15 +287,25 @@ class _FigurePainter extends CustomPainter {
     final j = FigureJoints.fromPose(pose);
     final floorY = s * 0.88;
     final cx = animation.centerX;
-    final maxY = j.bounds.$3;
     // Reduz o boneco para caber com os braços esticados para cima ou em salto.
     const k = 0.8;
 
+    // Com banco ou assento, o chão fica sempre à mesma distância abaixo do quadril.
+    final seated = animation.prop == FigureProp.bench || animation.prop == FigureProp.seat;
+    double maxYOf(FigureJoints joints) =>
+        seated ? math.max(joints.bounds.$3, joints.hip.dy + _seatHeight) : joints.bounds.$3;
+    final maxY = maxYOf(j);
+
     // Posiciona: centraliza em x e apoia o ponto mais baixo no chão (menos o salto).
-    Offset place(Offset p) => Offset(
+    Offset placeWith(Offset p, double maxYValue, double lift) => Offset(
           s * 0.5 + (p.dx - cx) * s * k,
-          floorY + (p.dy - maxY - pose.lift) * s * k,
+          floorY + (p.dy - maxYValue - lift) * s * k,
         );
+    Offset place(Offset p) => placeWith(p, maxY, pose.lift);
+    // Posição na primeira pose: o equipamento fica parado onde o exercício começa.
+    final first = animation.poses.first;
+    final j0 = FigureJoints.fromPose(first);
+    Offset place0(Offset p) => placeWith(p, maxYOf(j0), first.lift);
 
     // Chão e brilho de fundo.
     final glow = Paint()
@@ -288,6 +338,8 @@ class _FigurePainter extends CustomPainter {
         Paint()..color = AppTheme.outline,
       );
     }
+
+    _paintProp(canvas, s, floorY, place, place0, j, j0, first);
 
     final stroke = s * 0.045;
     final far = Paint()
@@ -326,6 +378,22 @@ class _FigurePainter extends CustomPainter {
     limb(near, j.hip, j.knee, j.foot);
     limb(near, j.neck, j.elbow, j.hand);
 
+    if (animation.load) {
+      final plate = s * 0.034 * k * 1.6;
+      for (final (hand, alpha) in [if (animation.loadBothHands) (j.hand2, 0.55), (j.hand, 1.0)]) {
+        final c = place(hand);
+        canvas.drawCircle(c, plate, Paint()..color = const Color(0xFF3B4252).withValues(alpha: alpha));
+        canvas.drawCircle(
+          c,
+          plate,
+          Paint()
+            ..color = Colors.white.withValues(alpha: alpha)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = s * 0.012,
+        );
+      }
+    }
+
     // Cabeça com contorno.
     final headC = place(j.head);
     final r = FigureJoints.headRadius * s * k;
@@ -338,6 +406,64 @@ class _FigurePainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = s * 0.014,
     );
+  }
+
+  /// Distância do quadril ao chão quando o boneco está num banco ou assento.
+  static const double _seatHeight = 0.14;
+
+  void _paintProp(
+    Canvas canvas,
+    double s,
+    double floorY,
+    Offset Function(Offset) place,
+    Offset Function(Offset) place0,
+    FigureJoints j,
+    FigureJoints j0,
+    FigurePose first,
+  ) {
+    final paint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.28)
+      ..strokeWidth = s * 0.05
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    final post = Paint()
+      ..color = Colors.white.withValues(alpha: 0.2)
+      ..strokeWidth = s * 0.022
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+
+    void slab(Offset a, Offset b) {
+      canvas.drawLine(a, b, paint);
+      canvas.drawLine(a, Offset(a.dx, floorY), post);
+      canvas.drawLine(b, Offset(b.dx, floorY), post);
+    }
+
+    switch (animation.prop) {
+      case FigureProp.none:
+        break;
+      case FigureProp.bench:
+        // Banco na direção do tronco, do lado das costas (sempre por baixo).
+        final u = j.neck - j.hip;
+        final len = u.distance == 0 ? 1.0 : u.distance;
+        final ux = u.dx / len, uy = u.dy / len;
+        var n = Offset(uy, -ux);
+        if (n.dy < 0) n = -n;
+        final off = n * 0.05;
+        slab(place(j.neck + Offset(ux, uy) * 0.08 + off), place(j.hip - Offset(ux, uy) * 0.08 + off));
+      case FigureProp.seat:
+        slab(place(j.hip + const Offset(-0.1, 0.05)), place(j.hip + const Offset(0.07, 0.05)));
+      case FigureProp.shoulderBench:
+        final n0 = j0.neck + const Offset(0, 0.05);
+        slab(place0(n0 + const Offset(-0.1, 0)), place0(n0 + const Offset(0.08, 0)));
+      case FigureProp.handBench:
+        final h = j0.hand + const Offset(0, 0.03);
+        slab(place0(h + const Offset(-0.1, 0)), place0(h + const Offset(0.07, 0)));
+      case FigureProp.bar:
+        final y = place0(j0.hand).dy;
+        canvas.drawLine(Offset(s * 0.18, y), Offset(s * 0.82, y), paint);
+        canvas.drawLine(Offset(s * 0.18, y), Offset(s * 0.18, floorY), post);
+        canvas.drawLine(Offset(s * 0.82, y), Offset(s * 0.82, floorY), post);
+    }
   }
 
   @override
