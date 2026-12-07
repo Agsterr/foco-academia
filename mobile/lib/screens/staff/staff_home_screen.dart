@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../guide/guide_service.dart';
+import '../../guide/guide_widgets.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../services/auth_service.dart';
@@ -34,6 +36,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.staff);
     WidgetsBinding.instance.addObserver(this);
     _loadAccess();
   }
@@ -135,7 +138,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
               ),
           ],
         ),
-        actions: [_logoutButton()],
+        actions: [const GuideHelpButton(GuideTip.staff), _logoutButton()],
       ),
       body: IndexedStack(index: index, children: [for (final t in tabs) t.body]),
       bottomNavigationBar: NavigationBar(

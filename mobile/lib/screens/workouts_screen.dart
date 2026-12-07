@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -27,6 +29,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.workouts);
     _load();
   }
 
@@ -90,6 +93,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
       appBar: AppBar(
         title: const Text('Musculação'),
         actions: [
+          const GuideHelpButton(GuideTip.workouts),
           IconButton(
             key: const Key('open-my-programs'),
             tooltip: 'Meus treinos',

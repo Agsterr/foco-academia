@@ -98,6 +98,9 @@ class AuthService {
   /// Nome da pessoa logada (saudação da tela inicial).
   String? userName;
 
+  /// Identificador da conta (o guia do app lembra o que já mostrou para cada conta).
+  String? userId;
+
   /// ALUNO, INSTRUTOR ou GESTOR (nulo em sessões antigas, até [ensureRole]).
   String? role;
 
@@ -111,6 +114,7 @@ class AuthService {
     academySlug = prefs.getString('academy_slug');
     role = prefs.getString('user_role');
     userName = prefs.getString('user_name');
+    userId = prefs.getString('user_id');
     deviceId = prefs.getString('device_id') ?? await _newDeviceId();
     await prefs.setString('device_id', deviceId!);
     return token != null;
@@ -171,6 +175,12 @@ class AuthService {
       userName = name;
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('user_name', name);
+    }
+    final id = user is Map ? user['id']?.toString() : null;
+    if (id != null && id.isNotEmpty) {
+      userId = id;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('user_id', id);
     }
     final value = user is Map ? user['role'] as String? : null;
     if (value == null || value.isEmpty) return;
@@ -489,7 +499,9 @@ class AuthService {
     token = null;
     role = null;
     userName = null;
+    userId = null;
     final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('user_id');
     await prefs.remove('token');
     await prefs.remove('user_role');
     await prefs.remove('user_name');

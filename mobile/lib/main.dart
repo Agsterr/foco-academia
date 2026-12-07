@@ -6,6 +6,7 @@ import 'screens/app_home.dart';
 import 'screens/invite_screen.dart';
 import 'services/invite_link.dart';
 import 'screens/online_reconnect_screen.dart';
+import 'guide/guide_service.dart';
 import 'services/auth_service.dart';
 import 'services/online_auth_gate.dart';
 import 'services/subscription_service.dart';
@@ -20,6 +21,8 @@ void _openInvite(String code) {
 }
 
 void main() {
+  // Guia do app (perguntas e dicas da primeira vez) só no app de verdade; nos testes fica desligado.
+  GuideService.instance.enabled = true;
   runApp(const FocoAcademiaApp());
 }
 

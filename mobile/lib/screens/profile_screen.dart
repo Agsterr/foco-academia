@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../services/auth_service.dart';
 import '../services/health_sync_service.dart';
@@ -64,6 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.profile);
     _load();
   }
 
@@ -349,7 +352,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Perfil físico')),
+      appBar: AppBar(title: const Text('Perfil físico'), actions: const [GuideHelpButton(GuideTip.profile)]),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(

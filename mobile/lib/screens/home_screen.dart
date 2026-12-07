@@ -10,6 +10,8 @@ import '../services/home_workout_progress.dart';
 import '../services/online_auth_gate.dart';
 import '../services/profile_service.dart';
 import '../services/sync_service.dart';
+import '../guide/guide_screen.dart';
+import '../guide/welcome_screen.dart';
 import 'calorie_stats_screen.dart';
 import 'cardio_history_screen.dart';
 import 'cardio_screen.dart';
@@ -49,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    maybeShowWelcome(context);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _sendHeartbeat();
       _loadVersion();
@@ -241,6 +244,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         ),
         actions: [
           IconButton(
+            key: const Key('open-guide'),
+            tooltip: 'Guia do app',
+            onPressed: () => _open(const GuideScreen()),
+            icon: const Icon(Icons.help_outline_rounded),
+          ),
+          IconButton(
             tooltip: 'Sincronizar',
             onPressed: _sync,
             icon: const Icon(Icons.sync_rounded),
@@ -390,6 +399,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ),
             ],
             const SectionHeader('Sua conta', gradient: AppTheme.oceanGradient),
+            VibrantTile(
+              key: const Key('guide-tile'),
+              icon: Icons.lightbulb_rounded,
+              gradient: AppTheme.goldGradient,
+              title: 'Guia do app',
+              subtitle: 'Perdido? Veja o que cada coisa faz e como usar',
+              onTap: () => _open(const GuideScreen()),
+            ),
             VibrantTile(
               icon: Icons.person_rounded,
               gradient: AppTheme.berryGradient,

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../services/ble_scale_service.dart';
 import '../widgets/scale_scan_sheet.dart';
@@ -26,6 +28,7 @@ class _WeightScreenState extends State<WeightScreen> {
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.weight);
     _load();
   }
 
@@ -123,6 +126,7 @@ class _WeightScreenState extends State<WeightScreen> {
       appBar: AppBar(
         title: const Text('Evolução e peso'),
         actions: [
+          const GuideHelpButton(GuideTip.weight),
           IconButton(
             onPressed: _loading ? null : _load,
             icon: const Icon(Icons.refresh),

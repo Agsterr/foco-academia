@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -47,6 +49,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.workoutDay);
     _load();
   }
 
@@ -315,6 +318,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(day.muscleGroup?.isNotEmpty == true ? day.muscleGroup! : 'Treino'),
+        actions: const [GuideHelpButton(GuideTip.workoutDay)],
       ),
       body: SafeArea(
         bottom: false,

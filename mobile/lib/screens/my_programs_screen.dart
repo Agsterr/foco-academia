@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -28,6 +30,7 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.myPrograms);
     _load();
   }
 
@@ -104,7 +107,7 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
         if (!didPop) Navigator.of(context).pop(_changed);
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Meus treinos')),
+        appBar: AppBar(title: const Text('Meus treinos'), actions: const [GuideHelpButton(GuideTip.myPrograms)]),
         floatingActionButton: Padding(
           padding: EdgeInsets.only(bottom: systemBottomInset(context)),
           child: FloatingActionButton.extended(

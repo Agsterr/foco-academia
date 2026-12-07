@@ -7,6 +7,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:uuid/uuid.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../services/active_run_store.dart';
 import '../services/auth_service.dart';
@@ -381,6 +383,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.cardio);
     WidgetsBinding.instance.addObserver(this);
     _loadWorkout();
   }
@@ -1814,6 +1817,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
           : AppBar(
               title: const Text('Treino outdoor'),
               actions: [
+                if (!_running) const GuideHelpButton(GuideTip.cardio),
                 if (_engine.acceptedPoints.isNotEmpty)
                   PopupMenuButton<String>(
                     tooltip: 'Exportar',

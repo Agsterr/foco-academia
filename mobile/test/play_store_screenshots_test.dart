@@ -13,6 +13,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foco_academia_mobile/core/theme/app_theme.dart';
+import 'package:foco_academia_mobile/guide/guide_screen.dart';
+import 'package:foco_academia_mobile/guide/guide_service.dart';
+import 'package:foco_academia_mobile/guide/welcome_screen.dart';
 import 'package:foco_academia_mobile/screens/calorie_stats_screen.dart';
 import 'package:foco_academia_mobile/screens/cardio_history_screen.dart';
 import 'package:foco_academia_mobile/screens/cardio_screen.dart';
@@ -479,6 +482,18 @@ void main() {
         await t.pump(const Duration(milliseconds: 250));
       }
     });
+
+    // Guia: pergunta inicial, dica da tela e o "Guia do app" (o guia só liga nestas capturas).
+    GuideService.instance.enabled = true;
+    SharedPreferences.setMockInitialValues({});
+    await _shot(tester, '17_boas_vindas', const WelcomeScreen());
+    await _shot(tester, '18_dica_treino_casa', const HomeWorkoutsScreen(), interact: (t) async {
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 150));
+      }
+    });
+    await _shot(tester, '19_guia_do_app', const GuideScreen());
+    GuideService.instance.enabled = false;
 
     AuthService.instance.token = null;
     await _shot(tester, '09_login', const LoginScreen());

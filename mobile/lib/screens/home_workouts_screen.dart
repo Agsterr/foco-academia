@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -26,6 +28,7 @@ class _HomeWorkoutsScreenState extends State<HomeWorkoutsScreen> {
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.homeWorkouts);
     _reload();
     _loadWeight();
   }
@@ -56,7 +59,7 @@ class _HomeWorkoutsScreenState extends State<HomeWorkoutsScreen> {
     final bottom = MediaQuery.viewPaddingOf(context).bottom;
     final workouts = [for (final w in homeWorkouts) if (_filter == null || w.level == _filter) w];
     return Scaffold(
-      appBar: AppBar(title: const Text('Treino em casa')),
+      appBar: AppBar(title: const Text('Treino em casa'), actions: const [GuideHelpButton(GuideTip.homeWorkouts)]),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.fromLTRB(16, 4, 16, 24 + bottom),
@@ -442,8 +445,10 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottom = MediaQuery.viewPaddingOf(context).bottom;
     final level = workout.level;
-    return Scaffold(
-      appBar: AppBar(title: Text(workout.title)),
+    return GuideTipOnOpen(
+      tip: GuideTip.homeWorkoutDetail,
+      child: Scaffold(
+      appBar: AppBar(title: Text(workout.title), actions: const [GuideHelpButton(GuideTip.homeWorkoutDetail)]),
       body: SafeArea(
         child: Column(
           children: [
@@ -506,6 +511,7 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -32,6 +34,7 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.templates);
     _load();
   }
 
@@ -119,7 +122,7 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Treinos prontos')),
+      appBar: AppBar(title: const Text('Treinos prontos'), actions: const [GuideHelpButton(GuideTip.templates)]),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(

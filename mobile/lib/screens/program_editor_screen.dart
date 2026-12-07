@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../guide/guide_service.dart';
+import '../guide/guide_widgets.dart';
 
 import '../core/ui/insets.dart';
 import '../data/exercise_library.dart';
@@ -30,6 +32,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
   @override
   void initState() {
     super.initState();
+    maybeShowGuideTip(context, GuideTip.programEditor);
     final program = widget.program;
     final defaultTitle = widget.studentName != null ? 'Treino de ${widget.studentName!.split(' ').first}' : 'Meu treino';
     _title = TextEditingController(text: program?.title ?? defaultTitle);
@@ -117,6 +120,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
                 ? 'Montar treino'
                 : 'Editar treino'),
         actions: [
+          const GuideHelpButton(GuideTip.programEditor),
           TextButton(
             key: const Key('save-program'),
             onPressed: _saving ? null : _save,
