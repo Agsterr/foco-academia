@@ -18,6 +18,7 @@ import java.util.List;
  * @param personalMonthlyPrice     mensalidade do personal autônomo (R$)
  * @param personalIncludedStudents alunos incluídos na mensalidade do personal
  * @param linkedProductIds  IDs das assinaturas de aluno vinculado a academia ou personal
+ * @param instructorProductIds IDs da assinatura do instrutor criado por uma academia (ele paga a própria mensalidade)
  * @param freeEmails        e-mails que usam sem pagar
  */
 @ConfigurationProperties(prefix = "app.billing")
@@ -32,6 +33,7 @@ public record BillingProperties(
         java.math.BigDecimal personalMonthlyPrice,
         Integer personalIncludedStudents,
         List<String> linkedProductIds,
+        List<String> instructorProductIds,
         List<String> freeEmails
 ) {
     /** Assinaturas (mais baratas) de aluno vinculado a academia ou personal. */
@@ -39,6 +41,13 @@ public record BillingProperties(
         return linkedProductIds != null && !linkedProductIds.isEmpty()
                 ? linkedProductIds
                 : List.of("foco_academia_aluno_mensal");
+    }
+
+    /** Assinatura do instrutor de academia (cada um paga a sua). */
+    public List<String> instructorProductIdsOrDefault() {
+        return instructorProductIds != null && !instructorProductIds.isEmpty()
+                ? instructorProductIds
+                : List.of("foco_academia_instrutor_mensal");
     }
 
     /** E-mails liberados sem pagar (testadores e revisor da loja). */

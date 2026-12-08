@@ -52,7 +52,12 @@ public class BillingService {
 
     @Transactional
     public SubscriptionStatus status(AuthUser authUser) {
-        User user = requireStudent(authUser);
+        User user = requireSubscriber(authUser);
+        if (user.getRole() == UserRole.INSTRUTOR && !paysSubscription(user)) {
+            // Instrutor autônomo: paga o plano do personal por fora; o app não o bloqueia.
+            return new SubscriptionStatus(true, AccessReason.NONE, null, false, false,
+                    verifier.isConfigured(), productIdsFor(user), false);
+        }
         if (properties.isFreeEmail(user.getEmail())) {
             return status(user, true, AccessReason.COURTESY, null, false);
         }
@@ -73,6 +78,22 @@ public class BillingService {
         return status(user, true, reason, sub.getExpiresAt(), Boolean.TRUE.equals(sub.getAutoRenewing()));
     }
 
+    /** Instrutor criado por uma academia paga a própria mensalidade; o autônomo paga o plano do personal. */
+    private boolean paysSubscription(User user) {
+        return user.getRole() == UserRole.ALUNO
+                || (user.getRole() == UserRole.INSTRUTOR && user.getAcademy() != null && !user.getAcademy().isPersonal());
+    }
+
+    /** Vale para o painel do instrutor de academia (filtro de segurança). */
+    @Transactional
+    public boolean instructorNeedsSubscription(AuthUser authUser) {
+        if (!properties.enforce() || authUser.getRole() != UserRole.INSTRUTOR) {
+            return false;
+        }
+        User user = userRepository.findById(authUser.getId()).orElse(null);
+        return user != null && paysSubscription(user) && !status(authUser).premium();
+    }
+
     /** Bloqueia o app inteiro do aluno quando o teste acabou e ele não assina. Vale para avulso e vinculado. */
     @Transactional
     public void requireAccess(AuthUser authUser) {
@@ -90,7 +111,7 @@ public class BillingService {
     /** Recebe a compra feita no app, confirma no Google e libera o acesso. */
     @Transactional
     public SubscriptionStatus applyGooglePlayPurchase(AuthUser authUser, BillingDtos.GooglePlayPurchaseRequest request) {
-        User user = requireStudent(authUser);
+        User user = requireSubscriber(authUser);
         if (!productIdsFor(user).contains(request.productId())) {
             throw new ApiException("Plano desconhecido.");
         }
@@ -168,6 +189,9 @@ public class BillingService {
     }
 
     private List<String> productIdsFor(User user) {
+        if (user.getRole() == UserRole.INSTRUTOR) {
+            return properties.instructorProductIdsOrDefault();
+        }
         return user.getAcademy() != null ? properties.linkedProductIdsOrDefault() : properties.productIdsOrDefault();
     }
 
@@ -180,8 +204,18 @@ public class BillingService {
                 properties.enforce(),
                 verifier.isConfigured(),
                 productIdsFor(user),
-                user.getAcademy() != null
+                user.getRole() == UserRole.ALUNO && user.getAcademy() != null
         );
+    }
+
+    /** Quem assina pelo app: aluno, ou instrutor (o de academia paga; o autônomo só consulta). */
+    private User requireSubscriber(AuthUser authUser) {
+        User user = userRepository.findById(authUser.getId())
+                .orElseThrow(() -> new ApiException("Usuário não encontrado"));
+        if (user.getRole() != UserRole.ALUNO && user.getRole() != UserRole.INSTRUTOR) {
+            throw new ApiException("Acesso negado");
+        }
+        return user;
     }
 
     private User requireStudent(AuthUser authUser) {

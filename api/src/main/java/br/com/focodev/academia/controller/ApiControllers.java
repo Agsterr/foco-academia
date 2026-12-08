@@ -276,6 +276,20 @@ public class ApiControllers {
         return billingService.status(user);
     }
 
+    /** Instrutor de academia: a própria mensalidade, pelo mesmo caminho do aluno. */
+    @GetMapping("/instructor/subscription")
+    public BillingDtos.SubscriptionStatus instructorSubscriptionStatus(@AuthenticationPrincipal AuthUser user) {
+        return billingService.status(user);
+    }
+
+    @PostMapping("/instructor/subscription/google-play")
+    public BillingDtos.SubscriptionStatus instructorGooglePlayPurchase(
+            @AuthenticationPrincipal AuthUser user,
+            @Valid @RequestBody BillingDtos.GooglePlayPurchaseRequest request
+    ) {
+        return billingService.applyGooglePlayPurchase(user, request);
+    }
+
     @PostMapping("/student/subscription/google-play")
     public BillingDtos.SubscriptionStatus googlePlayPurchase(
             @AuthenticationPrincipal AuthUser user,

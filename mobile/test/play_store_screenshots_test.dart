@@ -576,6 +576,18 @@ void main() {
     }, skip: skip);
   }
 
+  testWidgets('extra_assine_instrutor', (tester) async {
+    await tester.runAsync(_loadFonts);
+    addTearDown(tester.view.reset);
+    final oldRole = AuthService.instance.role;
+    AuthService.instance.role = 'INSTRUTOR';
+    addTearDown(() => AuthService.instance.role = oldRole);
+    final realStore = SubscriptionService.instance.store;
+    SubscriptionService.instance.store = _DemoStore();
+    addTearDown(() => SubscriptionService.instance.store = realStore);
+    await _shot(tester, 'extra_assine_instrutor', const PremiumScreen(blocked: true, onLogout: _noop));
+  }, skip: skip);
+
   // Outras telas, para conferir o tema (não vão para a loja).
   for (final (name, screen) in [
     ('extra_premium', const PremiumScreen()),

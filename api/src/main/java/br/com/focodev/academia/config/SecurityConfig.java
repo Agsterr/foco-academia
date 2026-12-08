@@ -3,6 +3,7 @@ package br.com.focodev.academia.config;
 import br.com.focodev.academia.security.CustomUserDetailsService;
 import br.com.focodev.academia.security.JwtAuthFilter;
 import br.com.focodev.academia.security.OfflineAccessFilter;
+import br.com.focodev.academia.security.SubscriptionAccessFilter;
 import br.com.focodev.academia.security.TenantActiveFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,6 +38,7 @@ public class SecurityConfig {
     private final JwtAuthFilter jwtAuthFilter;
     private final TenantActiveFilter tenantActiveFilter;
     private final OfflineAccessFilter offlineAccessFilter;
+    private final SubscriptionAccessFilter subscriptionAccessFilter;
     private final CustomUserDetailsService userDetailsService;
 
     @Value("${app.cors.allowed-origins}")
@@ -63,7 +65,8 @@ public class SecurityConfig {
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(tenantActiveFilter, JwtAuthFilter.class)
-                .addFilterAfter(offlineAccessFilter, TenantActiveFilter.class);
+                .addFilterAfter(offlineAccessFilter, TenantActiveFilter.class)
+                .addFilterAfter(subscriptionAccessFilter, OfflineAccessFilter.class);
 
         return http.build();
     }

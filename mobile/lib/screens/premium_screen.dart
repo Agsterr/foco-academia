@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
 import '../core/ui/insets.dart';
+import '../services/auth_service.dart';
 import '../services/subscription_service.dart';
 
 /// Assinatura do Foco Academia: não há plano grátis nem "premium". Depois do teste, só usa quem assina.
@@ -37,6 +38,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
   bool _buying = false;
   String? _message;
   StreamSubscription<String>? _events;
+
+  static const _staffBenefits = [
+    (Icons.groups_rounded, 'Seus alunos', 'Vincule alunos e acompanhe o desempenho de cada um'),
+    (Icons.edit_note_rounded, 'Fichas de treino', 'Monte e envie a ficha para o aluno'),
+    (Icons.forum_rounded, 'Retorno', 'Veja como o aluno avaliou cada treino'),
+  ];
 
   static const _benefits = [
     (Icons.lock_open_rounded, 'Tudo liberado', 'Treino em casa, academia, corrida e bike, sem limite'),
@@ -161,7 +168,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       const SizedBox(height: 4),
                       Text(
                         widget.blocked
-                            ? 'Para continuar treinando, assine. Seus treinos e seu histórico ficam guardados.'
+                            ? 'Para continuar usando o app, assine. Seus dados e seu histórico ficam guardados.'
                             : (status?.summary ?? 'Um plano só: tudo liberado'),
                         style: const TextStyle(color: Colors.white),
                       ),
@@ -173,7 +180,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   Text(widget.reason!, style: const TextStyle(color: Colors.amberAccent)),
                 ],
                 const SizedBox(height: 16),
-                for (final (i, (icon, title, subtitle)) in _benefits.indexed)
+                for (final (i, (icon, title, subtitle)) in (AuthService.instance.isStaff ? _staffBenefits : _benefits).indexed)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: IconBadge(

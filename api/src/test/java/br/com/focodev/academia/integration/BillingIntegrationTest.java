@@ -210,6 +210,35 @@ class BillingIntegrationTest {
     }
 
     @Test
+    void academyInstructorPaysHisOwnPlanAndIsBlockedAfterTheTrial() throws Exception {
+        AcademyFixture fixture = AcademyFixture.create(academyRepository, userRepository, passwordEncoder, jwtService);
+        String bearer = "Bearer " + fixture.instructorToken();
+        mockMvc.perform(get("/api/instructor/subscription").header("Authorization", bearer))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reason").value("TRIAL"))
+                .andExpect(jsonPath("$.academyStudent").value(false))
+                .andExpect(jsonPath("$.productIds[0]").value("foco_academia_instrutor_mensal"));
+        mockMvc.perform(get("/api/instructor/students").header("Authorization", bearer))
+                .andExpect(status().isOk());
+
+        var sub = subscriptionRepository.findByUserId(fixture.instructor().getId()).orElseThrow();
+        sub.setExpiresAt(Instant.now().minusSeconds(60));
+        subscriptionRepository.save(sub);
+
+        mockMvc.perform(get("/api/instructor/students").header("Authorization", bearer))
+                .andExpect(status().isPaymentRequired());
+        mockMvc.perform(get("/api/instructor/subscription").header("Authorization", bearer))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.premium").value(false));
+        // O plano do aluno não serve para o instrutor.
+        mockMvc.perform(post("/api/instructor/subscription/google-play")
+                        .header("Authorization", bearer)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"productId\":\"foco_academia_aluno_mensal\",\"purchaseToken\":\"x\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     void independentStudentCannotBuyTheCheaperLinkedPlan() throws Exception {
         mockMvc.perform(post("/api/student/subscription/google-play")
                         .header("Authorization", "Bearer " + token)

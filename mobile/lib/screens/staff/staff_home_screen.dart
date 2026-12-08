@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../guide/guide_service.dart';
 import '../../guide/guide_widgets.dart';
+import '../premium_screen.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../services/auth_service.dart';
@@ -31,6 +32,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
 
   StaffAccess? _access;
   String? _error;
+  bool _blocked = false;
   int _tab = 0;
 
   @override
@@ -49,7 +51,10 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _keepSession();
+    if (state == AppLifecycleState.resumed) {
+      _keepSession();
+      if (_blocked) _loadAccess();
+    }
   }
 
   Future<void> _keepSession() async {
@@ -64,8 +69,16 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
     setState(() => _error = null);
     try {
       final access = await _service.access();
-      if (mounted) setState(() => _access = access);
+      if (mounted) {
+        setState(() {
+          _access = access;
+          _blocked = false;
+        });
+      }
       _keepSession();
+    } on PaymentRequiredException {
+      // Instrutor de academia: o teste acabou e ele ainda não assinou a mensalidade dele.
+      if (mounted) setState(() => _blocked = true);
     } on SessionExpiredException {
       await _goToLogin();
     } catch (e) {
@@ -88,6 +101,14 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
 
   @override
   Widget build(BuildContext context) {
+    if (_blocked) {
+      return PremiumScreen(
+        key: const Key('subscription-gate'),
+        blocked: true,
+        onChanged: _loadAccess,
+        onLogout: _logout,
+      );
+    }
     final access = _access;
     if (access == null) {
       return Scaffold(

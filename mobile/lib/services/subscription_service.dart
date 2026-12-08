@@ -139,8 +139,11 @@ class SubscriptionService {
   SubscriptionStatus? _last;
   SubscriptionStatus? get last => _last;
 
+  /// Aluno e instrutor de academia assinam pelo mesmo fluxo, em rotas separadas do servidor.
+  String get _base => AuthService.instance.role == 'INSTRUTOR' ? '/api/instructor' : '/api/student';
+
   Future<SubscriptionStatus> status() async {
-    final data = await AuthService.instance.get('/api/student/subscription');
+    final data = await AuthService.instance.get('$_base/subscription');
     return _last = SubscriptionStatus.fromJson(data);
   }
 
@@ -167,7 +170,7 @@ class SubscriptionService {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           try {
-            final data = await AuthService.instance.post('/api/student/subscription/google-play', {
+            final data = await AuthService.instance.post('$_base/subscription/google-play', {
               'productId': p.productID,
               'purchaseToken': p.verificationData.serverVerificationData,
             });

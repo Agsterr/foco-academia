@@ -309,4 +309,29 @@ void main() {
       expect(relativeDay(null, now: now), 'nunca treinou');
     });
   });
+
+  testWidgets('instrutor de academia sem assinatura vê a tela de assinar e não o painel', (tester) async {
+    AuthService.instance.role = 'INSTRUTOR';
+    final client = MockClient((request) async {
+      if (request.url.path == '/api/auth/refresh') {
+        return http.Response(jsonEncode({'token': 'token'}), 200);
+      }
+      return http.Response(
+        jsonEncode({'message': 'Seu teste grátis acabou. Assine o Foco Academia para continuar usando o painel.'}),
+        402,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+    tester.view.physicalSize = const Size(1080, 2200);
+    tester.view.devicePixelRatio = 2.6;
+    addTearDown(tester.view.reset);
+    await http.runWithClient(() async {
+      await tester.pumpWidget(MaterialApp(theme: AppTheme.dark(), home: const StaffHomeScreen()));
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+    }, () => client);
+    expect(find.byKey(const Key('subscription-gate')), findsOneWidget);
+    expect(find.byKey(const Key('blocked-logout')), findsOneWidget);
+  });
 }
