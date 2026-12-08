@@ -101,7 +101,7 @@ GuideContent guideContentFor(GuideTip tip) {
         'Treino ao ar livre',
         'Corrida, caminhada ou bike com GPS.',
         [
-          GuideStep(Icons.location_on_rounded, 'Deixe o GPS do celular ligado e permita o acesso à localização.'),
+          GuideStep(Icons.location_on_rounded, 'Importante: o treino só inicia com a localização permitida. Na primeira vez o Android pede permissões (localização, notificações e bateria): toque em “Permitir” em todas.'),
           GuideStep(Icons.directions_run_rounded, 'Escolha Caminhada ou Corrida e inicie. O app mede distância, ritmo e calorias e avisa por voz.'),
           GuideStep(Icons.map_rounded, 'Ao finalizar, a rota fica salva no Histórico.'),
         ],

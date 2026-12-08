@@ -129,6 +129,45 @@ class LocationPermissionHelper {
     );
   }
 
+  /// Explica, em diálogo (não some como um aviso rápido), por que o treino não
+  /// começou. Com [openSettings] oferece abrir as configurações do app.
+  static Future<void> _explainBlocked(
+    BuildContext context, {
+    required String title,
+    required String message,
+    bool openSettings = false,
+    bool openLocation = false,
+  }) async {
+    if (!context.mounted) return;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const Key('permission-blocked'),
+        icon: const Icon(Icons.location_off_rounded, size: 36),
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Fechar'),
+          ),
+          if (openSettings || openLocation)
+            FilledButton(
+              key: const Key('permission-blocked-settings'),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(openLocation ? 'Ligar o GPS' : 'Abrir configurações'),
+            ),
+        ],
+      ),
+    );
+    if (go != true) return;
+    if (openLocation) {
+      await Geolocator.openLocationSettings();
+    } else {
+      await Geolocator.openAppSettings();
+    }
+  }
+
   /// Solicita: rationale → notificação → while-in-use → always → GPS ligado.
   static Future<bool> ensureTrackingPermissions(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
@@ -139,10 +178,12 @@ class LocationPermissionHelper {
         builder: (ctx) => AlertDialog(
           title: const Text('Localização para o treino'),
           content: const Text(
-            'Precisamos da sua localização precisa para gravar a rota, '
-            'distância e ritmo durante a corrida ou caminhada.\n\n'
-            'Com a tela apagada, usamos localização em segundo plano '
-            'somente enquanto o treino estiver ativo.',
+            'O treino outdoor só funciona com a localização: é ela que mede '
+            'a rota, a distância e o ritmo. Sem essa permissão o treino '
+            'não começa.\n\n'
+            'Na próxima etapa o Android vai pedir a permissão: toque em '
+            '“Permitir”. Com a tela apagada, usamos a localização somente '
+            'enquanto o treino estiver ativo.',
           ),
           actions: [
             TextButton(
@@ -156,7 +197,18 @@ class LocationPermissionHelper {
           ],
         ),
       );
-      if (ok != true) return false;
+      if (ok != true) {
+        if (context.mounted) {
+          await _explainBlocked(
+            context,
+            title: 'O treino não começou',
+            message: 'Sem a permissão de localização não dá para gravar o '
+                'treino outdoor. Toque em iniciar de novo e permita a '
+                'localização quando o Android pedir.',
+          );
+        }
+        return false;
+      }
     }
     await prefs.setBool(_locationRationaleKey, true);
 
@@ -179,11 +231,22 @@ class LocationPermissionHelper {
     }
     if (permission == LocationPermission.denied ||
         permission == LocationPermission.deniedForever) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Permissão de localização necessária')),
-        );
-      }
+      if (!context.mounted) return false;
+      final forever = permission == LocationPermission.deniedForever;
+      await _explainBlocked(
+        context,
+        title: 'O treino não começou',
+        message: forever
+            ? 'A localização está bloqueada para o app e o treino outdoor '
+                'não funciona sem ela. Abra as configurações, entre em '
+                '“Permissões” › “Localização” e escolha “Permitir”. '
+                'Depois volte e inicie o treino.'
+            : 'O treino outdoor precisa da localização para medir a rota e '
+                'a distância; não existe como treinar sem ela. Toque em '
+                'iniciar de novo e escolha “Permitir” quando o Android '
+                'perguntar.',
+        openSettings: forever,
+      );
       return false;
     }
 
@@ -258,12 +321,14 @@ class LocationPermissionHelper {
 
     final enabled = await Geolocator.isLocationServiceEnabled();
     if (!enabled) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Ative o GPS do aparelho')),
-        );
-      }
-      await Geolocator.openLocationSettings();
+      if (!context.mounted) return false;
+      await _explainBlocked(
+        context,
+        title: 'GPS desligado',
+        message: 'O GPS do aparelho está desligado. Ligue a localização '
+            'e toque em iniciar de novo.',
+        openLocation: true,
+      );
       return false;
     }
     return true;

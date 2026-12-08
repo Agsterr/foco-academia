@@ -37,6 +37,7 @@ import 'package:foco_academia_mobile/screens/workout_day_screen.dart';
 import 'package:foco_academia_mobile/screens/workouts_screen.dart';
 import 'package:foco_academia_mobile/services/auth_service.dart';
 import 'package:foco_academia_mobile/services/home_workout_progress.dart';
+import 'package:foco_academia_mobile/services/location_permission_helper.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:foco_academia_mobile/services/subscription_service.dart';
@@ -509,6 +510,33 @@ void main() {
       await t.tap(find.byTooltip('Ver o movimento').first);
       for (var i = 0; i < 4; i++) {
         await t.pump(const Duration(milliseconds: 250));
+      }
+    });
+
+    // Permissão de localização do treino outdoor: pedido e aviso de que sem ela não inicia.
+    SharedPreferences.setMockInitialValues({});
+    final startOutdoor = Builder(
+      builder: (context) => Scaffold(
+        body: Center(
+          child: FilledButton(
+            onPressed: () => LocationPermissionHelper.ensureTrackingPermissions(context),
+            child: const Text('Iniciar'),
+          ),
+        ),
+      ),
+    );
+    await _shot(tester, '20_permissao_localizacao', startOutdoor, interact: (t) async {
+      await t.tap(find.text('Iniciar'));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+    await _shot(tester, '21_permissao_necessaria', startOutdoor, interact: (t) async {
+      await t.tap(find.text('Iniciar'));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.tap(find.text('Agora não'));
+      for (var i = 0; i < 3; i++) {
+        await t.pump(const Duration(milliseconds: 400));
       }
     });
 
