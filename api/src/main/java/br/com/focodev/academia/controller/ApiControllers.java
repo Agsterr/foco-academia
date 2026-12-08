@@ -219,7 +219,7 @@ public class ApiControllers {
 
     @GetMapping("/student/programs")
     public List<WorkoutProgramResponse> listStudentPrograms(@AuthenticationPrincipal AuthUser user) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return workoutProgramService.listStudentPrograms(user);
     }
 
@@ -228,7 +228,7 @@ public class ApiControllers {
             @AuthenticationPrincipal AuthUser user,
             @Valid @RequestBody StudentProgramRequest request
     ) {
-        billingService.requirePremium(user);
+        billingService.requireAccess(user);
         return workoutProgramService.createOwnProgram(user, request);
     }
 
@@ -238,7 +238,7 @@ public class ApiControllers {
             @PathVariable UUID id,
             @Valid @RequestBody StudentProgramRequest request
     ) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return workoutProgramService.updateOwnProgram(user, id, request);
     }
 
@@ -250,7 +250,7 @@ public class ApiControllers {
 
     @PostMapping("/student/programs/{id}/activate")
     public WorkoutProgramResponse activateProgram(@AuthenticationPrincipal AuthUser user, @PathVariable UUID id) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return workoutProgramService.activateProgram(user, id);
     }
 
@@ -267,7 +267,7 @@ public class ApiControllers {
             @AuthenticationPrincipal AuthUser user,
             @PathVariable String key
     ) {
-        billingService.requirePremium(user);
+        billingService.requireAccess(user);
         return workoutTemplateService.start(user, key);
     }
 
@@ -295,7 +295,7 @@ public class ApiControllers {
 
     @GetMapping("/student/programs/active")
     public WorkoutProgramResponse getActiveStudentProgram(@AuthenticationPrincipal AuthUser user) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return workoutProgramService.getActiveStudentProgram(user);
     }
 
@@ -304,7 +304,7 @@ public class ApiControllers {
             @AuthenticationPrincipal AuthUser user,
             @PathVariable UUID id
     ) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return workoutProgramService.getProgram(user, id);
     }
 
@@ -313,7 +313,7 @@ public class ApiControllers {
             @AuthenticationPrincipal AuthUser user,
             @PathVariable UUID dayId
     ) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return workoutProgramService.getStudentDay(user, dayId);
     }
 
@@ -322,7 +322,7 @@ public class ApiControllers {
             @AuthenticationPrincipal AuthUser user,
             @PathVariable UUID dayId
     ) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return workoutProgramService.startOrResumeSession(user, dayId);
     }
 
@@ -351,7 +351,7 @@ public class ApiControllers {
 
     @GetMapping("/student/workouts")
     public List<WorkoutResponse> listStudentWorkouts(@AuthenticationPrincipal AuthUser user) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return academiaService.listStudentWorkouts(user);
     }
 
@@ -360,7 +360,7 @@ public class ApiControllers {
             @AuthenticationPrincipal AuthUser user,
             @PathVariable UUID id
     ) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return academiaService.getWorkout(user, id);
     }
 
@@ -445,13 +445,13 @@ public class ApiControllers {
 
     @GetMapping("/student/cardio-workouts/active")
     public CardioDtos.CardioWorkoutResponse activeCardioWorkout(@AuthenticationPrincipal AuthUser user) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return cardioService.getActiveStudentWorkout(user);
     }
 
     @GetMapping("/student/cardio-workouts")
     public List<CardioDtos.CardioWorkoutResponse> listStudentCardioWorkouts(@AuthenticationPrincipal AuthUser user) {
-        billingService.requirePlanAccess(user);
+        billingService.requireAccess(user);
         return cardioService.listStudentWorkouts(user);
     }
 
@@ -460,6 +460,7 @@ public class ApiControllers {
             @AuthenticationPrincipal AuthUser user,
             @Valid @RequestBody CardioDtos.StartCardioSessionRequest request
     ) {
+        billingService.requireAccess(user);
         return cardioService.startSession(user, request);
     }
 

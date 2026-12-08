@@ -21,9 +21,11 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Assinatura do aluno. Todo aluno paga pela Play Store; o vinculado a uma academia ou
- * personal paga menos. Só os e-mails liberados usam de graça. O bloqueio só vale com app.billing.enforce=true, para nada travar antes de os
- * produtos existirem no Google Play Console.
+ * Assinatura do aluno. Não existe plano "premium" nem versão gratuita: a conta nova tem alguns dias
+ * de teste e depois o app inteiro fica bloqueado até assinar. Todo aluno paga pela Play Store (o
+ * vinculado a uma academia ou personal paga menos, mas também paga). Só os e-mails liberados usam de
+ * graça. O bloqueio só vale com app.billing.enforce=true, para nada travar antes de os produtos
+ * existirem no Google Play Console.
  */
 @Slf4j
 @Service
@@ -54,8 +56,8 @@ public class BillingService {
         if (properties.isFreeEmail(user.getEmail())) {
             return status(user, true, AccessReason.COURTESY, null, false);
         }
-        // Aluno vinculado que nunca teve teste: começa a contar quando o bloqueio já está ligado.
-        if (properties.enforce() && user.getAcademy() != null) {
+        // Aluno que nunca teve teste (conta anterior ao bloqueio): começa a contar quando o bloqueio liga.
+        if (properties.enforce()) {
             startTrial(user);
         }
         Subscription sub = subscriptionRepository.findByUserId(user.getId()).orElse(null);
@@ -71,29 +73,15 @@ public class BillingService {
         return status(user, true, reason, sub.getExpiresAt(), Boolean.TRUE.equals(sub.getAutoRenewing()));
     }
 
-    /** Bloqueia o recurso premium quando o bloqueio está ligado e o aluno não tem acesso. */
+    /** Bloqueia o app inteiro do aluno quando o teste acabou e ele não assina. Vale para avulso e vinculado. */
     @Transactional
-    public void requirePremium(AuthUser authUser) {
-        if (!properties.enforce()) {
+    public void requireAccess(AuthUser authUser) {
+        if (!properties.enforce() || authUser.getRole() != UserRole.ALUNO) {
             return;
         }
         if (!status(authUser).premium()) {
             throw new ApiException(
-                    "Recurso do Foco Premium. Assine para usar treinos prontos e montar seus treinos.",
-                    HttpStatus.PAYMENT_REQUIRED
-            );
-        }
-    }
-
-    /** Ficha passada pelo instrutor: aluno vinculado sem assinatura não abre. Aluno avulso não é afetado. */
-    @Transactional
-    public void requirePlanAccess(AuthUser authUser) {
-        if (!properties.enforce() || authUser.getRole() != UserRole.ALUNO) {
-            return;
-        }
-        if (requireStudent(authUser).getAcademy() != null && !status(authUser).premium()) {
-            throw new ApiException(
-                    "Assine o Foco Premium para abrir a ficha do seu instrutor.",
+                    "Seu teste grátis acabou. Assine o Foco Academia para continuar treinando.",
                     HttpStatus.PAYMENT_REQUIRED
             );
         }

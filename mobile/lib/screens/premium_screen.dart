@@ -7,9 +7,19 @@ import '../core/ui/vibrant.dart';
 import '../core/ui/insets.dart';
 import '../services/subscription_service.dart';
 
-/// Foco Premium: o que inclui, preço da Play Store, assinar e restaurar compra.
+/// Assinatura do Foco Academia: não há plano grátis nem "premium". Depois do teste, só usa quem assina.
+/// Com [blocked] a tela substitui o app inteiro (teste acabou) e só oferece assinar, restaurar ou sair.
 class PremiumScreen extends StatefulWidget {
-  const PremiumScreen({super.key, this.reason});
+  const PremiumScreen({super.key, this.reason, this.blocked = false, this.onChanged, this.onLogout});
+
+  /// Teste grátis acabou: sem botão de voltar; o app só volta depois de assinar.
+  final bool blocked;
+
+  /// Chamado quando a assinatura muda (compra confirmada).
+  final VoidCallback? onChanged;
+
+  /// Sair da conta (usado quando [blocked]).
+  final VoidCallback? onLogout;
 
   /// Mensagem de por que a tela abriu (ex.: recurso bloqueado).
   final String? reason;
@@ -29,7 +39,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   StreamSubscription<String>? _events;
 
   static const _benefits = [
-    (Icons.auto_awesome_rounded, 'Treinos prontos', 'Musculação, corrida, spinning e bike por nível'),
+    (Icons.lock_open_rounded, 'Tudo liberado', 'Treino em casa, academia, corrida e bike, sem limite'),
     (Icons.edit_note_rounded, 'Monte seus treinos', 'Fichas por dia da semana com 70+ exercícios'),
     (Icons.directions_run_rounded, 'Corrida guiada', 'Fases de corrida e caminhada avisadas no fone'),
     (Icons.insights_rounded, 'Evolução', 'Histórico, calorias e progresso'),
@@ -79,8 +89,9 @@ class _PremiumScreenState extends State<PremiumScreen> {
       setState(() {
         _buying = false;
         _status = _service.last ?? _status;
-        _message = 'Pronto! Foco Premium ativo.';
+        _message = 'Pronto! Assinatura ativa.';
       });
+      widget.onChanged?.call();
       return;
     }
     setState(() {
@@ -118,7 +129,19 @@ class _PremiumScreenState extends State<PremiumScreen> {
   Widget build(BuildContext context) {
     final status = _status;
     return Scaffold(
-      appBar: AppBar(title: const Text('Foco Premium')),
+      appBar: AppBar(
+        title: Text(widget.blocked ? 'Assine para continuar' : 'Assinatura'),
+        automaticallyImplyLeading: !widget.blocked,
+        actions: [
+          if (widget.blocked && widget.onLogout != null)
+            IconButton(
+              key: const Key('blocked-logout'),
+              tooltip: 'Sair da conta',
+              onPressed: widget.onLogout,
+              icon: const Icon(Icons.logout_rounded),
+            ),
+        ],
+      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -131,13 +154,15 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     children: [
                       const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 44),
                       const SizedBox(height: 10),
-                      const Text(
-                        'Treine com um plano',
-                        style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
+                      Text(
+                        widget.blocked ? 'Seu teste grátis acabou' : 'Assine o Foco Academia',
+                        style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        status?.summary ?? 'Treinos prontos e treinos do seu jeito',
+                        widget.blocked
+                            ? 'Para continuar treinando, assine. Seus treinos e seu histórico ficam guardados.'
+                            : (status?.summary ?? 'Um plano só: tudo liberado'),
                         style: const TextStyle(color: Colors.white),
                       ),
                     ],
@@ -233,7 +258,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 const SizedBox(height: 8),
                 const Text(
                   'Renova automaticamente pelo mesmo valor até você cancelar na Play Store. '
-                  'Novas contas têm 15 dias grátis.',
+                  'Contas novas têm 14 dias grátis; depois é preciso assinar para usar o app.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white54, fontSize: 12),
                 ),

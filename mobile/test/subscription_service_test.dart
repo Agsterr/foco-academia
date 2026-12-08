@@ -117,7 +117,7 @@ void main() {
     expect(const SubscriptionStatus(premium: true, reason: 'COURTESY').summary, 'Acesso liberado para sua conta');
     expect(
       const SubscriptionStatus(premium: false, reason: 'NONE', academyStudent: true).summary,
-      'Assine para abrir a ficha do seu instrutor',
+      'Assine para continuar treinando',
     );
     expect(const SubscriptionStatus(premium: false, reason: 'NONE').summary, contains('Assine'));
   });

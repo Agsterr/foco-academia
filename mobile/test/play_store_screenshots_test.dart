@@ -225,7 +225,7 @@ Future<http.Response> _demoApi(http.Request r) async {
   final path = r.url.path;
   if (_unpaidAcademyStudent) {
     if (path == '/api/student/programs/active') {
-      return _json({'message': 'Assine o Foco Premium para abrir a ficha do seu instrutor.'}, 402);
+      return _json({'message': 'Seu teste grátis acabou. Assine o Foco Academia para continuar treinando.'}, 402);
     }
     if (path == '/api/student/subscription') {
       return _json({'premium': false, 'reason': 'NONE', 'enforced': true, 'academyStudent': true});
@@ -337,6 +337,8 @@ Future<http.Response> _demoApi(http.Request r) async {
   }
   return _json({'message': 'demo'}, 404);
 }
+
+void _noop() {}
 
 Future<void> _shot(
   WidgetTester tester,
@@ -560,6 +562,7 @@ void main() {
   for (final (name, screen) in [
     ('extra_ficha_bloqueada', const WorkoutsScreen()),
     ('extra_premium_academia', const PremiumScreen()),
+    ('extra_assine_para_continuar', const PremiumScreen(blocked: true, onLogout: _noop)),
   ]) {
     testWidgets(name, (tester) async {
       await tester.runAsync(_loadFonts);

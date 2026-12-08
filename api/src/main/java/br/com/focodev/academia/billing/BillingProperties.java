@@ -71,7 +71,7 @@ public record BillingProperties(
     }
 
     public int trialDaysOrDefault() {
-        return trialDays != null ? trialDays : 7;
+        return trialDays != null ? trialDays : 14;
     }
 
     public List<String> productIdsOrDefault() {

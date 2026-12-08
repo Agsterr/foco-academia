@@ -205,7 +205,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               const Text(
                 'Seus treinos, rotas de GPS, peso, perfil e assinatura neste app serão '
-                'apagados para sempre. Se você assina o Foco Premium, cancele também '
+                'apagados para sempre. Se você assina o Foco Academia, cancele também '
                 'na Google Play (Pagamentos e assinaturas).',
               ),
               const SizedBox(height: 16),

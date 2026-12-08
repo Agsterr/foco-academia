@@ -50,9 +50,7 @@ class SubscriptionStatus {
       return d <= 1 ? 'Teste grátis termina hoje' : 'Teste grátis: faltam $d dias';
     }
     if (subscribed) return autoRenewing ? 'Assinatura ativa' : 'Ativo até ${_date(expiresAt)}';
-    return academyStudent
-        ? 'Assine para abrir a ficha do seu instrutor'
-        : 'Assine para liberar treinos prontos e montar treinos';
+    return 'Assine para continuar treinando';
   }
 
   static String _date(DateTime? d) {
@@ -126,7 +124,7 @@ class PlayStoreGateway implements StoreGateway {
   Future<void> complete(PurchaseDetails purchase) => _iap.completePurchase(purchase);
 }
 
-/// Assinatura Foco Premium: compra no Google Play, confirmação no servidor e estado de acesso.
+/// Assinatura do Foco Academia: compra no Google Play, confirmação no servidor e estado de acesso.
 class SubscriptionService {
   SubscriptionService._();
   static final instance = SubscriptionService._();

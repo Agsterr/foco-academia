@@ -46,7 +46,7 @@ class SecureCredentialStore implements CredentialStore {
   Future<void> deletePassword() => _storage.delete(key: _key);
 }
 
-/// Recurso do Foco Premium sem assinatura ativa (a API responde 402).
+/// Recurso bloqueado: teste acabou e sem assinatura ativa (a API responde 402).
 class PaymentRequiredException implements Exception {
   PaymentRequiredException(this.message);
   final String message;
@@ -622,7 +622,7 @@ class AuthService {
       () => http.get(Uri.parse('$apiBase$path'), headers: _headers()),
     );
     if (response.statusCode == 402) {
-      throw PaymentRequiredException(_errorMessage(response, 'Recurso do Foco Premium.'));
+      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'));
     }
     if (response.statusCode != 200) {
       throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
@@ -635,7 +635,7 @@ class AuthService {
       () => http.get(Uri.parse('$apiBase$path'), headers: _headers()),
     );
     if (response.statusCode == 402) {
-      throw PaymentRequiredException(_errorMessage(response, 'Recurso do Foco Premium.'));
+      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'));
     }
     if (response.statusCode != 200) {
       throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
@@ -652,7 +652,7 @@ class AuthService {
     );
     if (response.statusCode == 404) return null;
     if (response.statusCode == 402) {
-      throw PaymentRequiredException(_errorMessage(response, 'Recurso do Foco Premium.'));
+      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'));
     }
     if (response.statusCode != 200) {
       throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
@@ -669,7 +669,7 @@ class AuthService {
       ),
     );
     if (response.statusCode == 402) {
-      throw PaymentRequiredException(_errorMessage(response, 'Recurso do Foco Premium.'));
+      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'));
     }
     if (response.statusCode != 200 && response.statusCode != 204) {
       throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));

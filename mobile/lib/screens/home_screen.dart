@@ -107,6 +107,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _loadVersion();
       _checkActiveRun();
       _loadTodayStats();
+      _loadSubscription();
     }
   }
 
@@ -231,6 +232,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
+
+    // Teste acabou e não assinou: o app inteiro fica bloqueado até assinar.
+    final sub = _subscription;
+    if (sub != null && sub.enforced && !sub.premium) {
+      return PremiumScreen(
+        key: const Key('subscription-gate'),
+        blocked: true,
+        onChanged: _loadSubscription,
+        onLogout: () async {
+          await AuthService.instance.logout();
+          if (!mounted) return;
+          await _goToLogin();
+        },
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -387,7 +403,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Foco Premium',
+                          const Text('Assinatura',
                               style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                           Text(_subscription!.summary, style: const TextStyle(color: Colors.white)),
                         ],

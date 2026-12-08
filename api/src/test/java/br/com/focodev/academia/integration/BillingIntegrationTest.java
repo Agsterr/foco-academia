@@ -87,7 +87,7 @@ class BillingIntegrationTest {
     }
 
     @Test
-    void newAccountStartsSevenDayTrial() throws Exception {
+    void newAccountStartsFourteenDayTrial() throws Exception {
         mockMvc.perform(get("/api/student/subscription").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.premium").value(true))
@@ -95,11 +95,11 @@ class BillingIntegrationTest {
                 .andExpect(jsonPath("$.enforced").value(true));
         var sub = subscriptionRepository.findByUserId(userId).orElseThrow();
         long days = Duration.between(Instant.now(), sub.getExpiresAt()).toDays();
-        org.assertj.core.api.Assertions.assertThat(days).isBetween(6L, 7L);
+        org.assertj.core.api.Assertions.assertThat(days).isBetween(13L, 14L);
     }
 
     @Test
-    void expiredTrialBlocksPremiumFeaturesButNotTheRestOfTheApp() throws Exception {
+    void expiredTrialBlocksTheStudentAppButNotTheSubscriptionScreen() throws Exception {
         expireTrial();
 
         mockMvc.perform(get("/api/student/subscription").header("Authorization", "Bearer " + token))
@@ -107,10 +107,11 @@ class BillingIntegrationTest {
                 .andExpect(jsonPath("$.reason").value("NONE"));
         mockMvc.perform(post("/api/student/templates/musculacao-iniciante/start").header("Authorization", "Bearer " + token))
                 .andExpect(status().isPaymentRequired());
-        mockMvc.perform(get("/api/student/templates").header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk());
-        mockMvc.perform(get("/api/student/stats").header("Authorization", "Bearer " + token))
-                .andExpect(status().isOk());
+        mockMvc.perform(post("/api/student/cardio-sessions/start")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType("application/json")
+                        .content("{\"clientSessionId\":\"" + java.util.UUID.randomUUID() + "\"}"))
+                .andExpect(status().isPaymentRequired());
     }
 
     @Test
