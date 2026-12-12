@@ -80,3 +80,18 @@ numa academia, preencher `BILLING_FREE_EMAILS` e fazer uma compra de teste.
 
 A compra só funciona no app baixado pela Play Store. No APK atual, a tela Foco Premium
 explica isso; a conta é a mesma, então o aluno pode instalar pela loja e continuar.
+
+## Situação na Play Console (12/12/2026)
+
+Três assinaturas ativas, todas com plano base `mensal` (só Brasil) e a oferta `teste-14-dias`
+(teste gratuito de 14 dias, para quem nunca teve a assinatura). As ofertas antigas `teste-15-dias`
+(8 dias) foram desativadas.
+
+| Assinatura | Preço |
+|---|---|
+| `foco_academia_mensal` (aluno avulso) | R$ 19,99 |
+| `foco_academia_aluno_mensal` (aluno de academia/personal) | R$ 14,99 |
+| `foco_academia_instrutor_mensal` (instrutor de academia) | R$ 29,99 (preço inicial, ajustável no Play Console) |
+
+No servidor: `BILLING_TRIAL_DAYS=0` (o teste é só o da Play) e `BILLING_ENFORCE=false` até a compra
+de teste com uma conta testadora de licença confirmar que o app destrava.
