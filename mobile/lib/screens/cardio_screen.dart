@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -473,7 +474,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
           _gpsStatus = _engine.isPaused
               ? (_manualPaused
                   ? 'Pausado — toque em Retomar'
-                  : 'Auto-pause — ande para continuar')
+                  : 'Auto-pause — ande para continuar'.tr)
               : 'GPS retomado — ${_engine.acceptedPoints.length} pontos';
         });
       }
@@ -497,14 +498,14 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       } catch (_) {
         workout = await CardioWorkoutCache.instance.load();
         if (workout != null) {
-          notice = 'Plano do coach carregado localmente (sem conexão com o servidor)';
+          notice = 'Plano do coach carregado localmente (sem conexão com o servidor)'.tr;
         }
       }
       if (workout == null || workout.intervals.isEmpty) {
         final cached = await CardioWorkoutCache.instance.load();
         if (cached != null && cached.intervals.isNotEmpty) {
           workout = cached;
-          notice ??= 'Usando último plano salvo neste aparelho';
+          notice ??= 'Usando último plano salvo neste aparelho'.tr;
         }
       }
       try {
@@ -569,7 +570,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
     if (_workout == null && snapshot.workoutId != null) {
       _workout = CardioWorkout(
         id: snapshot.workoutId!,
-        title: 'Treino outdoor',
+        title: 'Treino outdoor'.tr,
         type: 'INTERVAL',
         intervals: intervals,
       );
@@ -679,21 +680,21 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        title: const Text('Corrida em andamento'),
+        title: Text('Corrida em andamento'.tr),
         content: Text(
           'Há um treino interrompido '
           '(${(snapshot.distanceMeters / 1000).toStringAsFixed(2)} km, '
           '${_fmt(snapshot.movingElapsedSec > 0 ? snapshot.movingElapsedSec : snapshot.elapsedSec)}).\n\n'
-          'Deseja continuar o monitoramento?',
+          'Deseja continuar o monitoramento?'.tr,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Descartar'),
+            child: Text('Descartar'.tr),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Continuar'),
+            child: Text('Continuar'.tr),
           ),
         ],
       ),
@@ -754,7 +755,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       _startedAt = snapshot.startedAt;
       _gpsStatus = snapshot.manualPaused
           ? 'Pausado — toque em Retomar'
-          : 'Retomando GPS...';
+          : 'Retomando GPS...'.tr;
       _gpsLost = false;
       _lastCloudSeq = snapshot.points.isEmpty ? 0 : snapshot.points.last.sequenceNum + 1;
     });
@@ -784,7 +785,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
     return GpsService.instance.buildSettings(
       notificationTitle: _engine.isPaused
           ? 'Corrida pausada'
-          : 'Corrida em andamento',
+          : 'Corrida em andamento'.tr,
       notificationText: notifText,
       backgroundMode: _inBackground,
     );
@@ -792,19 +793,19 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
 
   Future<void> _startGpsTracking() async {
     setState(() {
-      _gpsStatus = 'Buscando sinal GPS...';
+      _gpsStatus = 'Buscando sinal GPS...'.tr;
       _gpsLost = false;
     });
     final current = await GpsService.instance.getCurrentFix();
     if (current != null) {
       _onPosition(current);
       if (mounted && !_gpsLost) {
-        setState(() => _gpsStatus = 'GPS ok — pode apagar a tela');
+        setState(() => _gpsStatus = 'GPS ok — pode apagar a tela'.tr);
       }
     } else if (mounted) {
       setState(
         () => _gpsStatus =
-            'Sem fix ainda — mantenha o GPS ligado e vá para área aberta',
+            'Sem fix ainda — mantenha o GPS ligado e vá para área aberta'.tr,
       );
     }
 
@@ -831,12 +832,12 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
         if (lost && !_wasGpsLost) {
           unawaited(_emitDiagnostic(
             GpsDiagnosticEvent.gpsLost,
-            message: 'Sinal GPS fraco ou ausente',
+            message: 'Sinal GPS fraco ou ausente'.tr,
           ));
         } else if (!lost && _wasGpsLost) {
           unawaited(_emitDiagnostic(
             GpsDiagnosticEvent.gpsRecovered,
-            message: 'Sinal GPS recuperado',
+            message: 'Sinal GPS recuperado'.tr,
           ));
         }
         _wasGpsLost = lost;
@@ -1095,14 +1096,14 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
         await _startGpsTracking();
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('GPS em segundo plano ativo — pode apagar a tela'),
-            duration: Duration(seconds: 3),
+          SnackBar(
+            content: Text('GPS em segundo plano ativo — pode apagar a tela'.tr),
+            duration: const Duration(seconds: 3),
           ),
         );
       } on SessionExpiredException {
         if (!mounted) return;
-        setState(() => _error = 'Sessão expirada. Faça login novamente.');
+        setState(() => _error = 'Sessão expirada. Faça login novamente.'.tr);
       } catch (e) {
         final msg = e is Exception
             ? e.toString().replaceFirst('Exception: ', '')
@@ -1131,9 +1132,9 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
         await _startGpsTracking();
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'Sem conexão com o servidor — GPS ativo; sincroniza ao finalizar',
+              'Sem conexão com o servidor — GPS ativo; sincroniza ao finalizar'.tr,
             ),
           ),
         );
@@ -1225,16 +1226,16 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       _autoPaused = result.autoPaused;
       _manualPaused = result.manualPaused;
       if (result.manualPaused) {
-        _gpsStatus = 'Pausado — toque em Retomar';
+        _gpsStatus = 'Pausado — toque em Retomar'.tr;
       } else if (result.autoPaused) {
-        _gpsStatus = 'Auto-pause — ande para continuar';
+        _gpsStatus = 'Auto-pause — ande para continuar'.tr;
       } else if (wasPaused && !result.isPaused) {
         _gpsStatus =
             'Retomado — ${_engine.displaySpeedKmh.toStringAsFixed(1)} km/h';
       } else if (_engine.acceptedPoints.length < 2) {
         _gpsStatus = _engine.weakGpsSignal
             ? 'GPS fraco — vá para área aberta (dentro de casa quase não funciona)'
-            : 'GPS ok — pode apagar a tela';
+            : 'GPS ok — pode apagar a tela'.tr;
       } else {
         final lapHint = _laps.lapCount >= 2 ? ' · ${_laps.lapCount} voltas' : '';
         if (_engine.weakGpsSignal) {
@@ -1286,7 +1287,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       _gpsLost = false;
       _gpsStatus = _manualPaused
           ? 'Pausado — toque em Retomar'
-          : 'Retomado — continue o treino';
+          : 'Retomado — continue o treino'.tr;
     });
     unawaited(_persistActiveRun(force: true));
     unawaited(CardioFeedback.playBeeps(1));
@@ -1335,11 +1336,11 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
     final points = _engine.acceptedPoints;
     if (points.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sem pontos GPS para exportar')),
+        SnackBar(content: Text('Sem pontos GPS para exportar'.tr)),
       );
       return;
     }
-    final title = _workout?.title ?? 'Treino outdoor';
+    final title = _workout?.title ?? 'Treino outdoor'.tr;
     final started = _startedAt ?? points.first.recordedAt;
     try {
       if (format == 'gpx') {
@@ -1423,9 +1424,9 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Treino não contabilizado — sem deslocamento suficiente.',
+            'Treino não contabilizado — sem deslocamento suficiente.'.tr,
           ),
         ),
       );
@@ -1447,16 +1448,16 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       final export = await showDialog<String>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Treino finalizado'),
+          title: Text('Treino finalizado'.tr),
           content: Text(
             'GPS: ${quality.display}\n'
             'Estimativa: $caloriesKcal kcal\n\n'
-            'Deseja exportar a rota (GPX/TCX)?',
+            'Deseja exportar a rota (GPX/TCX)?'.tr,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Agora não'),
+              child: Text('Agora não'.tr),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx, 'gpx'),
@@ -1532,7 +1533,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
           );
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Salvo offline — sincronize depois')),
+            SnackBar(content: Text('Salvo offline — sincronize depois'.tr)),
           );
           _finishing = false;
           return;
@@ -1545,7 +1546,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
         await HealthSyncService.instance.syncCompletedSession(
           CardioSession(
             id: _session?.id ?? _clientSessionId ?? '',
-            workoutTitle: _workout?.title ?? 'Treino outdoor',
+            workoutTitle: _workout?.title ?? 'Treino outdoor'.tr,
             startedAt: _startedAt,
             completedAt: DateTime.now(),
             distanceMeters: totalDistance,
@@ -1569,14 +1570,14 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
           content: Text(
             auto
                 ? 'Intervalos concluídos — treino sincronizado!'
-                : 'Treino sincronizado na nuvem!',
+                : 'Treino sincronizado na nuvem!'.tr,
           ),
           action: SnackBarAction(
-            label: 'Compartilhar',
+            label: 'Compartilhar'.tr,
             onPressed: () {
               unawaited(
                 ActivityShareService.instance.shareSummary(
-                  title: _workout?.title ?? 'Treino outdoor',
+                  title: _workout?.title ?? 'Treino outdoor'.tr,
                   distanceMeters: totalDistance,
                   elapsedMs: elapsedMs,
                   avgSpeedKmh: avgSpeedKmh,
@@ -1615,7 +1616,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Salvo offline — sincronize depois')),
+        SnackBar(content: Text('Salvo offline — sincronize depois'.tr)),
       );
     } finally {
       _finishing = false;
@@ -1648,7 +1649,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
           ? (_workout?.intervalsSummary.isNotEmpty == true
               ? _workout!.intervalsSummary
               : '${_intervals.length} fases · plano do coach')
-          : 'Plano do coach indisponível — escolha distância ou calorias',
+          : 'Plano do coach indisponível — escolha distância ou calorias'.tr,
       OutdoorGoalMode.intervals => _outdoorGoal.label,
       OutdoorGoalMode.distanceKm =>
         'Meta: ${_outdoorGoal.targetKm?.toStringAsFixed(1) ?? '?'} km',
@@ -1665,10 +1666,10 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
               '${km != null ? ' (≈ ${km.toStringAsFixed(1)} km caminhando)' : ''}';
         }(),
       OutdoorGoalMode.free => _workout == null
-          ? 'Modo livre — sem plano do coach'
+          ? 'Modo livre — sem plano do coach'.tr
           : (_intervals.isEmpty
               ? 'Treino do coach — modo contínuo'
-              : 'Plano do coach disponível — escolha "Coach" ou defina sua meta'),
+              : 'Plano do coach disponível — escolha "Coach" ou defina sua meta'.tr),
     };
   }
 
@@ -1763,7 +1764,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
   @override
   Widget build(BuildContext context) {
     final phase = _currentPhase;
-    final title = _workout?.title ?? 'Corrida/caminhada livre';
+    final title = _workout?.title ?? 'Corrida/caminhada livre'.tr;
     final mapPoints = _mapRoutePoints;
     final weakGps = _engine.weakGpsSignal;
     // Com GPS fraco a vel. instantânea mente — não mostra número louco.
@@ -1815,16 +1816,16 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       appBar: expanded
           ? null
           : AppBar(
-              title: const Text('Treino outdoor'),
+              title: Text('Treino outdoor'.tr),
               actions: [
                 if (!_running) const GuideHelpButton(GuideTip.cardio),
                 if (_engine.acceptedPoints.isNotEmpty)
                   PopupMenuButton<String>(
-                    tooltip: 'Exportar',
+                    tooltip: 'Exportar'.tr,
                     onSelected: (v) => unawaited(_export(v)),
-                    itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'gpx', child: Text('Exportar GPX')),
-                      PopupMenuItem(value: 'tcx', child: Text('Exportar TCX')),
+                    itemBuilder: (_) => [
+                      PopupMenuItem(value: 'gpx', child: Text('Exportar GPX'.tr)),
+                      PopupMenuItem(value: 'tcx', child: Text('Exportar TCX'.tr)),
                     ],
                     icon: const Icon(Icons.ios_share),
                   ),
@@ -1832,7 +1833,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                   IconButton(
                     onPressed: _loading ? null : _loadWorkout,
                     icon: const Icon(Icons.refresh),
-                    tooltip: 'Atualizar treino',
+                    tooltip: 'Atualizar treino'.tr,
                   ),
               ],
             ),
@@ -1921,11 +1922,11 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                             : _autoPaused
                                 ? 'Auto-pause ativo — ande para retomar'
                                 : _gpsLost
-                                    ? 'Sinal de GPS perdido. Tentando reconectar...'
+                                    ? 'Sinal de GPS perdido. Tentando reconectar...'.tr
                                     : (_energyThreat?.threatensBackgroundGps ==
                                             true
                                         ? 'Economia ligada: com tela apagada a rota pode sair torta'
-                                        : 'Pode apagar a tela — modo bolso ativo (GPS + nuvem)'),
+                                        : 'Pode apagar a tela — modo bolso ativo (GPS + nuvem)'.tr),
                         style: TextStyle(
                           color: _manualPaused ||
                                   _autoPaused ||
@@ -1957,7 +1958,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                                 Expanded(
                                   child: Text(
                                     _energyThreat!.shortWarning ??
-                                        'Economia de energia pode atrapalhar o GPS',
+                                        'Economia de energia pode atrapalhar o GPS'.tr,
                                     style: const TextStyle(
                                       color: Color(0xFFFDE68A),
                                       fontSize: 12,
@@ -1965,7 +1966,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: 'Abrir economia de energia',
+                                  tooltip: 'Abrir economia de energia'.tr,
                                   iconSize: 20,
                                   padding: EdgeInsets.zero,
                                   constraints: const BoxConstraints(),
@@ -1989,7 +1990,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                                   ),
                                 ),
                                 IconButton(
-                                  tooltip: 'Fechar',
+                                  tooltip: 'Fechar'.tr,
                                   iconSize: 20,
                                   padding: EdgeInsets.zero,
                                   constraints: const BoxConstraints(),
@@ -2013,8 +2014,8 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                               key: _routeMapKey,
                               height: 220,
                               statusMessage: _running
-                                  ? (_gpsStatus ?? 'Buscando sinal GPS...')
-                                  : 'Inicie para começar o rastreio GPS',
+                                  ? (_gpsStatus ?? 'Buscando sinal GPS...'.tr)
+                                  : 'Inicie para começar o rastreio GPS'.tr,
                               liveLatitude: liveLat,
                               liveLongitude: liveLng,
                               liveAccuracyMeters: _running
@@ -2090,7 +2091,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                                 _running
                                     ? (_gpsStatus ??
                                         'GPS ativo · ${_engine.acceptedPoints.length} pontos')
-                                    : 'Inicie para começar o rastreio GPS',
+                                    : 'Inicie para começar o rastreio GPS'.tr,
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(color: Colors.white70),
                               ),
@@ -2105,16 +2106,16 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                           const SizedBox(height: 12),
                           Row(
                             children: [
-                              Expanded(child: _Stat('Tempo', _fmt(_elapsed))),
+                              Expanded(child: _Stat('Tempo'.tr, _fmt(_elapsed))),
                               Expanded(
                                 child: _Stat(
-                                  'Pausado',
+                                  'Pausado'.tr,
                                   _fmt(_engine.pausedSec),
                                 ),
                               ),
                               Expanded(
                                 child: _Stat(
-                                  'Distância',
+                                  'Distância'.tr,
                                   '${(_engine.distanceMeters / 1000).toStringAsFixed(2)} km',
                                 ),
                               ),
@@ -2124,12 +2125,12 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                           Row(
                             children: [
                               Expanded(
-                                child: _Stat('Ritmo agora', currentPace),
+                                child: _Stat('Ritmo agora'.tr, currentPace),
                               ),
-                              Expanded(child: _Stat('Ritmo médio', avgPace)),
+                              Expanded(child: _Stat('Ritmo médio'.tr, avgPace)),
                               Expanded(
                                 child: _Stat(
-                                  'Elevação +',
+                                  'Elevação +'.tr,
                                   '${_engine.elevationGainMeters.toStringAsFixed(0)} m',
                                 ),
                               ),
@@ -2140,7 +2141,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                             children: [
                               Expanded(
                                 child: _Stat(
-                                  'Vel. agora',
+                                  'Vel. agora'.tr,
                                   currentSpeedLabel == '--'
                                       ? '--'
                                       : '$currentSpeedLabel km/h',
@@ -2148,7 +2149,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                               ),
                               Expanded(
                                 child: _Stat(
-                                  'Vel. média',
+                                  'Vel. média'.tr,
                                   avgSpeedLabel == '--'
                                       ? '--'
                                       : '$avgSpeedLabel km/h',
@@ -2156,7 +2157,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                               ),
                               Expanded(
                                 child: _Stat(
-                                  'Voltas',
+                                  'Voltas'.tr,
                                   '${_laps.lapCount}',
                                 ),
                               ),
@@ -2189,9 +2190,9 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                           ],
                           if (_engine.splits.isNotEmpty) ...[
                             const SizedBox(height: 12),
-                            const Text(
-                              'Splits por km',
-                              style: TextStyle(fontWeight: FontWeight.w600),
+                            Text(
+                              'Splits por km'.tr,
+                              style: const TextStyle(fontWeight: FontWeight.w600),
                             ),
                             const SizedBox(height: 6),
                             ..._engine.splits.reversed.take(8).map(
@@ -2256,9 +2257,9 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                         'Auto-pause',
                         style: TextStyle(fontSize: 14),
                       ),
-                      subtitle: const Text(
-                        'Pausa se ficar parado (~30s)',
-                        style: TextStyle(fontSize: 11, color: Colors.white54),
+                      subtitle: Text(
+                        'Pausa se ficar parado (~30s)'.tr,
+                        style: const TextStyle(fontSize: 11, color: Colors.white54),
                       ),
                       value: _autoPauseEnabled,
                       onChanged: (v) {
@@ -2289,7 +2290,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : const _ActionLabel('Iniciar'),
+                                : _ActionLabel('Iniciar'.tr),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -2307,7 +2308,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                                 ? _toggleManualPause
                                 : null,
                             child: _ActionLabel(
-                                _manualPaused ? 'Retomar' : 'Pausar'),
+                                _manualPaused ? 'Retomar' : 'Pausar'.tr),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -2323,7 +2324,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                                 ? () => _finish()
                                 : null,
                             child: _ActionLabel(
-                                _finishing ? 'Salvando...' : 'Finalizar'),
+                                _finishing ? 'Salvando...' : 'Finalizar'.tr),
                           ),
                         ),
                       ],
@@ -2439,7 +2440,7 @@ class _IntervalPlanCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            looping ? 'Seu intervalado' : 'Sequência do coach',
+            looping ? 'Seu intervalado' : 'Sequência do coach'.tr,
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white70,
@@ -2590,12 +2591,12 @@ class _MapHud extends StatelessWidget {
             ],
             Row(
               children: [
-                Expanded(child: _hudStat('Tempo', elapsed)),
-                Expanded(child: _hudStat('Distância', '$distanceKm km')),
-                Expanded(child: _hudStat('Ritmo', pace)),
+                Expanded(child: _hudStat('Tempo'.tr, elapsed)),
+                Expanded(child: _hudStat('Distância'.tr, '$distanceKm km')),
+                Expanded(child: _hudStat('Ritmo'.tr, pace)),
                 Expanded(
                   child: _hudStat(
-                    'Vel.',
+                    'Vel.'.tr,
                     speed == '--' ? '--' : '$speed km/h',
                   ),
                 ),
@@ -2610,18 +2611,18 @@ class _MapHud extends StatelessWidget {
                   backgroundColor: paused ? AppTheme.green : AppTheme.orange,
                   foregroundColor: Colors.white,
                 ),
-                child: Text(paused ? 'Retomar' : 'Pausar'),
+                child: Text(paused ? 'Retomar' : 'Pausar'.tr),
               ),
             ),
             const SizedBox(height: 4),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.fullscreen_exit_rounded, color: Colors.white38, size: 14),
-                SizedBox(width: 4),
+                const Icon(Icons.fullscreen_exit_rounded, color: Colors.white38, size: 14),
+                const SizedBox(width: 4),
                 Text(
-                  'Minimize o mapa para ver as estatísticas completas',
-                  style: TextStyle(color: Colors.white38, fontSize: 10),
+                  'Minimize o mapa para ver as estatísticas completas'.tr,
+                  style: const TextStyle(color: Colors.white38, fontSize: 10),
                 ),
               ],
             ),

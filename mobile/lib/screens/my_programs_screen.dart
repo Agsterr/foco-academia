@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../guide/guide_service.dart';
 import '../guide/guide_widgets.dart';
 
@@ -88,11 +89,11 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Apagar treino?'),
+        title: Text('Apagar treino?'.tr),
         content: Text('"${program.title}" sai da sua lista. Os treinos que você já fez continuam no histórico.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Apagar')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Cancelar'.tr)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text('Apagar'.tr)),
         ],
       ),
     );
@@ -107,14 +108,14 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
         if (!didPop) Navigator.of(context).pop(_changed);
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Meus treinos'), actions: const [GuideHelpButton(GuideTip.myPrograms)]),
+        appBar: AppBar(title: Text('Meus treinos'.tr), actions: const [GuideHelpButton(GuideTip.myPrograms)]),
         floatingActionButton: Padding(
           padding: EdgeInsets.only(bottom: systemBottomInset(context)),
           child: FloatingActionButton.extended(
             key: const Key('create-program'),
             onPressed: () => _openEditor(),
             icon: const Icon(Icons.add_rounded),
-            label: const Text('Montar treino'),
+            label: Text('Montar treino'.tr),
           ),
         ),
         body: _loading
@@ -127,8 +128,8 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
                     VibrantTile(
                         icon: Icons.auto_awesome_rounded,
                         gradient: AppTheme.berryGradient,
-                        title: 'Treinos prontos',
-                        subtitle: 'Musculação, corrida, spinning e bike por nível',
+                        title: 'Treinos prontos'.tr,
+                        subtitle: 'Musculação, corrida, spinning e bike por nível'.tr,
                         onTap: () async {
                           await Navigator.of(context).push(
                             MaterialPageRoute(builder: (_) => const TemplatesScreen()),
@@ -141,12 +142,12 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
                     if (_error != null)
                       Padding(padding: const EdgeInsets.all(24), child: Text(_error!, textAlign: TextAlign.center))
                     else if (_programs.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.all(24),
+                      Padding(
+                        padding: const EdgeInsets.all(24),
                         child: Text(
-                          'Você ainda não tem treinos. Monte o seu ou escolha um treino pronto.',
+                          'Você ainda não tem treinos. Monte o seu ou escolha um treino pronto.'.tr,
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.white54),
+                          style: const TextStyle(color: Colors.white54),
                         ),
                       )
                     else
@@ -185,9 +186,9 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
                   child: Text(p.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                 ),
                 if (p.active)
-                  const Padding(
-                    padding: EdgeInsets.only(right: 8),
-                    child: Text('Ativo', style: TextStyle(color: AppTheme.green, fontWeight: FontWeight.w700)),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Text('Ativo'.tr, style: const TextStyle(color: AppTheme.green, fontWeight: FontWeight.w700)),
                   ),
               ],
             ),
@@ -201,17 +202,17 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
                 if (!p.active)
                   TextButton(
                     onPressed: () => _run(() => WorkoutService.instance.activateProgram(p.id)),
-                    child: const Text('Usar este'),
+                    child: Text('Usar este'.tr),
                   ),
                 const Spacer(),
                 if (p.ownedByStudent) ...[
                   IconButton(
-                    tooltip: 'Editar',
+                    tooltip: 'Editar'.tr,
                     icon: const Icon(Icons.edit_outlined),
                     onPressed: () => _openEditor(p),
                   ),
                   IconButton(
-                    tooltip: 'Apagar',
+                    tooltip: 'Apagar'.tr,
                     icon: const Icon(Icons.delete_outline_rounded),
                     onPressed: () => _confirmDelete(p),
                   ),

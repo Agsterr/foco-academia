@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../services/staff_service.dart';
@@ -47,7 +48,7 @@ class _DashboardTabState extends State<DashboardTab> {
                 children: [
                   Text(friendlyError(snap.error!), textAlign: TextAlign.center),
                   const SizedBox(height: 16),
-                  FilledButton(onPressed: _reload, child: const Text('Tentar de novo')),
+                  FilledButton(onPressed: _reload, child: Text('Tentar de novo'.tr)),
                 ],
               ),
             ),
@@ -70,9 +71,9 @@ class _DashboardTabState extends State<DashboardTab> {
                 trailing: SegmentedButton<bool>(
                   showSelectedIcon: false,
                   style: const ButtonStyle(visualDensity: VisualDensity.compact),
-                  segments: const [
-                    ButtonSegment(value: false, label: Text('Treinos')),
-                    ButtonSegment(value: true, label: Text('Alunos')),
+                  segments: [
+                    ButtonSegment(value: false, label: Text('Treinos'.tr)),
+                    ButtonSegment(value: true, label: Text('Alunos'.tr)),
                   ],
                   selected: {_showStudents},
                   onSelectionChanged: (v) => setState(() => _showStudents = v.first),
@@ -125,7 +126,7 @@ class _KpiGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final d = dashboard;
     final tiles = [
-      _Kpi('Alunos', '${d.students}', Icons.groups_rounded,
+      _Kpi('Alunos'.tr, '${d.students}', Icons.groups_rounded,
           d.personal ? null : '${d.instructors} instrutor${d.instructors == 1 ? '' : 'es'}',
           gradient: AppTheme.brandGradient),
       _Kpi('Treinaram na semana', '${d.activeStudents7d}', Icons.local_fire_department_rounded, null,

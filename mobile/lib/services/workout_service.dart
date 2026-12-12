@@ -1,4 +1,5 @@
 import '../services/auth_service.dart';
+import '../l10n/strings.dart';
 
 const weekDayOrder = [
   'MONDAY',
@@ -338,7 +339,7 @@ class SessionComplete {
     return SessionComplete(
       session: WorkoutSession.fromJson(json['session'] as Map<String, dynamic>),
       stats: StudentStats.fromJson(json['stats'] as Map<String, dynamic>),
-      message: json['message'] as String? ?? 'Treino concluído!',
+      message: json['message'] as String? ?? 'Treino concluído!'.tr,
     );
   }
 }
@@ -381,9 +382,9 @@ class WorkoutTemplate {
       );
 }
 
-const templateModalities = {
-  'MUSCULACAO': 'Musculação',
-  'CORRIDA': 'Corrida',
+Map<String, String> get templateModalities => {
+  'MUSCULACAO': 'Musculação'.tr,
+  'CORRIDA': 'Corrida'.tr,
   'SPINNING': 'Spinning',
   'BIKE': 'Bike',
 };
@@ -448,7 +449,7 @@ class WorkoutService {
           for (final (i, d) in days.indexed)
             {
               'weekDay': d.weekDay,
-              'muscleGroup': d.isRest ? 'Descanso' : (d.title.trim().isEmpty ? null : d.title.trim()),
+              'muscleGroup': d.isRest ? 'Descanso'.tr : (d.title.trim().isEmpty ? null : d.title.trim()),
               'restDay': d.isRest,
               'sortOrder': i + 1,
               'exercises': [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 import '../../guide/guide_service.dart';
 import '../../guide/guide_widgets.dart';
 import '../premium_screen.dart';
@@ -123,7 +124,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
                     children: [
                       Text(_error!, textAlign: TextAlign.center),
                       const SizedBox(height: 16),
-                      FilledButton(onPressed: _loadAccess, child: const Text('Tentar de novo')),
+                      FilledButton(onPressed: _loadAccess, child: Text('Tentar de novo'.tr)),
                     ],
                   ),
                 ),
@@ -142,7 +143,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
       ),
       if (access.manager && !access.personal)
         _StaffTab('Instrutores', Icons.badge_rounded, InstructorsTab(service: _service)),
-      _StaffTab('Retorno', Icons.forum_rounded, FeedbackTab(service: _service, manager: access.manager)),
+      _StaffTab('Retorno'.tr, Icons.forum_rounded, FeedbackTab(service: _service, manager: access.manager)),
     ];
     final index = _tab.clamp(0, tabs.length - 1);
 
@@ -179,7 +180,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
           key: const Key('staff-logout'),
           onPressed: _logout,
           icon: const Icon(Icons.logout, size: 20),
-          label: const Text('Sair'),
+          label: Text('Sair'.tr),
         ),
       );
 }
@@ -195,7 +196,7 @@ class _StaffTab {
 String friendlyError(Object e) {
   final msg = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
   if (msg.contains('SocketException') || msg.contains('ClientException') || msg.contains('Failed host lookup')) {
-    return 'Sem conexão com a internet. Verifique e tente novamente.';
+    return 'Sem conexão com a internet. Verifique e tente novamente.'.tr;
   }
   return msg;
 }
@@ -260,7 +261,7 @@ class AsyncListViewState<T> extends State<AsyncListView<T>> {
               const SizedBox(height: 60),
               Text(friendlyError(snap.error!), textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              Center(child: FilledButton(onPressed: reload, child: const Text('Tentar de novo'))),
+              Center(child: FilledButton(onPressed: reload, child: Text('Tentar de novo'.tr))),
             ],
           );
         }

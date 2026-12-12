@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../services/staff_service.dart';
 import 'invite_sheet.dart';
@@ -101,7 +102,7 @@ class _InstructorsTabState extends State<InstructorsTab> {
             ? 'Ele não consegue mais entrar. Os alunos dele continuam na academia; troque o instrutor deles na aba Alunos.'
             : 'Ele volta a entrar no app.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text('Cancelar'.tr)),
           FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(i.active ? 'Desativar' : 'Reativar')),
         ],
       ),

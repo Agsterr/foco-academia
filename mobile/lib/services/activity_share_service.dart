@@ -1,4 +1,5 @@
 import 'package:share_plus/share_plus.dart';
+import '../l10n/strings.dart';
 
 import 'cardio_service.dart';
 import 'gps_tracking_engine.dart';
@@ -50,7 +51,7 @@ class ActivityShareService {
 
   Future<void> shareSession(CardioSession session) {
     return shareSummary(
-      title: session.workoutTitle ?? 'Treino outdoor',
+      title: session.workoutTitle ?? 'Treino outdoor'.tr,
       distanceMeters: session.distanceMeters ?? 0,
       elapsedMs: session.elapsedMs ?? 0,
       avgSpeedKmh: session.avgSpeedKmh,

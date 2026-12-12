@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../l10n/strings.dart';
 
 import 'auth_service.dart';
 import 'cardio_workout_cache.dart';
@@ -42,7 +43,7 @@ class CardioWorkout {
     final intervals = parseIntervals(json['intervals'] ?? json['intervalsJson']);
     return CardioWorkout(
       id: json['id'] as String,
-      title: json['title'] as String? ?? 'Treino outdoor',
+      title: json['title'] as String? ?? 'Treino outdoor'.tr,
       type: json['type'] as String? ?? 'RUN',
       intervals: intervals,
       active: json['active'] as bool? ?? false,
@@ -56,7 +57,7 @@ class CardioWorkout {
     final intervals = parseIntervals(json['intervals']);
     return CardioWorkout(
       id: json['id'] as String,
-      title: json['title'] as String? ?? 'Treino outdoor',
+      title: json['title'] as String? ?? 'Treino outdoor'.tr,
       type: json['type'] as String? ?? 'INTERVAL',
       intervals: intervals,
       active: json['active'] as bool? ?? false,

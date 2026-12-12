@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../guide/guide_service.dart';
 import '../guide/guide_widgets.dart';
 
@@ -34,7 +35,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
     super.initState();
     maybeShowGuideTip(context, GuideTip.programEditor);
     final program = widget.program;
-    final defaultTitle = widget.studentName != null ? 'Treino de ${widget.studentName!.split(' ').first}' : 'Meu treino';
+    final defaultTitle = widget.studentName != null ? 'Treino de ${widget.studentName!.split(' ').first}' : 'Meu treino'.tr;
     _title = TextEditingController(text: program?.title ?? defaultTitle);
     final byWeekDay = {for (final d in program?.days ?? const <WorkoutDay>[]) d.weekDay: d};
     _days = [
@@ -76,11 +77,11 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
   Future<void> _save() async {
     final title = _title.text.trim();
     if (title.isEmpty) {
-      _snack('Dê um nome para o treino.');
+      _snack('Dê um nome para o treino.'.tr);
       return;
     }
     if (_days.every((d) => d.isRest)) {
-      _snack('Adicione exercícios em pelo menos um dia.');
+      _snack('Adicione exercícios em pelo menos um dia.'.tr);
       return;
     }
     setState(() => _saving = true);
@@ -118,7 +119,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
             ? 'Ficha de ${widget.studentName!.split(' ').first}'
             : widget.program == null
                 ? 'Montar treino'
-                : 'Editar treino'),
+                : 'Editar treino'.tr),
         actions: [
           const GuideHelpButton(GuideTip.programEditor),
           TextButton(
@@ -126,7 +127,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
             onPressed: _saving ? null : _save,
             child: _saving
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Salvar'),
+                : Text('Salvar'.tr),
           ),
         ],
       ),
@@ -137,12 +138,12 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
             key: const Key('program-title'),
             controller: _title,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(labelText: 'Nome do treino'),
+            decoration: InputDecoration(labelText: 'Nome do treino'.tr),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Dia sem exercícios fica como descanso.',
-            style: TextStyle(color: Colors.white54, fontSize: 12),
+          Text(
+            'Dia sem exercícios fica como descanso.'.tr,
+            style: const TextStyle(color: Colors.white54, fontSize: 12),
           ),
           const SizedBox(height: 12),
           for (final day in _days) _dayCard(day),
@@ -168,9 +169,9 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
                   ),
                 ),
                 if (day.isRest)
-                  const Padding(
-                    padding: EdgeInsets.only(right: 8),
-                    child: Text('Descanso', style: TextStyle(color: Colors.white54)),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Text('Descanso'.tr, style: const TextStyle(color: Colors.white54)),
                   ),
               ],
             ),
@@ -178,8 +179,8 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
               const SizedBox(height: 8),
               TextFormField(
                 initialValue: day.title,
-                decoration: const InputDecoration(
-                  labelText: 'Foco do dia (ex.: Peito e tríceps)',
+                decoration: InputDecoration(
+                  labelText: 'Foco do dia (ex.: Peito e tríceps)'.tr,
                   isDense: true,
                 ),
                 onChanged: (v) => day.title = v,
@@ -193,7 +194,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
                 key: Key('add-exercise-${day.weekDay}'),
                 onPressed: () => _addExercise(day),
                 icon: const Icon(Icons.add_rounded),
-                label: const Text('Adicionar exercício'),
+                label: Text('Adicionar exercício'.tr),
               ),
             ),
           ],
@@ -219,7 +220,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
               initialValue: '${e.sets}',
               keyboardType: TextInputType.number,
               textAlign: TextAlign.center,
-              decoration: const InputDecoration(labelText: 'Séries', isDense: true),
+              decoration: InputDecoration(labelText: 'Séries'.tr, isDense: true),
               onChanged: (v) => e.sets = int.tryParse(v) ?? e.sets,
             ),
           ),
@@ -229,7 +230,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
             child: TextFormField(
               initialValue: e.duration ?? e.reps,
               textAlign: TextAlign.center,
-              decoration: const InputDecoration(labelText: 'Reps', isDense: true),
+              decoration: InputDecoration(labelText: 'Reps'.tr, isDense: true),
               onChanged: (v) {
                 e.reps = v;
                 e.duration = null;
@@ -237,7 +238,7 @@ class _ProgramEditorScreenState extends State<ProgramEditorScreen> {
             ),
           ),
           IconButton(
-            tooltip: 'Remover',
+            tooltip: 'Remover'.tr,
             icon: const Icon(Icons.close_rounded, size: 20),
             onPressed: () => setState(() => day.exercises.removeAt(index)),
           ),
@@ -288,9 +289,9 @@ class _ExercisePickerState extends State<_ExercisePicker> {
                 key: const Key('exercise-search'),
                 controller: _query,
                 autofocus: true,
-                decoration: const InputDecoration(
-                  labelText: 'Buscar ou digitar exercício',
-                  prefixIcon: Icon(Icons.search_rounded),
+                decoration: InputDecoration(
+                  labelText: 'Buscar ou digitar exercício'.tr,
+                  prefixIcon: const Icon(Icons.search_rounded),
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -304,7 +305,7 @@ class _ExercisePickerState extends State<_ExercisePicker> {
                   Padding(
                     padding: const EdgeInsets.only(right: 6),
                     child: ChoiceChip(
-                      label: const Text('Todos'),
+                      label: Text('Todos'.tr),
                       selected: _muscle == null,
                       onSelected: (_) => setState(() => _muscle = null),
                     ),
@@ -330,7 +331,7 @@ class _ExercisePickerState extends State<_ExercisePicker> {
                       key: const Key('custom-exercise'),
                       leading: const Icon(Icons.edit_note_rounded),
                       title: Text('Usar "$typed"'),
-                      subtitle: const Text('Exercício digitado por você'),
+                      subtitle: Text('Exercício digitado por você'.tr),
                       onTap: () => Navigator.pop(context, ExerciseDraft(name: typed)),
                     ),
                   for (final e in _results)
@@ -343,7 +344,7 @@ class _ExercisePickerState extends State<_ExercisePicker> {
                         style: const TextStyle(fontSize: 12),
                       ),
                       trailing: IconButton(
-                        tooltip: 'Ver o movimento',
+                        tooltip: 'Ver o movimento'.tr,
                         icon: const Icon(Icons.play_circle_outline_rounded),
                         onPressed: () => showMovementSheet(context, name: e.name, description: e.description),
                       ),

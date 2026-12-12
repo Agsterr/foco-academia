@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -58,7 +59,7 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
   Widget build(BuildContext context) {
     final s = _stats;
     return Scaffold(
-      appBar: AppBar(title: const Text('Estatísticas')),
+      appBar: AppBar(title: Text('Estatísticas'.tr)),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : s == null
@@ -74,7 +75,7 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                         children: [
                           Expanded(child: _Tile('Total', '${s.totalKm.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
                           const SizedBox(width: 8),
-                          Expanded(child: _Tile('Hoje', '${s.kmToday.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
+                          Expanded(child: _Tile('Hoje'.tr, '${s.kmToday.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
                         ],
                       ),
                       const SizedBox(height: 8),
@@ -98,7 +99,7 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Expanded(child: _Tile('Hoje', '${s.caloriesToday} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                          Expanded(child: _Tile('Hoje'.tr, '${s.caloriesToday} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
                           const SizedBox(width: 8),
                           Expanded(child: _Tile('7 dias', '${s.caloriesLast7Days} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
                         ],
@@ -242,7 +243,7 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                       const SizedBox(height: 8),
                       _Tile('Maior duração', '${s.maxDurationMinutes} min', gradient: AppTheme.goldGradient, icon: Icons.timer_rounded),
                       const SizedBox(height: 8),
-                      _Tile('Sequência', '${s.currentStreakDays} dias', gradient: AppTheme.goldGradient, icon: Icons.bolt_rounded),
+                      _Tile('Sequência'.tr, '${s.currentStreakDays} dias', gradient: AppTheme.goldGradient, icon: Icons.bolt_rounded),
                       const SizedBox(height: 12),
                       Text(
                         s.estimateDisclaimer,

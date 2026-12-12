@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -252,7 +253,7 @@ class _OpenInvitesSheetState extends State<_OpenInvitesSheet> {
               for (final i in invites)
                 Card(
                   child: ListTile(
-                    title: Text(i.name ?? (i.role == 'INSTRUTOR' ? 'Instrutor' : 'Aluno')),
+                    title: Text(i.name ?? (i.role == 'INSTRUTOR' ? 'Instrutor' : 'Aluno'.tr)),
                     subtitle: Text(
                       '${i.formattedCode} · ${i.role == 'INSTRUTOR' ? 'instrutor' : 'aluno'}'
                       '${i.instructorName != null && i.role != 'INSTRUTOR' ? ' de ${i.instructorName}' : ''}'

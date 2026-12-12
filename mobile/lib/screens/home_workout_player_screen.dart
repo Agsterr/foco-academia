@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -235,23 +236,23 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
     final choice = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Sair do treino?'),
+        title: Text('Sair do treino?'.tr),
         content: Text(
           canSave
               ? 'Você já fez $_doneSteps exercício(s). Pode encerrar agora e salvar o que fez, ou sair sem salvar.'
-              : 'Você ainda não concluiu nenhum exercício. O treino não será salvo.',
+              : 'Você ainda não concluiu nenhum exercício. O treino não será salvo.'.tr,
         ),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, 'continue'),
-              child: const Text('Continuar')),
+              child: Text('Continuar'.tr)),
           if (canSave)
             TextButton(
                 onPressed: () => Navigator.pop(ctx, 'save'),
-                child: const Text('Encerrar e salvar')),
+                child: Text('Encerrar e salvar'.tr)),
           TextButton(
             onPressed: () => Navigator.pop(ctx, 'leave'),
-            child: const Text('Sair', style: TextStyle(color: AppTheme.red)),
+            child: Text('Sair'.tr, style: const TextStyle(color: AppTheme.red)),
           ),
         ],
       ),
@@ -301,7 +302,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
             : _step.workSeconds;
     final accent =
         isRest ? AppTheme.teal : (isReady ? AppTheme.amber : shown.color);
-    final label = isReady ? 'PREPARE-SE' : (isRest ? 'DESCANSO' : 'EXERCÍCIO');
+    final label = isReady ? 'PREPARE-SE' : (isRest ? 'DESCANSO' : 'EXERCÍCIO'.tr);
     final stepNumber =
         (isRest ? _index + 2 : _index + 1).clamp(1, _w.steps.length);
 
@@ -313,7 +314,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
             children: [
               IconButton(
                 key: const Key('hw-close'),
-                tooltip: 'Sair',
+                tooltip: 'Sair'.tr,
                 onPressed: _confirmExit,
                 icon: const Icon(Icons.close_rounded),
               ),
@@ -329,7 +330,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
               ),
               IconButton(
                 key: const Key('hw-sound'),
-                tooltip: _sound ? 'Desligar voz e bipes' : 'Ligar voz e bipes',
+                tooltip: _sound ? 'Desligar voz e bipes' : 'Ligar voz e bipes'.tr,
                 onPressed: () => setState(() => _sound = !_sound),
                 icon: Icon(_sound
                     ? Icons.volume_up_rounded
@@ -436,7 +437,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                   key: const Key('hw-prev'),
                   icon: Icons.skip_previous_rounded,
                   onTap: _previous,
-                  tooltip: 'Anterior'),
+                  tooltip: 'Anterior'.tr),
               _TimerRing(
                 seconds: _remaining,
                 total: total,
@@ -449,7 +450,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                   key: const Key('hw-skip'),
                   icon: Icons.skip_next_rounded,
                   onTap: _advance,
-                  tooltip: 'Pular'),
+                  tooltip: 'Pular'.tr),
             ],
           ),
         ),
@@ -480,7 +481,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                         color: Colors.white, size: 56),
                     const SizedBox(height: 8),
                     Text(
-                      partial ? 'Bom trabalho!' : 'Treino concluído!',
+                      partial ? 'Bom trabalho!' : 'Treino concluído!'.tr,
                       key: const Key('hw-summary-title'),
                       style: const TextStyle(
                           color: Colors.white,
@@ -511,7 +512,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                             child: _SummaryStat(
                                 icon: Icons.fitness_center_rounded,
                                 value: '${log.exercises}',
-                                label: 'exercícios')),
+                                label: 'exercícios'.tr)),
                       ],
                     ),
                   ],
@@ -589,7 +590,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                 ),
               ),
               if (result.newBadges.isNotEmpty) ...[
-                const SectionHeader('Nova conquista',
+                SectionHeader('Nova conquista'.tr,
                     gradient: AppTheme.goldGradient),
                 for (final b in result.newBadges)
                   _Panel(
@@ -623,10 +624,10 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                   ),
               ],
               const SizedBox(height: 8),
-              const Text(
-                'Calorias estimadas pelo seu peso e pela intensidade do treino.',
+              Text(
+                'Calorias estimadas pelo seu peso e pela intensidade do treino.'.tr,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white38, fontSize: 11),
+                style: const TextStyle(color: Colors.white38, fontSize: 11),
               ),
             ],
           ),
@@ -635,7 +636,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
           child: GradientButton(
             key: const Key('hw-finish'),
-            label: 'Concluir',
+            label: 'Concluir'.tr,
             icon: Icons.check_rounded,
             onPressed: () => Navigator.of(context).pop(true),
           ),

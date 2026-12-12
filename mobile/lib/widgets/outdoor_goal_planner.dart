@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../core/theme/app_theme.dart';
 
 import '../services/calorie_estimator.dart';
@@ -245,7 +246,7 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
                   OutdoorGoalMode.free => 'Livre',
                   OutdoorGoalMode.coach => 'Coach',
                   OutdoorGoalMode.intervals => 'Intervalado',
-                  OutdoorGoalMode.distanceKm => 'Distância',
+                  OutdoorGoalMode.distanceKm => 'Distância'.tr,
                   OutdoorGoalMode.caloriesKcal => 'Calorias',
                 };
                 return ChoiceChip(
@@ -315,7 +316,7 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
                   Expanded(
                     child: IntervalPhaseDurationField(
                       key: const Key('interval-run-field'),
-                      label: 'Corrida',
+                      label: 'Corrida'.tr,
                       seconds: widget.goal.runSec,
                       onChanged: (sec) {
                         widget.onChanged(_goalWithPhase(runSec: sec));
@@ -344,11 +345,11 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
                       controller: _kmCtrl,
                       keyboardType:
                           const TextInputType.numberWithOptions(decimal: true),
-                      decoration: const InputDecoration(
-                        labelText: 'Distância',
+                      decoration: InputDecoration(
+                        labelText: 'Distância'.tr,
                         hintText: 'ex. 7.5',
                         suffixText: 'km',
-                        border: OutlineInputBorder(),
+                        border: const OutlineInputBorder(),
                         isDense: true,
                       ),
                       onChanged: _onIntervalKmChanged,

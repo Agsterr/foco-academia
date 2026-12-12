@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -63,7 +64,7 @@ Future<void> showGuideTip(BuildContext context, GuideTip tip) {
             const SizedBox(height: 4),
             GradientButton(
               key: const Key('guide-tip-ok'),
-              label: 'Entendi',
+              label: 'Entendi'.tr,
               icon: Icons.check_rounded,
               onPressed: () => Navigator.pop(ctx),
             ),
@@ -96,7 +97,7 @@ class GuideHelpButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IconButton(
         key: Key('guide-help-${tip.name}'),
-        tooltip: 'Como usar esta tela',
+        tooltip: 'Como usar esta tela'.tr,
         icon: const Icon(Icons.help_outline_rounded),
         onPressed: () => showGuideTip(context, tip),
       );

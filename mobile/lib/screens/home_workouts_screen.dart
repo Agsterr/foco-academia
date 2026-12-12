@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../guide/guide_service.dart';
 import '../guide/guide_widgets.dart';
 
@@ -59,17 +60,17 @@ class _HomeWorkoutsScreenState extends State<HomeWorkoutsScreen> {
     final bottom = MediaQuery.viewPaddingOf(context).bottom;
     final workouts = [for (final w in homeWorkouts) if (_filter == null || w.level == _filter) w];
     return Scaffold(
-      appBar: AppBar(title: const Text('Treino em casa'), actions: const [GuideHelpButton(GuideTip.homeWorkouts)]),
+      appBar: AppBar(title: Text('Treino em casa'.tr), actions: const [GuideHelpButton(GuideTip.homeWorkouts)]),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.fromLTRB(16, 4, 16, 24 + bottom),
           children: [
             _ProgressCard(stats: _stats),
-            const SectionHeader('Escolha a intensidade'),
+            SectionHeader('Escolha a intensidade'.tr),
             Wrap(
               runSpacing: 8,
               children: [
-                _LevelChip(label: 'Todos', color: AppTheme.brand, selected: _filter == null, onTap: () => setState(() => _filter = null)),
+                _LevelChip(label: 'Todos'.tr, color: AppTheme.brand, selected: _filter == null, onTap: () => setState(() => _filter = null)),
                 for (final l in HomeLevel.values)
                   _LevelChip(
                     key: Key('hw-filter-${l.name}'),
@@ -92,7 +93,7 @@ class _HomeWorkoutsScreenState extends State<HomeWorkoutsScreen> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _WorkoutCard(workout: w, kcal: w.estimateKcal(_weightKg), onTap: () => _open(w)),
               ),
-            const SectionHeader('Conquistas', gradient: AppTheme.goldGradient),
+            SectionHeader('Conquistas'.tr, gradient: AppTheme.goldGradient),
             _BadgesGrid(earned: _stats.earnedBadgeIds),
           ],
         ),
@@ -155,9 +156,9 @@ class _ProgressCard extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              Expanded(child: _Stat(icon: Icons.local_fire_department_rounded, value: '${stats.streak}', label: 'dias seguidos')),
-              Expanded(child: _Stat(icon: Icons.bolt_rounded, value: '${stats.totalKcal}', label: 'kcal no total')),
-              Expanded(child: _Stat(icon: Icons.fitness_center_rounded, value: '${stats.totalExercises}', label: 'exercícios')),
+              Expanded(child: _Stat(icon: Icons.local_fire_department_rounded, value: '${stats.streak}', label: 'dias seguidos'.tr)),
+              Expanded(child: _Stat(icon: Icons.bolt_rounded, value: '${stats.totalKcal}', label: 'kcal no total'.tr)),
+              Expanded(child: _Stat(icon: Icons.fitness_center_rounded, value: '${stats.totalExercises}', label: 'exercícios'.tr)),
             ],
           ),
           const SizedBox(height: 16),
@@ -211,7 +212,7 @@ class _ProgressCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text('Calorias dos últimos 7 dias', style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 11)),
+          Text('Calorias dos últimos 7 dias'.tr, style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 11)),
         ],
       ),
     );
@@ -482,13 +483,13 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
                             Expanded(
                               child: _Stat(icon: Icons.local_fire_department_rounded, value: '~${workout.estimateKcal(weightKg)}', label: 'kcal'),
                             ),
-                            Expanded(child: _Stat(icon: Icons.fitness_center_rounded, value: '${workout.steps.length}', label: 'exercícios')),
+                            Expanded(child: _Stat(icon: Icons.fitness_center_rounded, value: '${workout.steps.length}', label: 'exercícios'.tr)),
                           ],
                         ),
                       ],
                     ),
                   ),
-                  const SectionHeader('Exercícios'),
+                  SectionHeader('Exercícios'.tr),
                   for (var i = 0; i < workout.steps.length; i++) _StepTile(index: i + 1, step: workout.steps[i], color: level.color),
                   const SizedBox(height: 4),
                   const Text(
@@ -503,7 +504,7 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(16, 4, 16, 12 + (bottom > 0 ? 0 : 4)),
               child: GradientButton(
                 key: const Key('hw-start'),
-                label: 'Começar treino',
+                label: 'Começar treino'.tr,
                 icon: Icons.play_arrow_rounded,
                 gradient: level.gradient,
                 onPressed: () => _start(context),

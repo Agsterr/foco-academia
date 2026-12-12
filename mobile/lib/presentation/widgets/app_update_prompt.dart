@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../data/services/app_update_service.dart';
@@ -157,7 +158,7 @@ class AppUpdatePrompt {
                   if (!force)
                     TextButton(
                       onPressed: downloading ? null : () => Navigator.pop(dialogContext),
-                      child: const Text('Agora não'),
+                      child: Text('Agora não'.tr),
                     ),
                   if (apkReady)
                     TextButton(

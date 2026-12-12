@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../guide/guide_service.dart';
 import '../guide/guide_widgets.dart';
 
@@ -82,8 +83,8 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
                   'salvas em "Meus treinos".',
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Começar')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Cancelar'.tr)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text('Começar'.tr)),
         ],
       ),
     );
@@ -122,7 +123,7 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Treinos prontos'), actions: const [GuideHelpButton(GuideTip.templates)]),
+      appBar: AppBar(title: Text('Treinos prontos'.tr), actions: const [GuideHelpButton(GuideTip.templates)]),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
@@ -153,7 +154,7 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
                     runSpacing: 4,
                     children: [
                       ChoiceChip(
-                        label: const Text('Todos os níveis'),
+                        label: Text('Todos os níveis'.tr),
                         selected: _level == null,
                         onSelected: (_) => setState(() => _level = null),
                       ),
@@ -318,7 +319,7 @@ class _TemplateCard extends StatelessWidget {
                   loading: starting,
                   onPressed: onStart,
                   icon: Icons.play_arrow_rounded,
-                  label: 'Começar este treino',
+                  label: 'Começar este treino'.tr,
                 ),
               ],
             ),

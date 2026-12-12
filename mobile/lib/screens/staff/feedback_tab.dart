@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../services/staff_service.dart';
 import 'dashboard_tab.dart';
@@ -208,7 +209,7 @@ class _ResponseDialogState extends State<_ResponseDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text('Cancelar'.tr)),
         FilledButton(
           key: const Key('send-response'),
           onPressed: () => Navigator.pop(context, _controller.text.trim()),

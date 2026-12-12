@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -153,7 +154,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
     final mapPoints = _points
         .map((p) => RoutePointView(latitude: p.latitude, longitude: p.longitude))
         .toList();
-    final title = s.workoutTitle ?? 'Treino outdoor';
+    final title = s.workoutTitle ?? 'Treino outdoor'.tr;
 
     return Scaffold(
       appBar: AppBar(
@@ -183,9 +184,9 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                 );
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'gpx', child: Text('Exportar GPX')),
-              PopupMenuItem(value: 'tcx', child: Text('Exportar TCX')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'gpx', child: Text('Exportar GPX'.tr)),
+              PopupMenuItem(value: 'tcx', child: Text('Exportar TCX'.tr)),
             ],
           ),
         ],
@@ -200,7 +201,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                   followUser: true,
                   liveLatitude: _current.latitude,
                   liveLongitude: _current.longitude,
-                  statusMessage: _playing ? 'Reproduzindo…' : 'Pausado',
+                  statusMessage: _playing ? 'Reproduzindo…' : 'Pausado'.tr,
                 ),
                 Expanded(
                   child: SingleChildScrollView(
@@ -216,9 +217,9 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          _m('Tempo', _fmt(_elapsedSec)),
+                          _m('Tempo'.tr, _fmt(_elapsedSec)),
                           _m(
-                            'Distância',
+                            'Distância'.tr,
                             '${(_distanceAcc / 1000).toStringAsFixed(2)} km',
                           ),
                           _m(

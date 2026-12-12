@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/ui/insets.dart';
 import '../services/ble_scale_service.dart';
@@ -168,7 +169,7 @@ class ScaleScanSheetState extends State<ScaleScanSheet> {
               const SizedBox(height: 8),
               OutlinedButton(
                 onPressed: _busy ? null : _start,
-                child: const Text('Tentar de novo'),
+                child: Text('Tentar de novo'.tr),
               ),
             ],
             const SizedBox(height: 12),
@@ -245,7 +246,7 @@ class ScaleScanSheetState extends State<ScaleScanSheet> {
                 BleScaleService.instance.stopScan();
                 Navigator.of(context).pop();
               },
-              child: const Text('Cancelar'),
+              child: Text('Cancelar'.tr),
             ),
           ],
         ),

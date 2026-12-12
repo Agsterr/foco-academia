@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../guide/guide_service.dart';
 import '../guide/guide_widgets.dart';
 
@@ -66,7 +67,7 @@ class _WeightScreenState extends State<WeightScreen> {
   Future<void> _saveManual() async {
     final value = double.tryParse(_weightCtrl.text.replaceAll(',', '.'));
     if (value == null || value < 20 || value > 500) {
-      setState(() => _status = 'Informe um peso válido (kg)');
+      setState(() => _status = 'Informe um peso válido (kg)'.tr);
       return;
     }
     setState(() => _saving = true);
@@ -91,7 +92,7 @@ class _WeightScreenState extends State<WeightScreen> {
       final rounded = double.parse(kg.toStringAsFixed(1));
       await WeightService.instance.add(
         weightKg: rounded,
-        notes: 'Medição via balança Bluetooth',
+        notes: 'Medição via balança Bluetooth'.tr,
         source: 'SCALE_BLE',
       );
       setState(() => _status = 'Peso $rounded kg salvo da balança');
@@ -124,7 +125,7 @@ class _WeightScreenState extends State<WeightScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Evolução e peso'),
+        title: Text('Evolução e peso'.tr),
         actions: [
           const GuideHelpButton(GuideTip.weight),
           IconButton(
@@ -148,9 +149,9 @@ class _WeightScreenState extends State<WeightScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Text(
-                          'Balança Bluetooth',
-                          style: TextStyle(fontWeight: FontWeight.w600),
+                        Text(
+                          'Balança Bluetooth'.tr,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 4),
                         const Text(
@@ -163,7 +164,7 @@ class _WeightScreenState extends State<WeightScreen> {
                           onPressed: _saving ? null : _openScaleSheet,
                           icon: const Icon(Icons.bluetooth_searching),
                           label: Text(
-                            _saving ? 'Salvando…' : 'Buscar / conectar balança',
+                            _saving ? 'Salvando…' : 'Buscar / conectar balança'.tr,
                           ),
                         ),
                       ],
@@ -177,9 +178,9 @@ class _WeightScreenState extends State<WeightScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Text(
-                          'Registrar peso (manual)',
-                          style: TextStyle(fontWeight: FontWeight.w600),
+                        Text(
+                          'Registrar peso (manual)'.tr,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 8),
                         TextField(
@@ -187,15 +188,15 @@ class _WeightScreenState extends State<WeightScreen> {
                           keyboardType: const TextInputType.numberWithOptions(
                             decimal: true,
                           ),
-                          decoration: const InputDecoration(
-                            labelText: 'Peso (kg)',
-                            border: OutlineInputBorder(),
+                          decoration: InputDecoration(
+                            labelText: 'Peso (kg)'.tr,
+                            border: const OutlineInputBorder(),
                           ),
                         ),
                         const SizedBox(height: 12),
                         FilledButton(
                           onPressed: _saving ? null : _saveManual,
-                          child: const Text('Salvar'),
+                          child: Text('Salvar'.tr),
                         ),
                       ],
                     ),
@@ -208,9 +209,9 @@ class _WeightScreenState extends State<WeightScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Text(
-                          'Relógio de corrida',
-                          style: TextStyle(fontWeight: FontWeight.w600),
+                        Text(
+                          'Relógio de corrida'.tr,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 4),
                         const Text(
@@ -222,7 +223,7 @@ class _WeightScreenState extends State<WeightScreen> {
                         OutlinedButton.icon(
                           onPressed: _saving ? null : _importWatch,
                           icon: const Icon(Icons.watch),
-                          label: const Text('Importar GPX / TCX'),
+                          label: Text('Importar GPX / TCX'.tr),
                         ),
                       ],
                     ),
@@ -236,15 +237,15 @@ class _WeightScreenState extends State<WeightScreen> {
                   ),
                 ],
                 const SizedBox(height: 16),
-                const Text(
-                  'Histórico',
-                  style: TextStyle(fontWeight: FontWeight.w600),
+                Text(
+                  'Histórico'.tr,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 8),
                 if (_items.isEmpty)
-                  const Text(
-                    'Nenhuma medição ainda.',
-                    style: TextStyle(color: Colors.white54),
+                  Text(
+                    'Nenhuma medição ainda.'.tr,
+                    style: const TextStyle(color: Colors.white54),
                   ),
                 ..._items.take(20).map(
                       (m) => ListTile(
@@ -273,12 +274,12 @@ class _WeightScreenState extends State<WeightScreen> {
   String _sourceLabel(String source) {
     switch (source) {
       case 'SCALE_BLE':
-        return 'Balança';
+        return 'Balança'.tr;
       case 'WATCH':
       case 'IMPORT':
-        return 'Relógio/import';
+        return 'Relógio/import'.tr;
       default:
-        return 'Manual';
+        return 'Manual'.tr;
     }
   }
 }
@@ -291,12 +292,12 @@ class _WeightSparkline extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-      return const Card(
+      return Card(
         child: Padding(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           child: Text(
-            'Sem dados para o gráfico ainda.',
-            style: TextStyle(color: Colors.white54),
+            'Sem dados para o gráfico ainda.'.tr,
+            style: const TextStyle(color: Colors.white54),
           ),
         ),
       );
@@ -314,9 +315,9 @@ class _WeightSparkline extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Text(
-                  'Evolução',
-                  style: TextStyle(fontWeight: FontWeight.w600),
+                Text(
+                  'Evolução'.tr,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 const Spacer(),
                 Text(

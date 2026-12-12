@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../services/staff_service.dart';
 import 'staff_home_screen.dart';
@@ -91,7 +92,7 @@ class _PersonFormState extends State<_PersonForm> {
                 key: const Key('person-name'),
                 controller: _name,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Nome'),
+                decoration: InputDecoration(labelText: 'Nome'.tr),
                 validator: (v) => (v == null || v.trim().length < 2) ? 'Informe o nome' : null,
               ),
               const SizedBox(height: 12),
@@ -100,7 +101,7 @@ class _PersonFormState extends State<_PersonForm> {
                 controller: _email,
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
-                decoration: const InputDecoration(labelText: 'E-mail'),
+                decoration: InputDecoration(labelText: 'E-mail'.tr),
                 validator: (v) => (v == null || !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim()))
                     ? 'Informe um e-mail válido'
                     : null,

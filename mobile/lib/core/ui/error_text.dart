@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../l10n/strings.dart';
 
 /// Texto de erro para mostrar ao usuário, em português claro:
 /// - tira o prefixo técnico "Exception: " das mensagens da API;
@@ -18,7 +19,7 @@ String errorText(Object error) {
       text.contains('Connection refused') ||
       text.contains('Connection reset') ||
       text.contains('HandshakeException')) {
-    return 'Sem conexão com a internet. Verifique e tente novamente.';
+    return 'Sem conexão com a internet. Verifique e tente novamente.'.tr;
   }
   final status = RegExp(r'^Erro (\d{3})$').firstMatch(text);
   if (status != null) {

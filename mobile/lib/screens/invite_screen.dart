@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/ui/vibrant.dart';
 import '../services/auth_service.dart';
@@ -76,7 +77,7 @@ class _InviteScreenState extends State<InviteScreen> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Convite')),
+      appBar: AppBar(title: Text('Convite'.tr)),
       body: SafeArea(
         child: FutureBuilder<Map<String, dynamic>>(
           future: _preview,
@@ -117,8 +118,8 @@ class _InviteScreenState extends State<InviteScreen> {
                           value: _hasAccount,
                           onChanged: _loading ? null : (v) => setState(() => _hasAccount = v),
                           contentPadding: EdgeInsets.zero,
-                          title: const Text('Já tenho conta no app'),
-                          subtitle: const Text('Seus treinos e histórico continuam; só passa a ser da academia.'),
+                          title: Text('Já tenho conta no app'.tr),
+                          subtitle: Text('Seus treinos e histórico continuam; só passa a ser da academia.'.tr),
                         ),
                       if (!_hasAccount) ...[
                         TextFormField(
@@ -127,9 +128,9 @@ class _InviteScreenState extends State<InviteScreen> {
                           textCapitalization: TextCapitalization.words,
                           textInputAction: TextInputAction.next,
                           autofillHints: const [AutofillHints.name],
-                          decoration: const InputDecoration(
-                            labelText: 'Seu nome',
-                            prefixIcon: Icon(Icons.person_outline_rounded),
+                          decoration: InputDecoration(
+                            labelText: 'Seu nome'.tr,
+                            prefixIcon: const Icon(Icons.person_outline_rounded),
                           ),
                           validator: (v) => (v == null || v.trim().length < 2) ? 'Informe seu nome' : null,
                         ),
@@ -142,9 +143,9 @@ class _InviteScreenState extends State<InviteScreen> {
                         textInputAction: TextInputAction.next,
                         autocorrect: false,
                         autofillHints: const [AutofillHints.email],
-                        decoration: const InputDecoration(
-                          labelText: 'E-mail',
-                          prefixIcon: Icon(Icons.alternate_email_rounded),
+                        decoration: InputDecoration(
+                          labelText: 'E-mail'.tr,
+                          prefixIcon: const Icon(Icons.alternate_email_rounded),
                         ),
                         validator: (v) => (v == null || !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim()))
                             ? 'Informe um e-mail válido'
@@ -158,10 +159,10 @@ class _InviteScreenState extends State<InviteScreen> {
                         textInputAction: _hasAccount ? TextInputAction.done : TextInputAction.next,
                         autofillHints: [_hasAccount ? AutofillHints.password : AutofillHints.newPassword],
                         decoration: InputDecoration(
-                          labelText: _hasAccount ? 'Senha da sua conta' : 'Crie uma senha (mínimo 6)',
+                          labelText: _hasAccount ? 'Senha da sua conta' : 'Crie uma senha (mínimo 6)'.tr,
                           prefixIcon: const Icon(Icons.lock_outline_rounded),
                           suffixIcon: IconButton(
-                            tooltip: _showPassword ? 'Ocultar senha' : 'Mostrar senha',
+                            tooltip: _showPassword ? 'Ocultar senha' : 'Mostrar senha'.tr,
                             icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
                             onPressed: () => setState(() => _showPassword = !_showPassword),
                           ),
@@ -174,9 +175,9 @@ class _InviteScreenState extends State<InviteScreen> {
                           key: const Key('invite-confirm'),
                           controller: _confirm,
                           obscureText: !_showPassword,
-                          decoration: const InputDecoration(
-                            labelText: 'Confirme a senha',
-                            prefixIcon: Icon(Icons.lock_outline_rounded),
+                          decoration: InputDecoration(
+                            labelText: 'Confirme a senha'.tr,
+                            prefixIcon: const Icon(Icons.lock_outline_rounded),
                           ),
                           validator: (v) => v != _password.text ? 'As senhas não conferem' : null,
                         ),
@@ -199,7 +200,7 @@ class _InviteScreenState extends State<InviteScreen> {
                         onPressed: _loading ? null : _accept,
                         loading: _loading,
                         icon: _hasAccount ? Icons.link_rounded : Icons.celebration_rounded,
-                        label: _hasAccount ? 'Vincular minha conta' : 'Aceitar convite',
+                        label: _hasAccount ? 'Vincular minha conta' : 'Aceitar convite'.tr,
                       ),
                       const SizedBox(height: 16),
                       Row(

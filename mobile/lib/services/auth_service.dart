@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../l10n/strings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -10,7 +11,7 @@ import '../data/services/app_update_service.dart';
 import 'online_auth_gate.dart';
 
 class SessionExpiredException implements Exception {
-  SessionExpiredException([this.message = 'Sessão expirada. Faça login novamente.']);
+  SessionExpiredException([String? message]) : message = message ?? 'Sessão expirada. Faça login novamente.'.tr;
   final String message;
 
   @override
@@ -569,7 +570,7 @@ class AuthService {
       final body = jsonDecode(response.body);
       if (body is Map) {
         final msg = (body['message'] as String?) ?? '';
-        if (msg.contains('Academia') ||
+        if (msg.contains('Academia'.tr) ||
             msg.contains('bloqueado') ||
             msg.contains('desativada')) {
           return false;
