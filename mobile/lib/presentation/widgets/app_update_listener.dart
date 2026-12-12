@@ -25,10 +25,8 @@ class _AppUpdateListenerState extends State<AppUpdateListener>
   var _forceAutoDownloadStarted = false;
   int? _readyVersionCode;
 
-  static const _packageConflictHint =
-      'Se o Android mostrou "conflito com pacote existente", desinstale o Foco Academia, '
-      'baixe o APK no painel admin (App mobile) e instale de novo. '
-      'Depois disso, as próximas atualizações pelo app devem funcionar.';
+  static String get _packageConflictHint =>
+      'Se o Android mostrou "conflito com pacote existente", desinstale o Foco Academia, baixe o APK no painel admin (App mobile) e instale de novo. Depois disso, as próximas atualizações pelo app devem funcionar.'.tr;
 
   @override
   void initState() {

@@ -21,14 +21,14 @@ Map<String, String> get weekDayLabels => {
   'SUNDAY': 'Domingo'.tr,
 };
 
-const weekDayShort = {
-  'MONDAY': 'Seg',
-  'TUESDAY': 'Ter',
-  'WEDNESDAY': 'Qua',
-  'THURSDAY': 'Qui',
-  'FRIDAY': 'Sex',
-  'SATURDAY': 'Sáb',
-  'SUNDAY': 'Dom',
+Map<String, String> get weekDayShort => {
+  'MONDAY': 'Seg'.tr,
+  'TUESDAY': 'Ter'.tr,
+  'WEDNESDAY': 'Qua'.tr,
+  'THURSDAY': 'Qui'.tr,
+  'FRIDAY': 'Sex'.tr,
+  'SATURDAY': 'Sáb'.tr,
+  'SUNDAY': 'Dom'.tr,
 };
 
 Map<String, String> get ratingLabels => {
@@ -211,7 +211,7 @@ class WorkoutProgram {
   /// Rótulo de origem mostrado na lista "Meus treinos".
   String get originLabel {
     if (!ownedByStudent) {
-      return instructorName == null ? 'Da academia' : 'Da academia · $instructorName';
+      return instructorName == null ? 'Da academia' : 'Da academia · {0}'.trf({'0': instructorName});
     }
     return templateKey == null ? 'Criado por você' : 'Treino pronto';
   }

@@ -626,7 +626,7 @@ class AuthService {
       throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'.tr));
     }
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     return jsonDecode(response.body) as Map<String, dynamic>;
   }
@@ -639,7 +639,7 @@ class AuthService {
       throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'.tr));
     }
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     final decoded = jsonDecode(response.body);
     if (decoded is List) return decoded;
@@ -656,7 +656,7 @@ class AuthService {
       throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'.tr));
     }
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     return jsonDecode(response.body) as Map<String, dynamic>;
   }
@@ -673,7 +673,7 @@ class AuthService {
       throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'.tr));
     }
     if (response.statusCode != 200 && response.statusCode != 204) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     if (response.body.isEmpty) return {};
     return jsonDecode(response.body) as Map<String, dynamic>;
@@ -688,7 +688,7 @@ class AuthService {
       ),
     );
     if (response.statusCode != 200 && response.statusCode != 204) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     if (response.body.isEmpty) return {};
     return jsonDecode(response.body) as Map<String, dynamic>;
@@ -698,7 +698,7 @@ class AuthService {
       () => http.delete(Uri.parse('$apiBase$path'), headers: _headers()),
     );
     if (!_isSuccess(response.statusCode)) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
   }
 

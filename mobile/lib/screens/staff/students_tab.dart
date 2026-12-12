@@ -144,12 +144,12 @@ class _StudentsTabState extends State<StudentsTab> {
                       onPressed: () => showOpenInvites(context, service: widget.service),
                     ),
                     ChoiceChip(
-                      label: Text('Todos (${all.length})'),
+                      label: Text('Todos ({0})'.trf({'0': all.length})),
                       selected: !_onlyIdle,
                       onSelected: (_) => setState(() => _onlyIdle = false),
                     ),
                     ChoiceChip(
-                      label: Text('Sem treinar há 14 dias ($idle)'),
+                      label: Text('Sem treinar há 14 dias ({0})'.trf({'0': idle})),
                       selected: _onlyIdle,
                       onSelected: (_) => setState(() => _onlyIdle = true),
                     ),
@@ -219,11 +219,11 @@ class _StudentsTabState extends State<StudentsTab> {
         final saved = await Navigator.of(context).push<bool>(
           MaterialPageRoute(builder: (_) => ProgramEditorScreen(studentId: s.id, studentName: s.name)),
         );
-        if (saved == true) _snack('Ficha enviada para ${s.name}.');
+        if (saved == true) _snack('Ficha enviada para {0}.'.trf({'0': s.name}));
       case 'instructor':
         await _changeInstructor(s);
       case 'release':
-        await _run(() => widget.service.releaseDevices(s.id), 'Aparelho liberado. ${s.name} já pode entrar no celular novo.');
+        await _run(() => widget.service.releaseDevices(s.id), 'Aparelho liberado. {0} já pode entrar no celular novo.'.trf({'0': s.name}));
       case 'active':
         await _run(() => widget.service.setActive(s.id, !s.active), s.active ? 'Aluno desativado.' : 'Aluno reativado.'.tr);
     }
@@ -254,7 +254,7 @@ class _StudentsTabState extends State<StudentsTab> {
               ListTile(
                 leading: Icon(i.id == s.instructorId ? Icons.radio_button_checked : Icons.radio_button_off),
                 title: Text(i.name),
-                subtitle: Text('${i.students} alunos'),
+                subtitle: Text('{0} alunos'.trf({'0': i.students})),
                 onTap: () => Navigator.pop(context, i),
               ),
           ],
@@ -262,7 +262,7 @@ class _StudentsTabState extends State<StudentsTab> {
       ),
     );
     if (picked == null || picked.id == s.instructorId) return;
-    await _run(() => widget.service.assignInstructor(s.id, picked.id), '${s.name} agora é aluno de ${picked.name}.');
+    await _run(() => widget.service.assignInstructor(s.id, picked.id), '{0} agora é aluno de {1}.'.trf({'0': s.name, '1': picked.name}));
   }
 
   Future<void> _run(Future<void> Function() action, String done) async {
@@ -304,7 +304,7 @@ class _StudentCard extends StatelessWidget {
         onTap: onTap,
         leading: PersonAvatar(name: s.name, dimmed: !s.active),
         title: Text(
-          s.active ? s.name : '${s.name} (desativado)',
+          s.active ? s.name : '{0} (desativado)'.trf({'0': s.name}),
           style: TextStyle(color: s.active ? null : scheme.onSurfaceVariant),
         ),
         subtitle: Text(details, style: TextStyle(color: idle ? Colors.amber : scheme.onSurfaceVariant, fontSize: 12)),

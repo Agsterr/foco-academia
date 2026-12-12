@@ -311,7 +311,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Risco ${r.overallRiskScore.round()}% · ${r.summary}',
+            'Risco {0}% · {1}'.trf({'0': r.overallRiskScore.round(), '1': r.summary}),
             style: TextStyle(
               color: r.suspiciousActivity
                   ? Colors.orangeAccent
@@ -321,7 +321,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
           ),
           if (r.trendLabel != null)
             Text(
-              'Perfil: ${r.trendLabel}',
+              'Perfil: {0}'.trf({'0': r.trendLabel}),
               style: const TextStyle(fontSize: 12, color: Colors.white54),
             ),
           const SizedBox(height: 8),

@@ -143,7 +143,7 @@ class AppUpdatePrompt {
                       const SizedBox(height: 16),
                       LinearProgressIndicator(value: progress > 0 ? progress : null),
                       const SizedBox(height: 8),
-                      Text('${(progress * 100).clamp(0, 100).toStringAsFixed(0)}% baixado'),
+                      Text('{0}% baixado'.trf({'0': (progress * 100).clamp(0, 100).toStringAsFixed(0)})),
                     ] else if (apkReady) ...[
                       const SizedBox(height: 12),
                       Text('Download concluído. Toque em Instalar.'.tr),

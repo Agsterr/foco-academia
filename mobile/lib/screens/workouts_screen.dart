@@ -163,7 +163,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                           child: _StatCard(
                             icon: Icons.emoji_events_rounded,
                             value: '${_stats!.totalWorkoutsCompleted}',
-                            label: 'treinos',
+                            label: 'treinos'.tr,
                             gradient: AppTheme.berryGradient,
                           ),
                         ),
@@ -316,7 +316,7 @@ class _DayCard extends StatelessWidget {
                       ),
                       if (!isRest)
                         Text(
-                          day.exercises.isEmpty ? 'Sem exercícios' : '${day.exercises.length} exercícios',
+                          day.exercises.isEmpty ? 'Sem exercícios' : '{0} exercícios'.trf({'0': day.exercises.length}),
                           style: TextStyle(
                             color: day.exercises.isEmpty ? AppTheme.amber : AppTheme.muted,
                             fontSize: 13,

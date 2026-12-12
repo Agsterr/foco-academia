@@ -224,7 +224,7 @@ class _Indicators extends StatelessWidget {
         children: [
           _ProgressRow(
             label: 'Engajamento semanal'.tr,
-            detail: '${(engagement * 100).round()}% dos alunos treinaram nos últimos 7 dias',
+            detail: '{0}% dos alunos treinaram nos últimos 7 dias'.trf({'0': (engagement * 100).round()}),
             value: engagement,
           ),
           const Divider(height: 20),
@@ -449,8 +449,8 @@ class _RankingRow extends StatelessWidget {
               children: [
                 Text(stats.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                 Text(
-                  '${stats.students} alunos · ${stats.sessions30d} treinos'
-                  '${stats.pendingSuggestions > 0 ? ' · ${stats.pendingSuggestions} recado(s)' : ''}',
+                  '{0} alunos · {1} treinos'.trf({'0': stats.students, '1': stats.sessions30d}) +
+                  (stats.pendingSuggestions > 0 ? ' · ${stats.pendingSuggestions} recado(s)' : ''),
                   style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
                 ),
               ],
@@ -485,8 +485,8 @@ class _PlanCard extends StatelessWidget {
             color: over ? Colors.amber : Theme.of(context).colorScheme.primary),
         title: Text(d.personal ? 'Seu plano de personal' : 'Plano da academia'.tr),
         subtitle: Text(
-          '$price${d.students} de ${d.planIncludedStudents} alunos incluídos'
-          '${over ? '\nVocê passou do limite do plano. Fale com a Foco para ajustar.' : ''}',
+          '{0}{1} de {2} alunos incluídos'.trf({'0': price, '1': d.students, '2': d.planIncludedStudents}) +
+          (over ? '\nVocê passou do limite do plano. Fale com a Foco para ajustar.' : ''),
         ),
         isThreeLine: over,
       ),

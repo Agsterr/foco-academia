@@ -279,8 +279,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            'Recebeu convite do seu instrutor? Toque no link da mensagem '
-                            'ou em "Tenho um código de convite".',
+                            'Recebeu convite do seu instrutor? Toque no link da mensagem ou em "Tenho um código de convite".'.tr,
                             textAlign: TextAlign.center,
                             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
                           ),

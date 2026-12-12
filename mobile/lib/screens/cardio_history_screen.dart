@@ -173,7 +173,7 @@ class _CardioHistoryScreenState extends State<CardioHistoryScreen> {
                         ],
                         Text(
                           _consistency != null
-                              ? 'Treinos · ${_consistency!.monthLabel}'
+                              ? 'Treinos · {0}'.trf({'0': _consistency!.monthLabel})
                               : 'Treinos'.tr,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),

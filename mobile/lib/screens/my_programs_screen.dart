@@ -90,7 +90,7 @@ class _MyProgramsScreenState extends State<MyProgramsScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Apagar treino?'.tr),
-        content: Text('"${program.title}" sai da sua lista. Os treinos que você já fez continuam no histórico.'),
+        content: Text('"{0}" sai da sua lista. Os treinos que você já fez continuam no histórico.'.trf({'0': program.title})),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Cancelar'.tr)),
           FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text('Apagar'.tr)),

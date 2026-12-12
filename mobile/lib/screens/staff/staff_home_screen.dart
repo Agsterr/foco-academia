@@ -137,7 +137,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
       if (access.manager)
         _StaffTab('Painel'.tr, Icons.insights_rounded, DashboardTab(service: _service)),
       _StaffTab(
-        access.manager ? 'Alunos' : 'Meus alunos'.tr,
+        access.manager ? 'Alunos'.tr : 'Meus alunos'.tr,
         Icons.groups_rounded,
         StudentsTab(service: _service, manager: access.manager, personal: access.personal, canBuildPrograms: isInstructor),
       ),
@@ -155,7 +155,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
             Text(tabs[index].label),
             if (access.academyName != null)
               Text(
-                access.personal ? 'Personal · ${access.academyName}' : access.academyName!,
+                access.personal ? 'Personal · {0}'.trf({'0': access.academyName}) : access.academyName!,
                 style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
           ],
@@ -208,9 +208,9 @@ String relativeDay(DateTime? at, {DateTime? now}) {
   final days = today.difference(DateUtils.dateOnly(at)).inDays;
   if (days <= 0) return 'hoje';
   if (days == 1) return 'ontem';
-  if (days < 30) return 'há $days dias';
+  if (days < 30) return 'há {0} dias'.trf({'0': days});
   final months = days ~/ 30;
-  return months == 1 ? 'há 1 mês' : 'há $months meses';
+  return months == 1 ? 'há 1 mês' : 'há {0} meses'.trf({'0': months});
 }
 
 /// Lista com carregamento, erro e "puxar para atualizar".

@@ -179,8 +179,7 @@ class InviteResult extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          'Vale para uma pessoa só, em um aparelho, e vence em 7 dias. '
-          'Se o link for repassado e alguém usar antes, ele para de funcionar para os outros.',
+          'Vale para uma pessoa só, em um aparelho, e vence em 7 dias. Se o link for repassado e alguém usar antes, ele para de funcionar para os outros.'.tr,
           style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
         ),
         const SizedBox(height: 16),

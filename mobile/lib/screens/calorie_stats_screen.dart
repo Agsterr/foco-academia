@@ -99,17 +99,17 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Expanded(child: _Tile('Hoje'.tr, '${s.caloriesToday} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                          Expanded(child: _Tile('Hoje'.tr, '{0} kcal'.trf({'0': s.caloriesToday}), gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
                           const SizedBox(width: 8),
-                          Expanded(child: _Tile('7 dias'.tr, '${s.caloriesLast7Days} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                          Expanded(child: _Tile('7 dias'.tr, '{0} kcal'.trf({'0': s.caloriesLast7Days}), gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Expanded(child: _Tile('30 dias'.tr, '${s.caloriesLast30Days} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                          Expanded(child: _Tile('30 dias'.tr, '{0} kcal'.trf({'0': s.caloriesLast30Days}), gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
                           const SizedBox(width: 8),
-                          Expanded(child: _Tile('12 meses'.tr, '${s.caloriesLast12Months} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                          Expanded(child: _Tile('12 meses'.tr, '{0} kcal'.trf({'0': s.caloriesLast12Months}), gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -225,7 +225,7 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                                     ),
                                     if (r.caloriesKcal != null)
                                       Text(
-                                        '${r.caloriesKcal} kcal',
+                                        '{0} kcal'.trf({'0': r.caloriesKcal}),
                                         style: const TextStyle(color: Colors.orangeAccent, fontSize: 12),
                                       ),
                                   ],
@@ -239,11 +239,11 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                       const SizedBox(height: 8),
                       _Tile('Maior distância'.tr, '${s.maxDistanceKm.toStringAsFixed(2)} km', gradient: AppTheme.goldGradient, icon: Icons.route_rounded),
                       const SizedBox(height: 8),
-                      _Tile('Maior gasto calórico'.tr, '${s.maxCaloriesSingleSession} kcal', gradient: AppTheme.goldGradient, icon: Icons.local_fire_department_rounded),
+                      _Tile('Maior gasto calórico'.tr, '{0} kcal'.trf({'0': s.maxCaloriesSingleSession}), gradient: AppTheme.goldGradient, icon: Icons.local_fire_department_rounded),
                       const SizedBox(height: 8),
-                      _Tile('Maior duração'.tr, '${s.maxDurationMinutes} min', gradient: AppTheme.goldGradient, icon: Icons.timer_rounded),
+                      _Tile('Maior duração'.tr, '{0} min'.trf({'0': s.maxDurationMinutes}), gradient: AppTheme.goldGradient, icon: Icons.timer_rounded),
                       const SizedBox(height: 8),
-                      _Tile('Sequência'.tr, '${s.currentStreakDays} dias', gradient: AppTheme.goldGradient, icon: Icons.bolt_rounded),
+                      _Tile('Sequência'.tr, '{0} dias'.trf({'0': s.currentStreakDays}), gradient: AppTheme.goldGradient, icon: Icons.bolt_rounded),
                       const SizedBox(height: 12),
                       Text(
                         s.estimateDisclaimer,

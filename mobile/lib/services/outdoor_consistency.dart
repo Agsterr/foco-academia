@@ -107,14 +107,14 @@ class OutdoorConsistency {
     'SUNDAY',
   ];
 
-  static const weekDayShort = {
-    'MONDAY': 'Seg',
-    'TUESDAY': 'Ter',
-    'WEDNESDAY': 'Qua',
-    'THURSDAY': 'Qui',
-    'FRIDAY': 'Sex',
-    'SATURDAY': 'Sáb',
-    'SUNDAY': 'Dom',
+  static Map<String, String> get weekDayShort => {
+    'MONDAY': 'Seg'.tr,
+    'TUESDAY': 'Ter'.tr,
+    'WEDNESDAY': 'Qua'.tr,
+    'THURSDAY': 'Qui'.tr,
+    'FRIDAY': 'Sex'.tr,
+    'SATURDAY': 'Sáb'.tr,
+    'SUNDAY': 'Dom'.tr,
   };
 
   static List<String> get _monthNames => [

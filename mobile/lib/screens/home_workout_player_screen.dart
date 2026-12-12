@@ -72,7 +72,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
       unawaited(_guard(() => WakelockPlus.enable()));
     }
     if (_weightKg == null) unawaited(_loadWeight());
-    _cue(() => CardioFeedback.say('Prepare-se. ${_step.exercise.name}'));
+    _cue(() => CardioFeedback.say('${'Prepare-se.'.tr} ${_step.exercise.name.tr}'));
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
 
@@ -135,7 +135,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
     _phase = _Phase.rest;
     _remaining = _step.restSeconds;
     _haptic(HapticFeedback.mediumImpact);
-    _cue(() => CardioFeedback.say('Descanse. A seguir, ${next.name}'));
+    _cue(() => CardioFeedback.say('Descanse. A seguir, {0}'.trf({'0': next.name})));
   }
 
   /// Avança para a próxima fase (também usado para pular).
@@ -195,7 +195,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
     final seconds = _actualWork + _actualRest;
     final log = HomeWorkoutLog(
       workoutId: _w.id,
-      title: _w.title,
+      title: _w.title.tr,
       level: _level.name,
       at: DateTime.now(),
       seconds: seconds,
@@ -239,7 +239,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
         title: Text('Sair do treino?'.tr),
         content: Text(
           canSave
-              ? 'Você já fez $_doneSteps exercício(s). Pode encerrar agora e salvar o que fez, ou sair sem salvar.'
+              ? 'Você já fez {0} exercício(s). Pode encerrar agora e salvar o que fez, ou sair sem salvar.'.trf({'0': _doneSteps})
               : 'Você ainda não concluiu nenhum exercício. O treino não será salvo.'.tr,
         ),
         actions: [
@@ -320,7 +320,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
               ),
               Expanded(
                 child: Text(
-                  _w.title,
+                  _w.title.tr,
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -351,10 +351,10 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Exercício $stepNumber de ${_w.steps.length}',
+                  Text('Exercício {0} de {1}'.trf({'0': stepNumber, '1': _w.steps.length}),
                       style:
                           const TextStyle(color: AppTheme.muted, fontSize: 12)),
-                  Text('${_level.label} · ${_w.focus}',
+                  Text('${_level.label.tr} · ${_w.focus.tr}',
                       style:
                           const TextStyle(color: AppTheme.muted, fontSize: 12)),
                 ],
@@ -402,7 +402,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                         animate: !_paused,
                       ),
                       Text(
-                        shown.name,
+                        shown.name.tr,
                         key: const Key('hw-exercise-name'),
                         textAlign: TextAlign.center,
                         style: const TextStyle(
@@ -411,12 +411,12 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                             height: 1.1),
                       ),
                       const SizedBox(height: 4),
-                      Text(shown.muscle,
+                      Text(shown.muscle.tr,
                           style: TextStyle(
                               color: accent, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 8),
                       Text(
-                        shown.how,
+                        shown.how.tr,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                             color: AppTheme.muted, fontSize: 13, height: 1.35),
@@ -490,7 +490,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      _w.title,
+                      _w.title.tr,
                       style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.9),
                           fontSize: 14),
@@ -533,7 +533,7 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Nível ${level.level} · ${level.title}',
+                            'Nível {0} · {1}'.trf({'0': level.level, '1': level.title}),
                             textAlign: TextAlign.end,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -556,13 +556,13 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                        '${level.xpInto}/${level.xpNeeded} XP para o próximo nível',
+                        '{0}/{1} XP para o próximo nível'.trf({'0': level.xpInto, '1': level.xpNeeded}),
                         style: const TextStyle(
                             color: AppTheme.muted, fontSize: 12)),
                     if (result.leveledUp) ...[
                       const SizedBox(height: 10),
                       Text(
-                        'Subiu de nível! Agora você é ${level.title}.',
+                        'Subiu de nível! Agora você é {0}.'.trf({'0': level.title}),
                         key: const Key('hw-level-up'),
                         style: const TextStyle(
                             color: AppTheme.amber, fontWeight: FontWeight.w700),
@@ -581,8 +581,8 @@ class _HomeWorkoutPlayerScreenState extends State<HomeWorkoutPlayerScreen> {
                     Expanded(
                       child: Text(
                         streak <= 1
-                            ? 'Sequência de $streak dia. Volte amanhã!'
-                            : 'Sequência de $streak dias seguidos!',
+                            ? 'Sequência de {0} dia. Volte amanhã!'.trf({'0': streak})
+                            : 'Sequência de {0} dias seguidos!'.trf({'0': streak}),
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                     ),

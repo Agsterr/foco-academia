@@ -242,10 +242,10 @@ class _InviteHeader extends StatelessWidget {
     final teacher = invite['instructorName'] as String?;
     final invitedBy = invite['invitedBy'] as String? ?? academy;
     final title = instructor
-        ? 'Você foi convidado(a) para a equipe da $academy'
+        ? 'Você foi convidado(a) para a equipe da {0}'.trf({'0': academy})
         : teacher != null
             ? 'Treine com $teacher${personal ? '' : ' na $academy'}'
-            : 'Treine na $academy';
+            : 'Treine na {0}'.trf({'0': academy});
     return HeroCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -262,7 +262,7 @@ class _InviteHeader extends StatelessWidget {
           Text(
             instructor
                 ? 'Crie sua conta de instrutor para montar fichas e acompanhar seus alunos.'
-                : '$invitedBy já deixou tudo pronto: crie sua conta e suas fichas aparecem aqui.',
+                : '{0} já deixou tudo pronto: crie sua conta e suas fichas aparecem aqui.'.trf({'0': invitedBy}),
             style: const TextStyle(color: Colors.white),
           ),
         ],

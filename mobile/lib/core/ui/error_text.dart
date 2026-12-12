@@ -27,7 +27,7 @@ String errorText(Object error) {
     if (code >= 500) return 'O servidor está com problema agora. Tente de novo em alguns minutos.'.tr;
     if (code == 403) return 'Você não tem permissão para fazer isso.'.tr;
     if (code == 429) return 'Muitas tentativas seguidas. Espere um pouco e tente de novo.'.tr;
-    return 'Não foi possível concluir (erro $code). Tente de novo.';
+    return 'Não foi possível concluir (erro {0}). Tente de novo.'.trf({'0': code});
   }
   return text;
 }

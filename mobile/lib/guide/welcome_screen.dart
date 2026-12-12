@@ -138,7 +138,7 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
                     Text(
-                      name == null || name.isEmpty ? 'Bem-vindo!' : 'Bem-vindo, $name!',
+                      name == null || name.isEmpty ? 'Bem-vindo!' : 'Bem-vindo, {0}!'.trf({'0': name}),
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 6),

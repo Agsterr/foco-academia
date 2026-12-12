@@ -74,10 +74,10 @@ class _WeightScreenState extends State<WeightScreen> {
     try {
       await WeightService.instance.add(weightKg: value, source: 'STUDENT');
       _weightCtrl.clear();
-      setState(() => _status = 'Peso $value kg salvo');
+      setState(() => _status = 'Peso {0} kg salvo'.trf({'0': value}));
       await _load();
     } catch (e) {
-      setState(() => _status = 'Erro: ${errorText(e)}');
+      setState(() => _status = 'Erro: {0}'.trf({'0': errorText(e)}));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -95,7 +95,7 @@ class _WeightScreenState extends State<WeightScreen> {
         notes: 'Medição via balança Bluetooth'.tr,
         source: 'SCALE_BLE',
       );
-      setState(() => _status = 'Peso $rounded kg salvo da balança');
+      setState(() => _status = 'Peso {0} kg salvo da balança'.trf({'0': rounded}));
       await _load();
     } catch (e) {
       setState(() => _status = e.toString().replaceFirst('Exception: ', ''));
@@ -154,10 +154,9 @@ class _WeightScreenState extends State<WeightScreen> {
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'Funciona com balanças OKOK/Ocoq (Chipsea) e Weight Scale. '
-                          'Pise na balança — ela aparece na lista sem parear no Android.',
-                          style: TextStyle(color: Colors.white54, fontSize: 12),
+                        Text(
+                          'Funciona com balanças OKOK/Ocoq (Chipsea) e Weight Scale. Pise na balança — ela aparece na lista sem parear no Android.'.tr,
+                          style: const TextStyle(color: Colors.white54, fontSize: 12),
                         ),
                         const SizedBox(height: 12),
                         FilledButton.icon(
@@ -214,10 +213,9 @@ class _WeightScreenState extends State<WeightScreen> {
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
-                          'Exporte GPX ou TCX do Garmin, Coros, Amazfit, etc. '
-                          'e importe aqui.',
-                          style: TextStyle(color: Colors.white54, fontSize: 12),
+                        Text(
+                          'Exporte GPX ou TCX do Garmin, Coros, Amazfit, etc. e importe aqui.'.tr,
+                          style: const TextStyle(color: Colors.white54, fontSize: 12),
                         ),
                         const SizedBox(height: 12),
                         OutlinedButton.icon(

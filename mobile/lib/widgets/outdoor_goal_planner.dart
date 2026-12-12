@@ -219,16 +219,16 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Seu objetivo hoje',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+            Text(
+              'Seu objetivo hoje'.tr,
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
             ),
             const SizedBox(height: 4),
             Text(
               widget.usingDefaultWeight
                   ? 'Peso não cadastrado — cálculos usam 70 kg. Atualize no perfil ou na balança.'
-                  : 'Cálculos com ${widget.weightKg.toStringAsFixed(1)} kg'
-                      '${widget.heightCm != null ? ' · ${widget.heightCm!.toStringAsFixed(0)} cm' : ''}',
+                  : 'Cálculos com {0} kg'.trf({'0': widget.weightKg.toStringAsFixed(1)}) +
+                      (widget.heightCm != null ? ' · ${widget.heightCm!.toStringAsFixed(0)} cm' : ''),
               style: TextStyle(
                 fontSize: 12,
                 color: widget.usingDefaultWeight

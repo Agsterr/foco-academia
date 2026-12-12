@@ -228,9 +228,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       border: Border.all(color: AppTheme.outline),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Text(
-                      'A assinatura é feita pela Play Store. Instale o Foco Academia pela Play Store '
-                      'para assinar — seus treinos continuam na mesma conta.',
+                    child: Text(
+                      'A assinatura é feita pela Play Store. Instale o Foco Academia pela Play Store para assinar — seus treinos continuam na mesma conta.'.tr,
                       textAlign: TextAlign.center,
                     ),
                   )

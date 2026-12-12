@@ -330,7 +330,7 @@ class _ExercisePickerState extends State<_ExercisePicker> {
                     ListTile(
                       key: const Key('custom-exercise'),
                       leading: const Icon(Icons.edit_note_rounded),
-                      title: Text('Usar "$typed"'),
+                      title: Text('Usar "{0}"'.trf({'0': typed})),
                       subtitle: Text('Exercício digitado por você'.tr),
                       onTap: () => Navigator.pop(context, ExerciseDraft(name: typed)),
                     ),

@@ -139,7 +139,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _weightError = null;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Peso da balança: ${formatKg(rounded)} kg. Toque em Salvar para guardar.')),
+      SnackBar(content: Text('Peso da balança: {0} kg. Toque em Salvar para guardar.'.trf({'0': formatKg(rounded)}))),
     );
   }
 
@@ -204,10 +204,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Seus treinos, rotas de GPS, peso, perfil e assinatura neste app serão '
-                'apagados para sempre. Se você assina o Foco Academia, cancele também '
-                'na Google Play (Pagamentos e assinaturas).',
+              Text(
+                'Seus treinos, rotas de GPS, peso, perfil e assinatura neste app serão apagados para sempre. Se você assina o Foco Academia, cancele também na Google Play (Pagamentos e assinaturas).'.tr,
               ),
               const SizedBox(height: 16),
               TextField(
@@ -297,7 +295,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String get _heightHelper {
     final h = checkHeightCm(_heightCtrl.text);
     if (h.convertedFromMeters && h.value != null) {
-      return 'Entendi ${_heightCtrl.text.trim()} m como ${formatCm(h.value!)} cm.';
+      return 'Entendi {0} m como {1} cm.'.trf({'0': _heightCtrl.text.trim(), '1': formatCm(h.value!)});
     }
     return 'Em centímetros. Ex.: 170 (se digitar 1,70, eu converto).'.tr;
   }

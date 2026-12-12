@@ -95,12 +95,12 @@ class _SuggestionsListState extends State<_SuggestionsList> {
           spacing: 8,
           children: [
             ChoiceChip(
-              label: Text('Sem resposta (${all.where((s) => s.pending).length})'),
+              label: Text('Sem resposta ({0})'.trf({'0': all.where((s) => s.pending).length})),
               selected: _onlyPending,
               onSelected: (_) => setState(() => _onlyPending = true),
             ),
             ChoiceChip(
-              label: Text('Todos (${all.length})'),
+              label: Text('Todos ({0})'.trf({'0': all.length})),
               selected: !_onlyPending,
               onSelected: (_) => setState(() => _onlyPending = false),
             ),
@@ -141,7 +141,7 @@ class _SuggestionsListState extends State<_SuggestionsList> {
                   Text(s.message),
                   if (widget.manager && s.instructorName != null) ...[
                     const SizedBox(height: 6),
-                    Text('Instrutor: ${s.instructorName}', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
+                    Text('Instrutor: {0}'.trf({'0': s.instructorName}), style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
                   ],
                   const SizedBox(height: 8),
                   if (s.pending)
@@ -154,7 +154,7 @@ class _SuggestionsListState extends State<_SuggestionsList> {
                         color: scheme.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text('Resposta: ${s.response}'),
+                      child: Text('Resposta: {0}'.trf({'0': s.response})),
                     ),
                 ],
               ),
@@ -252,7 +252,7 @@ class _RatingsList extends StatelessWidget {
                     Text(avg.toStringAsFixed(1).replaceAll('.', ','),
                         style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                     const SizedBox(width: 8),
-                    Text('média de ${all.length} avaliações', style: TextStyle(color: scheme.onSurfaceVariant)),
+                    Text('média de {0} avaliações'.trf({'0': all.length}), style: TextStyle(color: scheme.onSurfaceVariant)),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -274,7 +274,7 @@ class _RatingsList extends StatelessWidget {
             subtitle: Text(
               [
                 if (r.workout != null && r.workout!.isNotEmpty) r.workout!,
-                if (manager && r.instructorName != null) 'Instrutor: ${r.instructorName}',
+                if (manager && r.instructorName != null) 'Instrutor: {0}'.trf({'0': r.instructorName}),
                 if (r.at != null) relativeDay(r.at),
                 if (r.comment != null && r.comment!.isNotEmpty) '"${r.comment}"',
               ].join('\n'),

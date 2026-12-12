@@ -1,3 +1,5 @@
+import '../l10n/strings.dart';
+
 /// Duração de fase do intervalado (caminhada/corrida) em segundos.
 class IntervalDuration {
   IntervalDuration._();
@@ -75,5 +77,5 @@ class IntervalDuration {
     return '$m:${s.toString().padLeft(2, '0')}';
   }
 
-  static String formatWithUnit(int sec) => '${format(sec)} min';
+  static String formatWithUnit(int sec) => '{0} min'.trf({'0': format(sec)});
 }

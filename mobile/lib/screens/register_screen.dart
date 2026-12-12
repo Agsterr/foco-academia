@@ -279,8 +279,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 8),
                   if (_profile == SignupProfile.aluno)
                   Text(
-                    'Se você treina em uma academia que usa o Foco Academia, não precisa criar conta: '
-                    'entre com o código e o e-mail que ela cadastrou.',
+                    'Se você treina em uma academia que usa o Foco Academia, não precisa criar conta: entre com o código e o e-mail que ela cadastrou.'.tr,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
                   ),

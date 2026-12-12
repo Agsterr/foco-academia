@@ -167,14 +167,14 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
         if (targetM > 0 && _distance >= targetM) {
           reached = true;
           message =
-              'Meta de ${_outdoorGoal.targetKm!.toStringAsFixed(1)} km atingida!';
+              'Meta de {0} km atingida!'.trf({'0': _outdoorGoal.targetKm!.toStringAsFixed(1)});
         }
         break;
       case OutdoorGoalMode.caloriesKcal:
         final target = _outdoorGoal.targetKcal ?? 0;
         if (target > 0 && _liveCalories >= target) {
           reached = true;
-          message = 'Meta de $target kcal atingida!';
+          message = 'Meta de {0} kcal atingida!'.trf({'0': target});
         }
         break;
       case OutdoorGoalMode.intervals:
@@ -182,12 +182,12 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
         if (targetM > 0 && _distance >= targetM) {
           reached = true;
           message =
-              'Intervalado: ${OutdoorGoal.formatKm(_outdoorGoal.targetKm!)} km concluídos!';
+              'Intervalado: {0} km concluídos!'.trf({'0': OutdoorGoal.formatKm(_outdoorGoal.targetKm!)});
         }
         final mins = _outdoorGoal.targetMinutes ?? 0;
         if (!reached && mins > 0 && _elapsed >= mins * 60) {
           reached = true;
-          message = 'Intervalado: $mins min concluídos!';
+          message = 'Intervalado: {0} min concluídos!'.trf({'0': mins});
         }
         break;
       default:
@@ -475,7 +475,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
               ? (_manualPaused
                   ? 'Pausado — toque em Retomar'
                   : 'Auto-pause — ande para continuar'.tr)
-              : 'GPS retomado — ${_engine.acceptedPoints.length} pontos';
+              : 'GPS retomado — {0} pontos'.trf({'0': _engine.acceptedPoints.length});
         });
       }
     }
@@ -634,14 +634,14 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       if (level != null && level <= 15) {
         await _emitDiagnostic(
           GpsDiagnosticEvent.lowBattery,
-          message: 'Bateria em $level%',
+          message: 'Bateria em {0}%'.trf({'0': level}),
         );
       }
       final perm = snap['location'] ?? '';
       if (perm.contains('denied') || perm.contains('Denied')) {
         await _emitDiagnostic(
           GpsDiagnosticEvent.permissionDenied,
-          message: 'Permissão: $perm',
+          message: 'Permissão: {0}'.trf({'0': perm}),
         );
       } else if (perm == 'whileInUse') {
         await _emitDiagnostic(
@@ -815,7 +815,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       onPosition: _onPosition,
       onError: (Object err) {
         if (mounted) {
-          setState(() => _gpsStatus = 'Erro no GPS: $err');
+          setState(() => _gpsStatus = 'Erro no GPS: {0}'.trf({'0': err}));
         }
       },
     );
@@ -851,7 +851,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                   ? 'Auto-pause — ande para continuar'
                   : lost
                       ? 'Aguardando fix GPS (sinal fraco ou tela apagada)...'
-                      : 'GPS ok — ${_engine.acceptedPoints.length} pontos';
+                      : 'GPS ok — {0} pontos'.trf({'0': _engine.acceptedPoints.length});
         });
       }
     });
@@ -1206,7 +1206,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       final afterLaps = _laps.completedLaps.length;
       if (afterLaps > beforeLaps && afterLaps != _lastLapToast) {
         _lastLapToast = afterLaps;
-        _lastSplitToast = 'Volta $afterLaps concluída';
+        _lastSplitToast = 'Volta {0} concluída'.trf({'0': afterLaps});
         unawaited(CardioFeedback.playBeeps(2));
       }
     }
@@ -1231,13 +1231,13 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
         _gpsStatus = 'Auto-pause — ande para continuar'.tr;
       } else if (wasPaused && !result.isPaused) {
         _gpsStatus =
-            'Retomado — ${_engine.displaySpeedKmh.toStringAsFixed(1)} km/h';
+            'Retomado — {0} km/h'.trf({'0': _engine.displaySpeedKmh.toStringAsFixed(1)});
       } else if (_engine.acceptedPoints.length < 2) {
         _gpsStatus = _engine.weakGpsSignal
             ? 'GPS fraco — vá para área aberta (dentro de casa quase não funciona)'
             : 'GPS ok — pode apagar a tela'.tr;
       } else {
-        final lapHint = _laps.lapCount >= 2 ? ' · ${_laps.lapCount} voltas' : '';
+        final lapHint = _laps.lapCount >= 2 ? ' · {0} voltas'.trf({'0': _laps.lapCount}) : '';
         if (_engine.weakGpsSignal) {
           _gpsStatus =
               'GPS fraco (±${(_engine.lastRawAccuracy ?? 0).toStringAsFixed(0)} m) — '
@@ -1272,7 +1272,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       onPosition: _onPosition,
       onError: (Object err) {
         if (mounted) {
-          setState(() => _gpsStatus = 'Erro no GPS: $err');
+          setState(() => _gpsStatus = 'Erro no GPS: {0}'.trf({'0': err}));
         }
       },
     );
@@ -1364,7 +1364,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Falha ao exportar: ${errorText(e)}')),
+        SnackBar(content: Text('Falha ao exportar: {0}'.trf({'0': errorText(e)}))),
       );
     }
   }
@@ -1648,7 +1648,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       OutdoorGoalMode.coach => _intervals.isNotEmpty
           ? (_workout?.intervalsSummary.isNotEmpty == true
               ? _workout!.intervalsSummary
-              : '${_intervals.length} fases · plano do coach')
+              : '{0} fases · plano do coach'.trf({'0': _intervals.length}))
           : 'Plano do coach indisponível — escolha distância ou calorias'.tr,
       OutdoorGoalMode.intervals => _outdoorGoal.label,
       OutdoorGoalMode.distanceKm =>
@@ -1662,8 +1662,8 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                   assumedSpeedKmh: _outdoorGoal.assumedSpeedKmh,
                 )
               : null;
-          return 'Meta: $kcal kcal'
-              '${km != null ? ' (≈ ${km.toStringAsFixed(1)} km caminhando)' : ''}';
+          return 'Meta: {0} kcal'.trf({'0': kcal}) +
+              (km != null ? ' (≈ ${km.toStringAsFixed(1)} km caminhando)' : '');
         }(),
       OutdoorGoalMode.free => _workout == null
           ? 'Modo livre — sem plano do coach'.tr
@@ -1706,7 +1706,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Meta: $label',
+            'Meta: {0}'.trf({'0': label}),
             style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
           ),
           const SizedBox(height: 6),
@@ -1731,17 +1731,17 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
       final cycle = _outdoorGoal.walkSec + _outdoorGoal.runSec;
       final roundNum = cycle > 0 ? (_elapsed ~/ cycle) + 1 : 1;
       if (_outdoorGoal.targetKm != null && _outdoorGoal.targetKm! > 0) {
-        return 'Rodada $roundNum · até ${OutdoorGoal.formatKm(_outdoorGoal.targetKm!)} km$paused';
+        return 'Rodada {0} · até {1} km{2}'.trf({'0': roundNum, '1': OutdoorGoal.formatKm(_outdoorGoal.targetKm!), '2': paused});
       }
       if (_outdoorGoal.targetMinutes != null && _outdoorGoal.targetMinutes! > 0) {
-        return 'Rodada $roundNum · até ${_outdoorGoal.targetMinutes} min$paused';
+        return 'Rodada {0} · até {1} min{2}'.trf({'0': roundNum, '1': _outdoorGoal.targetMinutes, '2': paused});
       }
-      return 'Rodada $roundNum$paused';
+      return 'Rodada {0}{1}'.trf({'0': roundNum, '1': paused});
     }
     if (_intervals.isEmpty) return '';
     final totalRounds = (_intervals.length + 1) ~/ 2;
     final roundNum = (_phaseIndex ~/ 2) + 1;
-    return 'Rodada $roundNum de $totalRounds$paused';
+    return 'Rodada {0} de {1}{2}'.trf({'0': roundNum, '1': totalRounds, '2': paused});
   }
 
   double get _avgSpeedKmh => _engine.averageSpeedKmh;
@@ -2090,7 +2090,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                               child: Text(
                                 _running
                                     ? (_gpsStatus ??
-                                        'GPS ativo · ${_engine.acceptedPoints.length} pontos')
+                                        'GPS ativo · {0} pontos'.trf({'0': _engine.acceptedPoints.length}))
                                     : 'Inicie para começar o rastreio GPS'.tr,
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(color: Colors.white70),
@@ -2164,7 +2164,7 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                               Expanded(
                                 child: _Stat(
                                   'Calorias*',
-                                  '$_liveCalories kcal',
+                                  '{0} kcal'.trf({'0': _liveCalories}),
                                 ),
                               ),
                             ],
@@ -2172,8 +2172,8 @@ class _CardioScreenState extends State<CardioScreen> with WidgetsBindingObserver
                           const SizedBox(height: 4),
                           Text(
                             _weightKg == CalorieEstimator.defaultWeightKg && _usingDefaultWeight
-                                ? '*Estimativa MET com ${_weightKg.toStringAsFixed(0)} kg (padrão) — atualize o peso no perfil ou na balança'
-                                : '*Estimativa MET com ${_weightKg.toStringAsFixed(1)} kg (peso × ritmo × tempo)',
+                                ? '*Estimativa MET com {0} kg (padrão) — atualize o peso no perfil ou na balança'.trf({'0': _weightKg.toStringAsFixed(0)})
+                                : '*Estimativa MET com {0} kg (peso × ritmo × tempo)'.trf({'0': _weightKg.toStringAsFixed(1)}),
                             textAlign: TextAlign.center,
                             style: const TextStyle(color: Colors.white38, fontSize: 11),
                           ),

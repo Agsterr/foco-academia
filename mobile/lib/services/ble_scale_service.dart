@@ -71,8 +71,7 @@ class BleScaleService {
           .toList();
       if (denied.isNotEmpty) {
         throw Exception(
-          'Permissões necessárias: Bluetooth e localização. '
-          'Ative nas configurações do celular.',
+          'Permissões necessárias: Bluetooth e localização. Ative nas configurações do celular.'.tr,
         );
       }
     } else if (Platform.isIOS) {
@@ -232,8 +231,7 @@ class BleScaleService {
       if (!completer.isCompleted) {
         completer.completeError(
           Exception(
-            'Tempo esgotado. Pise na balança com o Bluetooth ligado e '
-            'aguarde o peso estabilizar, ou registre o peso manualmente.',
+            'Tempo esgotado. Pise na balança com o Bluetooth ligado e aguarde o peso estabilizar, ou registre o peso manualmente.'.tr,
           ),
         );
       }

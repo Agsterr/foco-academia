@@ -97,7 +97,7 @@ class _InstructorsTabState extends State<InstructorsTab> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(i.active ? 'Desativar ${i.name}?' : 'Reativar ${i.name}?'),
+        title: Text(i.active ? 'Desativar {0}?'.trf({'0': i.name}) : 'Reativar {0}?'.trf({'0': i.name})),
         content: Text(i.active
             ? 'Ele não consegue mais entrar. Os alunos dele continuam na academia; troque o instrutor deles na aba Alunos.'
             : 'Ele volta a entrar no app.'.tr),
@@ -134,10 +134,10 @@ class _InstructorsTabState extends State<InstructorsTab> {
           child: ListTile(
             onTap: () => _actions(i),
             leading: PersonAvatar(name: i.name, dimmed: !i.active),
-            title: Text(i.active ? i.name : '${i.name} (desativado)'),
+            title: Text(i.active ? i.name : '{0} (desativado)'.trf({'0': i.name})),
             subtitle: Text(
-              '${i.students} alunos · ${i.sessions30d} treinos em 30 dias'
-              '${i.pendingSuggestions > 0 ? '\n${i.pendingSuggestions} recado(s) sem resposta' : ''}',
+              '{0} alunos · {1} treinos em 30 dias'.trf({'0': i.students, '1': i.sessions30d}) +
+              (i.pendingSuggestions > 0 ? '\n${i.pendingSuggestions} recado(s) sem resposta' : ''),
               style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
             ),
             isThreeLine: i.pendingSuggestions > 0,

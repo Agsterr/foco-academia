@@ -83,7 +83,7 @@ class ScaleScanSheetState extends State<ScaleScanSheet> {
   Future<void> _selectDevice(BleScaleCandidate d) async {
     setState(() {
       _selectedId = d.remoteId;
-      _status = 'Aguardando peso de ${d.name}… Pise na balança.';
+      _status = 'Aguardando peso de {0}… Pise na balança.'.trf({'0': d.name});
       _error = null;
       _busy = true;
     });
@@ -223,7 +223,7 @@ class ScaleScanSheetState extends State<ScaleScanSheet> {
                           title: Text(d.name),
                           subtitle: Text(
                             [
-                              'Sinal ${d.rssi} dBm',
+                              'Sinal {0} dBm'.trf({'0': d.rssi}),
                               if (d.hint != null) d.hint!,
                               if (d.liveWeightKg != null)
                                 '${d.liveWeightKg!.toStringAsFixed(1)} kg',

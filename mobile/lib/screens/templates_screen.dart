@@ -79,8 +79,7 @@ class _TemplatesScreenState extends State<TemplatesScreen> {
           template.isCardio
               ? 'Este treino vira o seu treino outdoor ativo, com as fases de corrida e caminhada '
                   'avisadas pelo app.'
-              : 'Esta ficha vira a sua ficha ativa em Musculação. Suas outras fichas continuam '
-                  'salvas em "Meus treinos".',
+              : 'Esta ficha vira a sua ficha ativa em Musculação. Suas outras fichas continuam salvas em "Meus treinos".'.tr,
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Cancelar'.tr)),
@@ -306,8 +305,8 @@ class _TemplateCard extends StatelessWidget {
                   children: [
                     _Pill(text: templateLevels[t.level] ?? t.level, color: levelColor, icon: Icons.signal_cellular_alt_rounded),
                     if (!t.isCardio)
-                      _Pill(text: '${t.daysPerWeek}x por semana', color: AppTheme.cyan, icon: Icons.calendar_month_rounded),
-                    _Pill(text: '~${t.sessionMinutes} min', color: AppTheme.amber, icon: Icons.timer_rounded),
+                      _Pill(text: '{0}x por semana'.trf({'0': t.daysPerWeek}), color: AppTheme.cyan, icon: Icons.calendar_month_rounded),
+                    _Pill(text: '~{0} min'.trf({'0': t.sessionMinutes}), color: AppTheme.amber, icon: Icons.timer_rounded),
                   ],
                 ),
                 const SizedBox(height: 10),
