@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/theme/app_theme.dart';
+import 'l10n/strings.dart';
 import 'screens/login_screen.dart';
 import 'screens/app_home.dart';
 import 'screens/invite_screen.dart';
@@ -36,9 +37,9 @@ class FocoAcademiaApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       navigatorKey: appNavigatorKey,
       theme: AppTheme.dark(),
-      // Textos do sistema (calendário, copiar/colar, botões) em português do Brasil.
-      locale: const Locale('pt', 'BR'),
-      supportedLocales: const [Locale('pt', 'BR')],
+      // Idioma pelo aparelho: português, inglês ou espanhol (outros caem em inglês).
+      supportedLocales: AppLang.supported,
+      localeResolutionCallback: AppLang.resolve,
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

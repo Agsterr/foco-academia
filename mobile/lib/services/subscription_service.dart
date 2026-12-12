@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 
 import 'package:in_app_purchase/in_app_purchase.dart';
 
@@ -44,13 +45,13 @@ class SubscriptionStatus {
 
   /// Linha curta para o cartão da tela inicial.
   String get summary {
-    if (courtesy) return 'Acesso liberado para sua conta';
+    if (courtesy) return 'Acesso liberado para sua conta'.tr;
     if (onTrial) {
       final d = daysLeft ?? 0;
-      return d <= 1 ? 'Teste grátis termina hoje' : 'Teste grátis: faltam $d dias';
+      return d <= 1 ? 'Teste grátis termina hoje'.tr : 'Teste grátis: faltam {d} dias'.trf({'d': d});
     }
-    if (subscribed) return autoRenewing ? 'Assinatura ativa' : 'Ativo até ${_date(expiresAt)}';
-    return 'Assine para continuar treinando';
+    if (subscribed) return autoRenewing ? 'Assinatura ativa'.tr : 'Ativo até {d}'.trf({'d': _date(expiresAt)});
+    return 'Assine para continuar treinando'.tr;
   }
 
   static String _date(DateTime? d) {

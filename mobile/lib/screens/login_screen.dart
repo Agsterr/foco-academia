@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
 import '../services/auth_service.dart';
@@ -52,12 +53,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   String _friendlyError(Object e) {
-    if (e is FormatException) return 'Não foi possível falar com o servidor. Tente novamente.';
+    if (e is FormatException) return 'Não foi possível falar com o servidor. Tente novamente.'.tr;
     final msg = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
     if (msg.contains('SocketException') || msg.contains('ClientException') || msg.contains('Failed host lookup')) {
-      return 'Sem conexão com a internet. Verifique e tente novamente.';
+      return 'Sem conexão com a internet. Verifique e tente novamente.'.tr;
     }
-    return msg.isEmpty ? 'Erro ao entrar. Tente novamente.' : msg;
+    return msg.isEmpty ? 'Erro ao entrar. Tente novamente.'.tr : msg;
   }
 
   Future<void> _submit() async {
@@ -148,20 +149,20 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Treinos, corrida, evolução e sua academia num app só.',
+                            'Treinos, corrida, evolução e sua academia num app só.'.tr,
                             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 15),
                           ),
                           const SizedBox(height: 28),
                           Text(
-                            'Entrar na sua conta',
+                            'Entrar na sua conta'.tr,
                             key: const Key('login-title'),
                             style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             AuthService.googleEnabled
-                                ? 'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou ou entre com o Google.'
-                                : 'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou.',
+                                ? 'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou ou entre com o Google.'.tr
+                                : 'Aluno, personal ou academia: use o e-mail e a senha que você cadastrou.'.tr,
                             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
                           ),
                           const SizedBox(height: 18),
@@ -169,10 +170,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             controller: _slug,
                             textInputAction: TextInputAction.next,
                             autocorrect: false,
-                            decoration: const InputDecoration(
-                              labelText: 'Código da academia (opcional)',
-                              hintText: 'Pode deixar em branco',
-                              prefixIcon: Icon(Icons.storefront_outlined),
+                            decoration: InputDecoration(
+                              labelText: 'Código da academia (opcional)'.tr,
+                              hintText: 'Pode deixar em branco'.tr,
+                              prefixIcon: const Icon(Icons.storefront_outlined),
                             ),
                           ),
                           const SizedBox(height: 14),
@@ -182,11 +183,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             textInputAction: TextInputAction.next,
                             autocorrect: false,
                             autofillHints: const [AutofillHints.email],
-                            decoration: const InputDecoration(
-                              labelText: 'E-mail',
-                              prefixIcon: Icon(Icons.alternate_email_rounded),
+                            decoration: InputDecoration(
+                              labelText: 'E-mail'.tr,
+                              prefixIcon: const Icon(Icons.alternate_email_rounded),
                             ),
-                            validator: (v) => (v == null || !v.contains('@')) ? 'Informe um e-mail válido' : null,
+                            validator: (v) => (v == null || !v.contains('@')) ? 'Informe um e-mail válido'.tr : null,
                           ),
                           const SizedBox(height: 14),
                           TextFormField(
@@ -196,15 +197,15 @@ class _LoginScreenState extends State<LoginScreen> {
                             autofillHints: const [AutofillHints.password],
                             onFieldSubmitted: (_) => _loading ? null : _submit(),
                             decoration: InputDecoration(
-                              labelText: 'Senha',
+                              labelText: 'Senha'.tr,
                               prefixIcon: const Icon(Icons.lock_outline_rounded),
                               suffixIcon: IconButton(
-                                tooltip: _showPassword ? 'Ocultar senha' : 'Mostrar senha',
+                                tooltip: _showPassword ? 'Ocultar senha'.tr : 'Mostrar senha'.tr,
                                 icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
                                 onPressed: () => setState(() => _showPassword = !_showPassword),
                               ),
                             ),
-                            validator: (v) => (v == null || v.isEmpty) ? 'Informe a senha' : null,
+                            validator: (v) => (v == null || v.isEmpty) ? 'Informe a senha'.tr : null,
                           ),
                           const SizedBox(height: 6),
                           CheckboxListTile(
@@ -213,9 +214,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             controlAffinity: ListTileControlAffinity.leading,
                             contentPadding: EdgeInsets.zero,
                             dense: true,
-                            title: const Text('Lembrar login e senha neste celular'),
+                            title: Text('Lembrar login e senha neste celular'.tr),
                             subtitle: Text(
-                              'Entra sozinho quando a sessão vencer',
+                              'Entra sozinho quando a sessão vencer'.tr,
                               style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
                             ),
                           ),
@@ -242,7 +243,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             onPressed: _loading ? null : _submit,
                             loading: _loading,
                             icon: Icons.login_rounded,
-                            label: 'Entrar',
+                            label: 'Entrar'.tr,
                           ),
                           if (AuthService.googleEnabled) ...[
                             const SizedBox(height: 16),
@@ -261,7 +262,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               key: const Key('login-google'),
                               onPressed: _loading ? null : _submitGoogle,
                               icon: const _GoogleG(),
-                              label: const Text('Entrar com o Google'),
+                              label: Text('Entrar com o Google'.tr),
                               style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                             ),
                           ],
@@ -274,7 +275,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       MaterialPageRoute(builder: (_) => const RegisterScreen()),
                                     ),
                             icon: const Icon(Icons.person_add_alt_1_rounded),
-                            label: const Text('Criar conta grátis'),
+                            label: Text('Criar conta grátis'.tr),
                           ),
                           const SizedBox(height: 12),
                           Text(
@@ -287,7 +288,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             key: const Key('have-invite'),
                             onPressed: _loading ? null : _enterInviteCode,
                             icon: const Icon(Icons.mark_email_read_outlined),
-                            label: const Text('Tenho um código de convite'),
+                            label: Text('Tenho um código de convite'.tr),
                           ),
                           TextButton(
                             key: const Key('register-business'),
@@ -298,7 +299,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         builder: (_) => const RegisterScreen(initialProfile: SignupProfile.academia),
                                       ),
                                     ),
-                            child: const Text('Sou academia ou personal'),
+                            child: Text('Sou academia ou personal'.tr),
                           ),
                         ],
                       ),
@@ -356,7 +357,7 @@ class _InviteCodeDialogState extends State<InviteCodeDialog> {
     final text = _controller.text.trim();
     final code = InviteLinks.codeFrom(text) ?? InviteLinks.normalizeCode(text);
     if (code.length < 6) {
-      setState(() => _error = 'Digite o código que veio na mensagem (ex.: K7Q2M-X9P3T).');
+      setState(() => _error = 'Digite o código que veio na mensagem (ex.: K7Q2M-X9P3T).'.tr);
       return;
     }
     Navigator.pop(context, code);
@@ -365,18 +366,18 @@ class _InviteCodeDialogState extends State<InviteCodeDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Código do convite'),
+      title: Text('Código do convite'.tr),
       content: TextField(
         key: const Key('invite-code-field'),
         controller: _controller,
         autofocus: true,
         textCapitalization: TextCapitalization.characters,
-        decoration: InputDecoration(hintText: 'K7Q2M-X9P3T ou o link', errorText: _error),
+        decoration: InputDecoration(hintText: 'K7Q2M-X9P3T ou o link'.tr, errorText: _error),
         onSubmitted: (_) => _submit(),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
-        FilledButton(key: const Key('invite-code-ok'), onPressed: _submit, child: const Text('Continuar')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text('Cancelar'.tr)),
+        FilledButton(key: const Key('invite-code-ok'), onPressed: _submit, child: Text('Continuar'.tr)),
       ],
     );
   }

@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:foco_academia_mobile/core/theme/app_theme.dart';
 import 'package:foco_academia_mobile/guide/guide_screen.dart';
+import 'package:foco_academia_mobile/l10n/strings.dart';
 import 'package:foco_academia_mobile/guide/guide_service.dart';
 import 'package:foco_academia_mobile/guide/welcome_screen.dart';
 import 'package:foco_academia_mobile/screens/calorie_stats_screen.dart';
@@ -47,6 +48,8 @@ import 'package:sqflite/sqflite.dart';
 import 'package:sqflite/sqflite_dev.dart' show sqfliteDatabaseFactoryDefault;
 
 const _fontDir = String.fromEnvironment('FONT_DIR');
+/// Idioma das capturas: pt (padrão), en ou es (`--dart-define=SHOT_LANG=en`).
+const _lang = String.fromEnvironment('SHOT_LANG', defaultValue: 'pt');
 const _outDir = String.fromEnvironment('SHOTS_DIR', defaultValue: 'build/play_store');
 
 /// 1080 × 1920 (9:16), dentro do que a Play Store aceita para celular.
@@ -405,6 +408,7 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
+  AppLang.code = _lang;
   TestWidgetsFlutterBinding.ensureInitialized();
   final skip = _fontDir.isEmpty;
 
