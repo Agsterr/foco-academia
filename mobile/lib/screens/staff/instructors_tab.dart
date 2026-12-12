@@ -137,7 +137,7 @@ class _InstructorsTabState extends State<InstructorsTab> {
             title: Text(i.active ? i.name : '{0} (desativado)'.trf({'0': i.name})),
             subtitle: Text(
               '{0} alunos · {1} treinos em 30 dias'.trf({'0': i.students, '1': i.sessions30d}) +
-              (i.pendingSuggestions > 0 ? '\n${i.pendingSuggestions} recado(s) sem resposta' : ''),
+              (i.pendingSuggestions > 0 ? '\n{0} recado(s) sem resposta'.trf({'0': i.pendingSuggestions}) : ''),
               style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
             ),
             isThreeLine: i.pendingSuggestions > 0,

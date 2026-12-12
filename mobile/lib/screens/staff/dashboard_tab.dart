@@ -127,7 +127,7 @@ class _KpiGrid extends StatelessWidget {
     final d = dashboard;
     final tiles = [
       _Kpi('Alunos'.tr, '${d.students}', Icons.groups_rounded,
-          d.personal ? null : '${d.instructors} instrutor${d.instructors == 1 ? '' : 'es'}',
+          d.personal ? null : (d.instructors == 1 ? '{0} instrutor' : '{0} instrutores'.tr).trf({'0': d.instructors}),
           gradient: AppTheme.brandGradient),
       _Kpi('Treinaram na semana'.tr, '${d.activeStudents7d}', Icons.local_fire_department_rounded, null,
           gradient: AppTheme.fireGradient),
@@ -141,7 +141,7 @@ class _KpiGrid extends StatelessWidget {
         gradient: AppTheme.goldGradient,
       ),
       _Kpi('Recados pendentes'.tr, '${d.pendingSuggestions}', Icons.mark_chat_unread_rounded,
-          d.pendingSuggestions > 0 ? 'responda na aba Retorno' : null,
+          d.pendingSuggestions > 0 ? 'responda na aba Retorno'.tr : null,
           gradient: d.pendingSuggestions > 0 ? AppTheme.berryGradient : AppTheme.freshGradient),
       _Kpi('Engajamento'.tr, '${d.students == 0 ? 0 : (d.activeStudents7d * 100 / d.students).round()}%',
           Icons.trending_up_rounded, 'treinaram em 7 dias'.tr,
@@ -450,7 +450,7 @@ class _RankingRow extends StatelessWidget {
                 Text(stats.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                 Text(
                   '{0} alunos · {1} treinos'.trf({'0': stats.students, '1': stats.sessions30d}) +
-                  (stats.pendingSuggestions > 0 ? ' · ${stats.pendingSuggestions} recado(s)' : ''),
+                  (stats.pendingSuggestions > 0 ? ' · {0} recado(s)'.trf({'0': stats.pendingSuggestions}) : ''),
                   style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
                 ),
               ],

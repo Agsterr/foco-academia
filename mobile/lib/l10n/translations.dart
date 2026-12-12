@@ -924,4 +924,8 @@ const Map<String, (String, String)> kTranslations = {
   'Sex': ('Fri', 'Vie'),
   'Sáb': ('Sat', 'Sáb'),
   'Dom': ('Sun', 'Dom'),
+  '{0} instrutor': ('{0} instructor', '{0} instructor'),
+  '{0} instrutores': ('{0} instructors', '{0} instructores'),
+  ' · {0} recado(s)': (' · {0} message(s)', ' · {0} mensaje(s)'),
+  '\n{0} recado(s) sem resposta': ('\n{0} message(s) awaiting a reply', '\n{0} mensaje(s) sin respuesta'),
 };
