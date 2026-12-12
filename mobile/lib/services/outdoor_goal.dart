@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../l10n/strings.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -69,8 +70,8 @@ class OutdoorGoal {
 
   String get label {
     return switch (mode) {
-      OutdoorGoalMode.free => 'Livre',
-      OutdoorGoalMode.coach => 'Plano do coach',
+      OutdoorGoalMode.free => 'Livre'.tr,
+      OutdoorGoalMode.coach => 'Plano do coach'.tr,
       OutdoorGoalMode.distanceKm =>
         '${targetKm != null ? formatKm(targetKm!) : '?'} km',
       OutdoorGoalMode.caloriesKcal => '${targetKcal ?? '?'} kcal',

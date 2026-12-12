@@ -243,11 +243,11 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
               children: modes.map((mode) {
                 final selected = widget.goal.mode == mode;
                 final label = switch (mode) {
-                  OutdoorGoalMode.free => 'Livre',
+                  OutdoorGoalMode.free => 'Livre'.tr,
                   OutdoorGoalMode.coach => 'Coach',
                   OutdoorGoalMode.intervals => 'Intervalado',
                   OutdoorGoalMode.distanceKm => 'Distância'.tr,
-                  OutdoorGoalMode.caloriesKcal => 'Calorias',
+                  OutdoorGoalMode.caloriesKcal => 'Calorias'.tr,
                 };
                 return ChoiceChip(
                   label: Text(label),
@@ -304,7 +304,7 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
                   Expanded(
                     child: IntervalPhaseDurationField(
                       key: const Key('interval-walk-field'),
-                      label: 'Caminhada',
+                      label: 'Caminhada'.tr,
                       seconds: widget.goal.walkSec,
                       onChanged: (sec) {
                         widget.onChanged(_goalWithPhase(walkSec: sec));

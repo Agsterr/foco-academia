@@ -29,9 +29,9 @@ class _FeedbackTabState extends State<FeedbackTab> {
             width: double.infinity,
             child: SegmentedButton<int>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: 0, label: Text('Recados'), icon: Icon(Icons.mark_chat_unread_rounded)),
-                ButtonSegment(value: 1, label: Text('Notas'), icon: Icon(Icons.star_rounded)),
+              segments: [
+                ButtonSegment(value: 0, label: Text('Recados'.tr), icon: const Icon(Icons.mark_chat_unread_rounded)),
+                ButtonSegment(value: 1, label: Text('Notas'.tr), icon: const Icon(Icons.star_rounded)),
               ],
               selected: {_view},
               onSelectionChanged: (v) => setState(() => _view = v.first),
@@ -75,7 +75,7 @@ class _SuggestionsListState extends State<_SuggestionsList> {
     try {
       await widget.service.respond(s.id, text, manager: widget.manager);
       _listKey.currentState?.reload();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Resposta enviada.')));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Resposta enviada.'.tr)));
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(friendlyError(e))));
     }
@@ -87,7 +87,7 @@ class _SuggestionsListState extends State<_SuggestionsList> {
     return AsyncListView<SuggestionEntry>(
       key: _listKey,
       load: () => widget.service.suggestions(manager: widget.manager),
-      empty: _onlyPending ? 'Nenhum recado esperando resposta.' : 'Nenhum recado ainda.',
+      empty: _onlyPending ? 'Nenhum recado esperando resposta.' : 'Nenhum recado ainda.'.tr,
       filter: (s) => !_onlyPending || s.pending,
       header: (context, all, _) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
@@ -145,7 +145,7 @@ class _SuggestionsListState extends State<_SuggestionsList> {
                   ],
                   const SizedBox(height: 8),
                   if (s.pending)
-                    Text('Toque para responder', style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w600))
+                    Text('Toque para responder'.tr, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w600))
                   else
                     Container(
                       width: double.infinity,
@@ -203,7 +203,7 @@ class _ResponseDialogState extends State<_ResponseDialog> {
               autofocus: true,
               maxLines: 4,
               minLines: 2,
-              decoration: const InputDecoration(hintText: 'Sua resposta (o aluno vê no app)'),
+              decoration: InputDecoration(hintText: 'Sua resposta (o aluno vê no app)'.tr),
             ),
           ],
         ),
@@ -213,7 +213,7 @@ class _ResponseDialogState extends State<_ResponseDialog> {
         FilledButton(
           key: const Key('send-response'),
           onPressed: () => Navigator.pop(context, _controller.text.trim()),
-          child: const Text('Enviar'),
+          child: Text('Enviar'.tr),
         ),
       ],
     );
@@ -231,7 +231,7 @@ class _RatingsList extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return AsyncListView<RatingEntry>(
       load: () => service.ratings(manager: manager),
-      empty: 'Os alunos ainda não avaliaram treinos.',
+      empty: 'Os alunos ainda não avaliaram treinos.'.tr,
       header: (context, all, _) {
         if (all.isEmpty) return const SizedBox.shrink();
         final counts = <String, int>{};

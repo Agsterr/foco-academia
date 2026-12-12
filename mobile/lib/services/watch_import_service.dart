@@ -1,4 +1,5 @@
 import 'dart:io';
+import '../l10n/strings.dart';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:geolocator/geolocator.dart';
@@ -21,12 +22,12 @@ class WatchImportService {
       withData: true,
     );
     if (result == null || result.files.isEmpty) {
-      throw Exception('Nenhum arquivo selecionado');
+      throw Exception('Nenhum arquivo selecionado'.tr);
     }
     final file = result.files.first;
     final bytes = file.bytes ??
         (file.path != null ? await File(file.path!).readAsBytes() : null);
-    if (bytes == null) throw Exception('Não foi possível ler o arquivo');
+    if (bytes == null) throw Exception('Não foi possível ler o arquivo'.tr);
     final content = String.fromCharCodes(bytes);
     final name = (file.name).toLowerCase();
 
@@ -50,7 +51,7 @@ class WatchImportService {
     }
 
     if (points.length < 2) {
-      throw Exception('Arquivo sem pontos de rota suficientes');
+      throw Exception('Arquivo sem pontos de rota suficientes'.tr);
     }
 
     final avgSpeed =

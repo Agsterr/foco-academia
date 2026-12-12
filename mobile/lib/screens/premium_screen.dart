@@ -103,7 +103,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       return;
     }
     setState(() {
-      _buying = event.startsWith('Pagamento em processamento');
+      _buying = event.startsWith('Pagamento em processamento'.tr);
       _message = event.tr;
     });
   }
@@ -272,11 +272,11 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     child: Text('Já assinei — restaurar compra'.tr),
                   ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'Renova automaticamente pelo mesmo valor até você cancelar na Play Store. '
-                  'Teste de 14 dias grátis pela Play Store: cancele em Assinaturas na Play Store antes do fim para não pagar.',
+                  'Teste de 14 dias grátis pela Play Store: cancele em Assinaturas na Play Store antes do fim para não pagar.'.tr,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white54, fontSize: 12),
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
                 ),
               ],
             ),

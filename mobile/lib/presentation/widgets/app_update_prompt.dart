@@ -23,7 +23,7 @@ class AppUpdatePrompt {
     if (!context.mounted) return null;
 
     if (update == null) {
-      return 'Nenhuma versão publicada no servidor';
+      return 'Nenhuma versão publicada no servidor'.tr;
     }
 
     final local = '${update.currentVersionName}+${update.currentVersionCode}';
@@ -125,7 +125,7 @@ class AppUpdatePrompt {
             return PopScope(
               canPop: !force,
               child: AlertDialog(
-                title: Text(force ? 'Atualização obrigatória' : 'Atualização disponível'),
+                title: Text(force ? 'Atualização obrigatória' : 'Atualização disponível'.tr),
                 content: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,7 +146,7 @@ class AppUpdatePrompt {
                       Text('${(progress * 100).clamp(0, 100).toStringAsFixed(0)}% baixado'),
                     ] else if (apkReady) ...[
                       const SizedBox(height: 12),
-                      const Text('Download concluído. Toque em Instalar.'),
+                      Text('Download concluído. Toque em Instalar.'.tr),
                     ],
                     if (error != null) ...[
                       const SizedBox(height: 12),
@@ -163,7 +163,7 @@ class AppUpdatePrompt {
                   if (apkReady)
                     TextButton(
                       onPressed: downloading ? null : () => prepareApk(forceDownload: true),
-                      child: const Text('Baixar de novo'),
+                      child: Text('Baixar de novo'.tr),
                     ),
                   FilledButton(
                     onPressed: downloading ? null : install,
@@ -172,7 +172,7 @@ class AppUpdatePrompt {
                           ? 'Baixando...'
                           : apkReady
                               ? 'Instalar'
-                              : 'Atualizar',
+                              : 'Atualizar'.tr,
                     ),
                   ),
                 ],

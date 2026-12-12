@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../data/services/app_update_service.dart';
 import 'app_update_prompt.dart';
@@ -205,7 +206,7 @@ class _AppUpdateListenerState extends State<AppUpdateListener>
                             const Icon(Icons.system_update, size: 48, color: Colors.blue),
                             const SizedBox(height: 16),
                             Text(
-                              'Atualização obrigatória',
+                              'Atualização obrigatória'.tr,
                               style: Theme.of(context).textTheme.titleLarge,
                               textAlign: TextAlign.center,
                             ),
@@ -213,7 +214,7 @@ class _AppUpdateListenerState extends State<AppUpdateListener>
                             Text(
                               'Servidor: ${force.latestVersionName}+${force.latestVersionCode}\n'
                               'Seu app: ${force.currentVersionName}+${force.currentVersionCode}\n\n'
-                              'Instale para continuar.',
+                              'Instale para continuar.'.tr,
                               textAlign: TextAlign.center,
                             ),
                             if (force.releaseNotes != null &&
@@ -234,7 +235,7 @@ class _AppUpdateListenerState extends State<AppUpdateListener>
                               Text('${(_forceProgress * 100).toStringAsFixed(0)}%'),
                             ] else if (_forceApkReady) ...[
                               Text(
-                                'Download concluído. Abra o instalador e conclua a instalação.',
+                                'Download concluído. Abra o instalador e conclua a instalação.'.tr,
                                 textAlign: TextAlign.center,
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
@@ -250,7 +251,7 @@ class _AppUpdateListenerState extends State<AppUpdateListener>
                               FilledButton.icon(
                                 onPressed: () => _installForceUpdate(force),
                                 icon: const Icon(Icons.install_mobile),
-                                label: const Text('Instalar agora'),
+                                label: Text('Instalar agora'.tr),
                               ),
                               const SizedBox(height: 8),
                               TextButton(
@@ -258,13 +259,13 @@ class _AppUpdateListenerState extends State<AppUpdateListener>
                                   force,
                                   forceDownload: true,
                                 ),
-                                child: const Text('Baixar de novo'),
+                                child: Text('Baixar de novo'.tr),
                               ),
                             ] else
                               FilledButton.icon(
                                 onPressed: () => _downloadForceUpdate(force),
                                 icon: const Icon(Icons.download),
-                                label: const Text('Atualizar agora'),
+                                label: Text('Atualizar agora'.tr),
                               ),
                             if (_forceError != null) ...[
                               const SizedBox(height: 12),

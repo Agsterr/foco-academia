@@ -135,14 +135,14 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
     final isInstructor = AuthService.instance.role == 'INSTRUTOR';
     final tabs = <_StaffTab>[
       if (access.manager)
-        _StaffTab('Painel', Icons.insights_rounded, DashboardTab(service: _service)),
+        _StaffTab('Painel'.tr, Icons.insights_rounded, DashboardTab(service: _service)),
       _StaffTab(
-        access.manager ? 'Alunos' : 'Meus alunos',
+        access.manager ? 'Alunos' : 'Meus alunos'.tr,
         Icons.groups_rounded,
         StudentsTab(service: _service, manager: access.manager, personal: access.personal, canBuildPrograms: isInstructor),
       ),
       if (access.manager && !access.personal)
-        _StaffTab('Instrutores', Icons.badge_rounded, InstructorsTab(service: _service)),
+        _StaffTab('Instrutores'.tr, Icons.badge_rounded, InstructorsTab(service: _service)),
       _StaffTab('Retorno'.tr, Icons.forum_rounded, FeedbackTab(service: _service, manager: access.manager)),
     ];
     final index = _tab.clamp(0, tabs.length - 1);
@@ -203,7 +203,7 @@ String friendlyError(Object e) {
 
 /// "há 3 dias", "hoje", "nunca".
 String relativeDay(DateTime? at, {DateTime? now}) {
-  if (at == null) return 'nunca treinou';
+  if (at == null) return 'nunca treinou'.tr;
   final today = DateUtils.dateOnly(now ?? DateTime.now());
   final days = today.difference(DateUtils.dateOnly(at)).inDays;
   if (days <= 0) return 'hoje';

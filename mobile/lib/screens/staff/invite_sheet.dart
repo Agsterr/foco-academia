@@ -98,7 +98,7 @@ class _CreateInviteSheetState extends State<_CreateInviteSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(_forInstructor ? 'Convidar instrutor' : 'Convidar aluno',
+        Text(_forInstructor ? 'Convidar instrutor' : 'Convidar aluno'.tr,
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
         const SizedBox(height: 4),
         Text(
@@ -111,13 +111,13 @@ class _CreateInviteSheetState extends State<_CreateInviteSheet> {
           key: const Key('invite-name-field'),
           controller: _name,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Nome (opcional)', hintText: 'Para personalizar a mensagem'),
+          decoration: InputDecoration(labelText: 'Nome (opcional)'.tr, hintText: 'Para personalizar a mensagem'.tr),
         ),
         if (widget.instructors.isNotEmpty) ...[
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             initialValue: _instructorId,
-            decoration: const InputDecoration(labelText: 'Instrutor responsável'),
+            decoration: InputDecoration(labelText: 'Instrutor responsável'.tr),
             items: [for (final i in widget.instructors) DropdownMenuItem(value: i.id, child: Text(i.name))],
             onChanged: (v) => setState(() => _instructorId = v),
           ),
@@ -132,7 +132,7 @@ class _CreateInviteSheetState extends State<_CreateInviteSheet> {
           onPressed: _saving ? null : _create,
           loading: _saving,
           icon: Icons.link_rounded,
-          label: 'Gerar link de convite',
+          label: 'Gerar link de convite'.tr,
         ),
       ],
     );
@@ -152,7 +152,7 @@ class InviteResult extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Convite pronto', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+        Text('Convite pronto'.tr, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(16),
@@ -163,7 +163,7 @@ class InviteResult extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Text('Código', style: TextStyle(color: scheme.onSurfaceVariant)),
+              Text('Código'.tr, style: TextStyle(color: scheme.onSurfaceVariant)),
               const SizedBox(height: 4),
               const IconBadge(icon: Icons.mark_email_read_rounded, gradient: AppTheme.brandGradient, size: 52),
               const SizedBox(height: 10),
@@ -189,18 +189,18 @@ class InviteResult extends StatelessWidget {
           onPressed: () => shareInvite(invite),
           icon: Icons.send_rounded,
           gradient: AppTheme.freshGradient,
-          label: 'Enviar (WhatsApp e outros)',
+          label: 'Enviar (WhatsApp e outros)'.tr,
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: invite.shareText));
             if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Mensagem copiada.')));
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Mensagem copiada.'.tr)));
             }
           },
           icon: const Icon(Icons.copy_rounded),
-          label: const Text('Copiar mensagem'),
+          label: Text('Copiar mensagem'.tr),
         ),
       ],
     );
@@ -244,12 +244,12 @@ class _OpenInvitesSheetState extends State<_OpenInvitesSheet> {
           return ListView(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).viewPadding.bottom),
             children: [
-              const Text('Convites pendentes', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+              Text('Convites pendentes'.tr, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),
-              Text('Ainda não usados. Depois de usados, somem daqui.', style: TextStyle(color: scheme.onSurfaceVariant)),
+              Text('Ainda não usados. Depois de usados, somem daqui.'.tr, style: TextStyle(color: scheme.onSurfaceVariant)),
               const SizedBox(height: 12),
               if (invites.isEmpty)
-                const Padding(padding: EdgeInsets.symmetric(vertical: 32), child: Center(child: Text('Nenhum convite pendente.'))),
+                Padding(padding: const EdgeInsets.symmetric(vertical: 32), child: Center(child: Text('Nenhum convite pendente.'.tr))),
               for (final i in invites)
                 Card(
                   child: ListTile(
@@ -263,8 +263,8 @@ class _OpenInvitesSheetState extends State<_OpenInvitesSheet> {
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        IconButton(tooltip: 'Reenviar', icon: const Icon(Icons.send_rounded), onPressed: () => shareInvite(i)),
-                        IconButton(tooltip: 'Cancelar convite', icon: const Icon(Icons.close_rounded), onPressed: () => _revoke(i)),
+                        IconButton(tooltip: 'Reenviar'.tr, icon: const Icon(Icons.send_rounded), onPressed: () => shareInvite(i)),
+                        IconButton(tooltip: 'Cancelar convite'.tr, icon: const Icon(Icons.close_rounded), onPressed: () => _revoke(i)),
                       ],
                     ),
                   ),

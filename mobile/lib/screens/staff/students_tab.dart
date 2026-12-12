@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../services/staff_service.dart';
 import '../program_editor_screen.dart';
@@ -56,14 +57,14 @@ class _StudentsTabState extends State<StudentsTab> {
             ListTile(
               key: const Key('add-by-invite'),
               leading: const Icon(Icons.link_rounded),
-              title: const Text('Convidar por link (recomendado)'),
-              subtitle: const Text('O aluno toca no link e a conta já vem pronta'),
+              title: Text('Convidar por link (recomendado)'.tr),
+              subtitle: Text('O aluno toca no link e a conta já vem pronta'.tr),
               onTap: () => Navigator.pop(context, 'invite'),
             ),
             ListTile(
               leading: const Icon(Icons.person_add_alt_1_rounded),
-              title: const Text('Cadastrar com e-mail e senha'),
-              subtitle: const Text('Você cria a conta e passa a senha'),
+              title: Text('Cadastrar com e-mail e senha'.tr),
+              subtitle: Text('Você cria a conta e passa a senha'.tr),
               onTap: () => Navigator.pop(context, 'create'),
             ),
           ],
@@ -85,7 +86,7 @@ class _StudentsTabState extends State<StudentsTab> {
     if (!mounted) return;
     final created = await showPersonForm(
       context,
-      title: 'Novo aluno',
+      title: 'Novo aluno'.tr,
       instructors: instructors,
       onSubmit: (name, email, password, instructorId) => widget.service.createStudent(
         name: name,
@@ -105,14 +106,14 @@ class _StudentsTabState extends State<StudentsTab> {
         key: const Key('new-student'),
         onPressed: _add,
         icon: const Icon(Icons.person_add_alt_1_rounded),
-        label: Text(widget.manager ? 'Aluno' : 'Convidar aluno'),
+        label: Text(widget.manager ? 'Aluno' : 'Convidar aluno'.tr),
       ),
       body: AsyncListView<StaffStudent>(
         key: _listKey,
         load: () => widget.service.students(manager: widget.manager),
         empty: widget.manager
             ? 'Nenhum aluno ainda. Toque em "Aluno" para convidar.'
-            : 'Nenhum aluno ligado a você ainda. Toque em "Convidar aluno" e mande o link.',
+            : 'Nenhum aluno ligado a você ainda. Toque em "Convidar aluno" e mande o link.'.tr,
         filter: (s) =>
             (_query.isEmpty || s.name.toLowerCase().contains(_query) || s.email.toLowerCase().contains(_query)) &&
             (!_onlyIdle || s.inactiveFor(now)),
@@ -124,9 +125,9 @@ class _StudentsTabState extends State<StudentsTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 TextField(
-                  decoration: const InputDecoration(
-                    hintText: 'Buscar aluno',
-                    prefixIcon: Icon(Icons.search_rounded),
+                  decoration: InputDecoration(
+                    hintText: 'Buscar aluno'.tr,
+                    prefixIcon: const Icon(Icons.search_rounded),
                     isDense: true,
                   ),
                   onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
@@ -139,7 +140,7 @@ class _StudentsTabState extends State<StudentsTab> {
                     ActionChip(
                       key: const Key('open-invites'),
                       avatar: const Icon(Icons.mark_email_unread_outlined, size: 18),
-                      label: const Text('Convites pendentes'),
+                      label: Text('Convites pendentes'.tr),
                       onPressed: () => showOpenInvites(context, service: widget.service),
                     ),
                     ChoiceChip(
@@ -184,28 +185,28 @@ class _StudentsTabState extends State<StudentsTab> {
             if (widget.canBuildPrograms && s.active)
               ListTile(
                 leading: const Icon(Icons.edit_note_rounded),
-                title: const Text('Montar ficha de treino'),
-                subtitle: const Text('Substitui a ficha ativa do aluno'),
+                title: Text('Montar ficha de treino'.tr),
+                subtitle: Text('Substitui a ficha ativa do aluno'.tr),
                 onTap: () => Navigator.pop(context, 'program'),
               ),
             if (widget.manager && !widget.personal)
               ListTile(
                 leading: const Icon(Icons.swap_horiz_rounded),
-                title: const Text('Trocar instrutor'),
+                title: Text('Trocar instrutor'.tr),
                 onTap: () => Navigator.pop(context, 'instructor'),
               ),
             ListTile(
               key: const Key('release-device'),
               leading: const Icon(Icons.phonelink_erase_rounded),
-              title: const Text('Liberar aparelho'),
-              subtitle: const Text('Trocou de celular: libera para entrar no novo'),
+              title: Text('Liberar aparelho'.tr),
+              subtitle: Text('Trocou de celular: libera para entrar no novo'.tr),
               onTap: () => Navigator.pop(context, 'release'),
             ),
             if (widget.manager)
               ListTile(
                 leading: Icon(s.active ? Icons.block_rounded : Icons.check_circle_outline_rounded),
-                title: Text(s.active ? 'Desativar aluno' : 'Reativar aluno'),
-                subtitle: Text(s.active ? 'Ele não consegue mais entrar no app' : 'Ele volta a entrar no app'),
+                title: Text(s.active ? 'Desativar aluno' : 'Reativar aluno'.tr),
+                subtitle: Text(s.active ? 'Ele não consegue mais entrar no app' : 'Ele volta a entrar no app'.tr),
                 onTap: () => Navigator.pop(context, 'active'),
               ),
           ],
@@ -224,7 +225,7 @@ class _StudentsTabState extends State<StudentsTab> {
       case 'release':
         await _run(() => widget.service.releaseDevices(s.id), 'Aparelho liberado. ${s.name} já pode entrar no celular novo.');
       case 'active':
-        await _run(() => widget.service.setActive(s.id, !s.active), s.active ? 'Aluno desativado.' : 'Aluno reativado.');
+        await _run(() => widget.service.setActive(s.id, !s.active), s.active ? 'Aluno desativado.' : 'Aluno reativado.'.tr);
     }
   }
 
@@ -238,7 +239,7 @@ class _StudentsTabState extends State<StudentsTab> {
     }
     if (!mounted) return;
     if (instructors.isEmpty) {
-      _snack('Cadastre um instrutor primeiro.');
+      _snack('Cadastre um instrutor primeiro.'.tr);
       return;
     }
     final picked = await showModalBottomSheet<InstructorStats>(
@@ -248,7 +249,7 @@ class _StudentsTabState extends State<StudentsTab> {
         child: ListView(
           shrinkWrap: true,
           children: [
-            const ListTile(title: Text('Escolha o instrutor', style: TextStyle(fontWeight: FontWeight.w700))),
+            ListTile(title: Text('Escolha o instrutor'.tr, style: const TextStyle(fontWeight: FontWeight.w700))),
             for (final i in instructors)
               ListTile(
                 leading: Icon(i.id == s.instructorId ? Icons.radio_button_checked : Icons.radio_button_off),
@@ -296,7 +297,7 @@ class _StudentCard extends StatelessWidget {
     final details = [
       relativeDay(s.lastActivityAt, now: now),
       '${s.sessions30d} treino${s.sessions30d == 1 ? '' : 's'} em 30 dias',
-      if (showInstructor) s.instructorName ?? 'sem instrutor',
+      if (showInstructor) s.instructorName ?? 'sem instrutor'.tr,
     ].join(' · ');
     return Card(
       child: ListTile(

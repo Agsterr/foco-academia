@@ -1,4 +1,5 @@
 import '../services/cardio_service.dart';
+import '../l10n/strings.dart';
 
 /// Dia da semana no calendário outdoor (Seg → Dom).
 class OutdoorWeekDayStatus {
@@ -116,19 +117,19 @@ class OutdoorConsistency {
     'SUNDAY': 'Dom',
   };
 
-  static const _monthNames = [
-    'Janeiro',
-    'Fevereiro',
-    'Março',
-    'Abril',
-    'Maio',
-    'Junho',
-    'Julho',
-    'Agosto',
-    'Setembro',
-    'Outubro',
-    'Novembro',
-    'Dezembro',
+  static List<String> get _monthNames => [
+    'Janeiro'.tr,
+    'Fevereiro'.tr,
+    'Março'.tr,
+    'Abril'.tr,
+    'Maio'.tr,
+    'Junho'.tr,
+    'Julho'.tr,
+    'Agosto'.tr,
+    'Setembro'.tr,
+    'Outubro'.tr,
+    'Novembro'.tr,
+    'Dezembro'.tr,
   ];
 
   static String dateKey(DateTime d) {

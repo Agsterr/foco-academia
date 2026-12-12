@@ -35,7 +35,7 @@ class CardioFeedback {
   static bool _ttsReady = false;
 
   static String phaseSpeechLabel(String phase) =>
-      phase.toUpperCase() == 'RUN' ? 'Corrida' : 'Caminhada';
+      phase.toUpperCase() == 'RUN' ? 'Corrida' : 'Caminhada'.tr;
 
   static List<int> phaseVibrationPattern(String phase) =>
       phase.toUpperCase() == 'RUN' ? runVibrationPattern : walkVibrationPattern;

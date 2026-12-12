@@ -11,14 +11,14 @@ const weekDayOrder = [
   'SUNDAY',
 ];
 
-const weekDayLabels = {
-  'MONDAY': 'Segunda',
-  'TUESDAY': 'Terça',
-  'WEDNESDAY': 'Quarta',
-  'THURSDAY': 'Quinta',
-  'FRIDAY': 'Sexta',
-  'SATURDAY': 'Sábado',
-  'SUNDAY': 'Domingo',
+Map<String, String> get weekDayLabels => {
+  'MONDAY': 'Segunda'.tr,
+  'TUESDAY': 'Terça'.tr,
+  'WEDNESDAY': 'Quarta'.tr,
+  'THURSDAY': 'Quinta'.tr,
+  'FRIDAY': 'Sexta'.tr,
+  'SATURDAY': 'Sábado'.tr,
+  'SUNDAY': 'Domingo'.tr,
 };
 
 const weekDayShort = {
@@ -31,12 +31,12 @@ const weekDayShort = {
   'SUNDAY': 'Dom',
 };
 
-const ratingLabels = {
-  'MUITO_BOM': 'Muito bom',
+Map<String, String> get ratingLabels => {
+  'MUITO_BOM': 'Muito bom'.tr,
   'BOM': 'Bom',
-  'FACIL': 'Fácil',
-  'RUIM': 'Ruim',
-  'MUITO_RUIM': 'Muito ruim',
+  'FACIL': 'Fácil'.tr,
+  'RUIM': 'Ruim'.tr,
+  'MUITO_RUIM': 'Muito ruim'.tr,
 };
 
 const ratingLevels = ['MUITO_BOM', 'BOM', 'FACIL', 'RUIM', 'MUITO_RUIM'];
@@ -389,8 +389,8 @@ Map<String, String> get templateModalities => {
   'BIKE': 'Bike',
 };
 
-const templateLevels = {
-  'INICIANTE': 'Iniciante',
+Map<String, String> get templateLevels => {
+  'INICIANTE': 'Iniciante'.tr,
   'INTERMEDIARIO': 'Intermediário',
   'AVANCADO': 'Avançado',
 };

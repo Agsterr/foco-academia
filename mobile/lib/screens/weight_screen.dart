@@ -107,7 +107,7 @@ class _WeightScreenState extends State<WeightScreen> {
   Future<void> _importWatch() async {
     setState(() {
       _saving = true;
-      _status = 'Selecione o arquivo GPX ou TCX do relógio…';
+      _status = 'Selecione o arquivo GPX ou TCX do relógio…'.tr;
     });
     try {
       final msg = await WatchImportService.instance.pickAndImport();

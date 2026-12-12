@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
@@ -108,7 +109,7 @@ class BleScaleService {
     if (cancelWait) {
       final waiting = _waitCompleter;
       if (waiting != null && !waiting.isCompleted) {
-        waiting.completeError(Exception('Busca cancelada'));
+        waiting.completeError(Exception('Busca cancelada'.tr));
       }
       _waitCompleter = null;
     }
@@ -125,11 +126,11 @@ class BleScaleService {
     _seen.clear();
     await ensurePermissions();
     if (!await isBluetoothOn()) {
-      throw Exception('Ative o Bluetooth do aparelho e tente de novo');
+      throw Exception('Ative o Bluetooth do aparelho e tente de novo'.tr);
     }
 
     onStatus?.call(
-      'Procurando… Pise na balança para ela aparecer (OKOK/Ocoq não precisa parear).',
+      'Procurando… Pise na balança para ela aparecer (OKOK/Ocoq não precisa parear).'.tr,
     );
 
     _scanSub = FlutterBluePlus.onScanResults.listen((results) {
@@ -264,7 +265,7 @@ class BleScaleService {
       final char = _findWeightChar(services);
       if (char == null) return null;
 
-      onStatus?.call('Suba na balança (perfil Weight Scale)…');
+      onStatus?.call('Suba na balança (perfil Weight Scale)…'.tr);
       final completer = Completer<double>();
       final sub = char.onValueReceived.listen((value) {
         final kg = parseWeightMeasurement(value);

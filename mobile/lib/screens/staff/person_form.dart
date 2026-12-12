@@ -84,7 +84,7 @@ class _PersonFormState extends State<_PersonForm> {
               Text(widget.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),
               Text(
-                'Passe o e-mail e a senha para a pessoa entrar no app.',
+                'Passe o e-mail e a senha para a pessoa entrar no app.'.tr,
                 style: TextStyle(color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
@@ -110,14 +110,14 @@ class _PersonFormState extends State<_PersonForm> {
               TextFormField(
                 key: const Key('person-password'),
                 controller: _password,
-                decoration: const InputDecoration(labelText: 'Senha inicial (mínimo 6)'),
+                decoration: InputDecoration(labelText: 'Senha inicial (mínimo 6)'.tr),
                 validator: (v) => (v == null || v.length < 6) ? 'Use pelo menos 6 caracteres' : null,
               ),
               if (widget.instructors.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: _instructorId,
-                  decoration: const InputDecoration(labelText: 'Instrutor responsável'),
+                  decoration: InputDecoration(labelText: 'Instrutor responsável'.tr),
                   items: [
                     for (final i in widget.instructors) DropdownMenuItem(value: i.id, child: Text(i.name)),
                   ],
@@ -134,7 +134,7 @@ class _PersonFormState extends State<_PersonForm> {
                 onPressed: _saving ? null : _save,
                 child: _saving
                     ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Cadastrar'),
+                    : Text('Cadastrar'.tr),
               ),
             ],
           ),

@@ -158,7 +158,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Replay'),
+        title: Text('Replay'.tr),
         actions: [
           IconButton(
             icon: const Icon(Icons.ios_share),
@@ -192,7 +192,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
         ],
       ),
       body: _points.length < 2
-          ? const Center(child: Text('Sem pontos suficientes para replay'))
+          ? Center(child: Text('Sem pontos suficientes para replay'.tr))
           : Column(
               children: [
                 RouteMapView(
@@ -223,7 +223,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                             '${(_distanceAcc / 1000).toStringAsFixed(2)} km',
                           ),
                           _m(
-                            'Velocidade',
+                            'Velocidade'.tr,
                             '${_instantSpeed.toStringAsFixed(1)} km/h',
                           ),
                         ],
@@ -233,11 +233,11 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           _m(
-                            'Pace',
+                            'Pace'.tr,
                             GpsTrackingEngine.formatPace(_instantPace),
                           ),
                           _m(
-                            'Altitude',
+                            'Altitude'.tr,
                             _current.altitudeMeters != null
                                 ? '${_current.altitudeMeters!.toStringAsFixed(0)} m'
                                 : '--',
@@ -255,7 +255,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          const Text('Velocidade'),
+                          Text('Velocidade'.tr),
                           Expanded(
                             child: Slider(
                               value: _speedFactor,

@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -137,13 +138,13 @@ class _GpsDebugScreenState extends State<GpsDebugScreen> {
             p == null ? '—' : '${p.accuracy.toStringAsFixed(1)} m',
           ),
           _row(
-            'Velocidade',
+            'Velocidade'.tr,
             p == null
                 ? '—'
                 : '${(p.speed * 3.6).toStringAsFixed(1)} km/h',
           ),
           _row(
-            'Altitude',
+            'Altitude'.tr,
             p == null ? '—' : '${p.altitude.toStringAsFixed(1)} m',
           ),
           _row(

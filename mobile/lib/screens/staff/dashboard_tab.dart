@@ -67,7 +67,7 @@ class _DashboardTabState extends State<DashboardTab> {
               _Indicators(dashboard: d),
               const SizedBox(height: 12),
               _Section(
-                title: 'Últimos 6 meses',
+                title: 'Últimos 6 meses'.tr,
                 trailing: SegmentedButton<bool>(
                   showSelectedIcon: false,
                   style: const ButtonStyle(visualDensity: VisualDensity.compact),
@@ -88,17 +88,17 @@ class _DashboardTabState extends State<DashboardTab> {
               ),
               const SizedBox(height: 12),
               _Section(
-                title: 'Notas dos treinos (30 dias)',
+                title: 'Notas dos treinos (30 dias)'.tr,
                 child: RatingDistribution(distribution: d.ratingDistribution),
               ),
               if (!d.personal) ...[
                 const SizedBox(height: 12),
                 _Section(
-                  title: 'Instrutores (30 dias)',
+                  title: 'Instrutores (30 dias)'.tr,
                   child: d.instructorRanking.isEmpty
-                      ? const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 12),
-                          child: Text('Cadastre instrutores na aba Instrutores.'),
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Text('Cadastre instrutores na aba Instrutores.'.tr),
                         )
                       : Column(
                           children: [
@@ -129,22 +129,22 @@ class _KpiGrid extends StatelessWidget {
       _Kpi('Alunos'.tr, '${d.students}', Icons.groups_rounded,
           d.personal ? null : '${d.instructors} instrutor${d.instructors == 1 ? '' : 'es'}',
           gradient: AppTheme.brandGradient),
-      _Kpi('Treinaram na semana', '${d.activeStudents7d}', Icons.local_fire_department_rounded, null,
+      _Kpi('Treinaram na semana'.tr, '${d.activeStudents7d}', Icons.local_fire_department_rounded, null,
           gradient: AppTheme.fireGradient),
-      _Kpi('Treinos em 30 dias', '${d.sessions30d}', Icons.fitness_center_rounded, null,
+      _Kpi('Treinos em 30 dias'.tr, '${d.sessions30d}', Icons.fitness_center_rounded, null,
           gradient: AppTheme.oceanGradient),
       _Kpi(
-        'Nota média',
+        'Nota média'.tr,
         d.averageRating30d == null ? '—' : d.averageRating30d!.toStringAsFixed(1).replaceAll('.', ','),
         Icons.star_rounded,
-        'de 1 a 5',
+        'de 1 a 5'.tr,
         gradient: AppTheme.goldGradient,
       ),
-      _Kpi('Recados pendentes', '${d.pendingSuggestions}', Icons.mark_chat_unread_rounded,
+      _Kpi('Recados pendentes'.tr, '${d.pendingSuggestions}', Icons.mark_chat_unread_rounded,
           d.pendingSuggestions > 0 ? 'responda na aba Retorno' : null,
           gradient: d.pendingSuggestions > 0 ? AppTheme.berryGradient : AppTheme.freshGradient),
-      _Kpi('Engajamento', '${d.students == 0 ? 0 : (d.activeStudents7d * 100 / d.students).round()}%',
-          Icons.trending_up_rounded, 'treinaram em 7 dias',
+      _Kpi('Engajamento'.tr, '${d.students == 0 ? 0 : (d.activeStudents7d * 100 / d.students).round()}%',
+          Icons.trending_up_rounded, 'treinaram em 7 dias'.tr,
           gradient: AppTheme.freshGradient),
     ];
     return LayoutBuilder(
@@ -219,21 +219,21 @@ class _Indicators extends StatelessWidget {
         : (lastMonth.sessions - previous.sessions) / previous.sessions;
 
     return _Section(
-      title: 'Indicadores',
+      title: 'Indicadores'.tr,
       child: Column(
         children: [
           _ProgressRow(
-            label: 'Engajamento semanal',
+            label: 'Engajamento semanal'.tr,
             detail: '${(engagement * 100).round()}% dos alunos treinaram nos últimos 7 dias',
             value: engagement,
           ),
           const Divider(height: 20),
           _StatLine(
-            label: 'Treinos por aluno ativo (mês)',
+            label: 'Treinos por aluno ativo (mês)'.tr,
             value: perActive == null ? '—' : perActive.toStringAsFixed(1).replaceAll('.', ','),
           ),
           _StatLine(
-            label: 'Treinos vs. mês anterior',
+            label: 'Treinos vs. mês anterior'.tr,
             value: growth == null ? '—' : '${growth >= 0 ? '+' : ''}${(growth * 100).round()}%',
             color: growth == null ? null : (growth >= 0 ? Colors.greenAccent : Colors.redAccent),
           ),
@@ -378,19 +378,19 @@ class RatingDistribution extends StatelessWidget {
 
   final Map<String, int> distribution;
 
-  static const levels = [
-    ('MUITO_BOM', 'Muito bom', Color(0xFF22C55E)),
-    ('BOM', 'Bom', Color(0xFF84CC16)),
-    ('FACIL', 'Fácil', Color(0xFF38BDF8)),
-    ('RUIM', 'Ruim', Color(0xFFF59E0B)),
-    ('MUITO_RUIM', 'Muito ruim', Color(0xFFEF4444)),
+  static List<(String, String, Color)> get levels => [
+    ('MUITO_BOM', 'Muito bom'.tr, const Color(0xFF22C55E)),
+    ('BOM', 'Bom', const Color(0xFF84CC16)),
+    ('FACIL', 'Fácil'.tr, const Color(0xFF38BDF8)),
+    ('RUIM', 'Ruim'.tr, const Color(0xFFF59E0B)),
+    ('MUITO_RUIM', 'Muito ruim'.tr, const Color(0xFFEF4444)),
   ];
 
   @override
   Widget build(BuildContext context) {
     final total = distribution.values.fold<int>(0, (a, b) => a + b);
     if (total == 0) {
-      return const Text('Nenhuma nota nos últimos 30 dias.');
+      return Text('Nenhuma nota nos últimos 30 dias.'.tr);
     }
     return Column(
       children: [
@@ -483,7 +483,7 @@ class _PlanCard extends StatelessWidget {
       child: ListTile(
         leading: Icon(over ? Icons.warning_amber_rounded : Icons.workspace_premium_rounded,
             color: over ? Colors.amber : Theme.of(context).colorScheme.primary),
-        title: Text(d.personal ? 'Seu plano de personal' : 'Plano da academia'),
+        title: Text(d.personal ? 'Seu plano de personal' : 'Plano da academia'.tr),
         subtitle: Text(
           '$price${d.students} de ${d.planIncludedStudents} alunos incluídos'
           '${over ? '\nVocê passou do limite do plano. Fale com a Foco para ajustar.' : ''}',
