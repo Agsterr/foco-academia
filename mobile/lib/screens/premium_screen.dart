@@ -135,6 +135,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
   @override
   Widget build(BuildContext context) {
     final status = _status;
+    // Conta que nunca assinou: o teste grátis é o da Play Store (cartão cadastrado agora, cobrança só depois).
+    final firstTime = status != null && status.reason == 'NONE' && status.expiresAt == null;
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.blocked ? 'Assine para continuar' : 'Assinatura'),
@@ -162,13 +164,15 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 44),
                       const SizedBox(height: 10),
                       Text(
-                        widget.blocked ? 'Seu teste grátis acabou' : 'Assine o Foco Academia',
+                        widget.blocked ? (firstTime ? 'Comece seus 14 dias grátis' : 'Seu teste grátis acabou') : 'Assine o Foco Academia',
                         style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         widget.blocked
-                            ? 'Para continuar usando o app, assine. Seus dados e seu histórico ficam guardados.'
+                            ? (firstTime
+                                ? 'Cadastre a forma de pagamento na Play Store. Você só paga depois dos 14 dias e pode cancelar antes, sem custo.'
+                                : 'Para continuar usando o app, assine. Seus dados e seu histórico ficam guardados.')
                             : (status?.summary ?? 'Um plano só: tudo liberado'),
                         style: const TextStyle(color: Colors.white),
                       ),
@@ -244,10 +248,14 @@ class _PremiumScreenState extends State<PremiumScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              plan.yearly ? 'Anual · ${plan.price}' : 'Mensal · ${plan.price}',
+                              firstTime && !plan.yearly
+                                  ? 'Começar 14 dias grátis'
+                                  : (plan.yearly ? 'Anual · ${plan.price}' : 'Mensal · ${plan.price}'),
                               style: const TextStyle(fontWeight: FontWeight.w700),
                             ),
-                            if (plan.yearly)
+                            if (firstTime && !plan.yearly)
+                              Text('depois ${plan.price} por mês', style: const TextStyle(fontSize: 12))
+                            else if (plan.yearly)
                               const Text('o melhor preço por mês', style: TextStyle(fontSize: 12)),
                           ],
                         ),
@@ -265,7 +273,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 const SizedBox(height: 8),
                 const Text(
                   'Renova automaticamente pelo mesmo valor até você cancelar na Play Store. '
-                  'Contas novas têm 14 dias grátis; depois é preciso assinar para usar o app.',
+                  'Teste de 14 dias grátis pela Play Store: cancele em Assinaturas na Play Store antes do fim para não pagar.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white54, fontSize: 12),
                 ),

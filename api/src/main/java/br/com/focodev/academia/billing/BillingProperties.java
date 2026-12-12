@@ -9,7 +9,7 @@ import java.util.List;
  *
  * @param enforce            liga o bloqueio de treinos prontos/fichas próprias para quem não assina.
  *                           Desligado até os produtos existirem no Google Play Console.
- * @param trialDays          dias grátis ao criar a conta
+ * @param trialDays          dias grátis ao criar a conta, sem cartão (0 = só vale o teste da oferta da Play Store)
  * @param productIds         IDs das assinaturas cadastradas no Play Console
  * @param googlePackageName  pacote do app na Play Store
  * @param googleServiceAccountJson JSON da conta de serviço com acesso à Google Play Developer API
@@ -80,7 +80,7 @@ public record BillingProperties(
     }
 
     public int trialDaysOrDefault() {
-        return trialDays != null ? trialDays : 14;
+        return trialDays != null ? Math.max(0, trialDays) : 14;
     }
 
     public List<String> productIdsOrDefault() {

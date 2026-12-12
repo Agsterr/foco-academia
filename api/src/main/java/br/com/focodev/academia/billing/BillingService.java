@@ -37,9 +37,13 @@ public class BillingService {
     private final UserRepository userRepository;
     private final GooglePlayVerifier verifier;
 
-    /** Teste grátis ao criar a conta. */
+    /** Teste grátis ao criar a conta, sem cartão. Com trial-days=0 não existe: o teste vem da oferta da Play. */
     @Transactional
     public void startTrial(User user) {
+        // Teste de 0 dias no servidor: o teste grátis é o da própria Play Store (cartão cadastrado na hora).
+        if (properties.trialDaysOrDefault() <= 0) {
+            return;
+        }
         if (subscriptionRepository.findByUserId(user.getId()).isPresent()) {
             return;
         }

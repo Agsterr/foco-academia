@@ -45,6 +45,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Transactional
 @TestPropertySource(properties = {
         "app.billing.enforce=true",
+        "app.billing.trial-days=14",
         "app.billing.free-emails=liberado@teste.com",
         "app.billing.academy-included-students=1"
 })
