@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 
 import 'package:flutter/material.dart';
 
@@ -39,17 +40,17 @@ class _PremiumScreenState extends State<PremiumScreen> {
   String? _message;
   StreamSubscription<String>? _events;
 
-  static const _staffBenefits = [
-    (Icons.groups_rounded, 'Seus alunos', 'Vincule alunos e acompanhe o desempenho de cada um'),
-    (Icons.edit_note_rounded, 'Fichas de treino', 'Monte e envie a ficha para o aluno'),
-    (Icons.forum_rounded, 'Retorno', 'Veja como o aluno avaliou cada treino'),
+  static List<(IconData, String, String)> get _staffBenefits => [
+    (Icons.groups_rounded, 'Seus alunos'.tr, 'Vincule alunos e acompanhe o desempenho de cada um'.tr),
+    (Icons.edit_note_rounded, 'Fichas de treino'.tr, 'Monte e envie a ficha para o aluno'.tr),
+    (Icons.forum_rounded, 'Retorno'.tr, 'Veja como o aluno avaliou cada treino'.tr),
   ];
 
-  static const _benefits = [
-    (Icons.lock_open_rounded, 'Tudo liberado', 'Treino em casa, academia, corrida e bike, sem limite'),
-    (Icons.edit_note_rounded, 'Monte seus treinos', 'Fichas por dia da semana com 70+ exercícios'),
-    (Icons.directions_run_rounded, 'Corrida guiada', 'Fases de corrida e caminhada avisadas no fone'),
-    (Icons.insights_rounded, 'Evolução', 'Histórico, calorias e progresso'),
+  static List<(IconData, String, String)> get _benefits => [
+    (Icons.lock_open_rounded, 'Tudo liberado'.tr, 'Treino em casa, academia, corrida e bike, sem limite'.tr),
+    (Icons.edit_note_rounded, 'Monte seus treinos'.tr, 'Fichas por dia da semana com 70+ exercícios'.tr),
+    (Icons.directions_run_rounded, 'Corrida guiada'.tr, 'Fases de corrida e caminhada avisadas no fone'.tr),
+    (Icons.insights_rounded, 'Evolução'.tr, 'Histórico, calorias e progresso'.tr),
   ];
 
   @override
@@ -96,14 +97,14 @@ class _PremiumScreenState extends State<PremiumScreen> {
       setState(() {
         _buying = false;
         _status = _service.last ?? _status;
-        _message = 'Pronto! Assinatura ativa.';
+        _message = 'Pronto! Assinatura ativa.'.tr;
       });
       widget.onChanged?.call();
       return;
     }
     setState(() {
       _buying = event.startsWith('Pagamento em processamento');
-      _message = event;
+      _message = event.tr;
     });
   }
 
@@ -124,7 +125,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   }
 
   Future<void> _restore() async {
-    setState(() => _message = 'Procurando compras anteriores…');
+    setState(() => _message = 'Procurando compras anteriores…'.tr);
     try {
       await _service.store.restore();
     } catch (e) {
@@ -139,13 +140,13 @@ class _PremiumScreenState extends State<PremiumScreen> {
     final firstTime = status != null && status.reason == 'NONE' && status.expiresAt == null;
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.blocked ? 'Assine para continuar' : 'Assinatura'),
+        title: Text(widget.blocked ? 'Assine para continuar'.tr : 'Assinatura'.tr),
         automaticallyImplyLeading: !widget.blocked,
         actions: [
           if (widget.blocked && widget.onLogout != null)
             IconButton(
               key: const Key('blocked-logout'),
-              tooltip: 'Sair da conta',
+              tooltip: 'Sair da conta'.tr,
               onPressed: widget.onLogout,
               icon: const Icon(Icons.logout_rounded),
             ),
@@ -164,16 +165,16 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 44),
                       const SizedBox(height: 10),
                       Text(
-                        widget.blocked ? (firstTime ? 'Comece seus 14 dias grátis' : 'Seu teste grátis acabou') : 'Assine o Foco Academia',
+                        widget.blocked ? (firstTime ? 'Comece seus 14 dias grátis'.tr : 'Seu teste grátis acabou'.tr) : 'Assine o Foco Academia'.tr,
                         style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         widget.blocked
                             ? (firstTime
-                                ? 'Cadastre a forma de pagamento na Play Store. Você só paga depois dos 14 dias e pode cancelar antes, sem custo.'
-                                : 'Para continuar usando o app, assine. Seus dados e seu histórico ficam guardados.')
-                            : (status?.summary ?? 'Um plano só: tudo liberado'),
+                                ? 'Cadastre a forma de pagamento na Play Store. Você só paga depois dos 14 dias e pode cancelar antes, sem custo.'.tr
+                                : 'Para continuar usando o app, assine. Seus dados e seu histórico ficam guardados.'.tr)
+                            : (status?.summary ?? 'Um plano só: tudo liberado'.tr),
                         style: const TextStyle(color: Colors.white),
                       ),
                     ],
@@ -203,21 +204,21 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   ),
                 const SizedBox(height: 12),
                 if (status?.academyStudent ?? false)
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 12),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
                     child: Text(
-                      'Preço de aluno de academia ou personal. Inclui a ficha do seu instrutor.',
+                      'Preço de aluno de academia ou personal. Inclui a ficha do seu instrutor.'.tr,
                       textAlign: TextAlign.center,
                     ),
                   ),
                 if (status?.courtesy ?? false)
-                  const Text(
-                    'Sua conta tem acesso liberado: você não precisa assinar.',
+                  Text(
+                    'Sua conta tem acesso liberado: você não precisa assinar.'.tr,
                     textAlign: TextAlign.center,
                   )
                 else if (status?.subscribed ?? false)
-                  const Text(
-                    'Sua assinatura está ativa. Para cancelar, use Assinaturas na Play Store.',
+                  Text(
+                    'Sua assinatura está ativa. Para cancelar, use Assinaturas na Play Store.'.tr,
                     textAlign: TextAlign.center,
                   )
                 else if (!_storeAvailable || _plans.isEmpty)
@@ -249,14 +250,14 @@ class _PremiumScreenState extends State<PremiumScreen> {
                           children: [
                             Text(
                               firstTime && !plan.yearly
-                                  ? 'Começar 14 dias grátis'
-                                  : (plan.yearly ? 'Anual · ${plan.price}' : 'Mensal · ${plan.price}'),
+                                  ? 'Começar 14 dias grátis'.tr
+                                  : (plan.yearly ? 'Anual · {p}'.tr : 'Mensal · {p}'.tr).trf({'p': plan.price}),
                               style: const TextStyle(fontWeight: FontWeight.w700),
                             ),
                             if (firstTime && !plan.yearly)
-                              Text('depois ${plan.price} por mês', style: const TextStyle(fontSize: 12))
+                              Text('depois {p} por mês'.trf({'p': plan.price}), style: const TextStyle(fontSize: 12))
                             else if (plan.yearly)
-                              const Text('o melhor preço por mês', style: TextStyle(fontSize: 12)),
+                              Text('o melhor preço por mês'.tr, style: const TextStyle(fontSize: 12)),
                           ],
                         ),
                       ),
@@ -268,7 +269,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 if (_storeAvailable && !(status?.courtesy ?? false))
                   TextButton(
                     onPressed: _buying ? null : _restore,
-                    child: const Text('Já assinei — restaurar compra'),
+                    child: Text('Já assinei — restaurar compra'.tr),
                   ),
                 const SizedBox(height: 8),
                 const Text(

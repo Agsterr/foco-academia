@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../l10n/strings.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -118,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       setState(() => _versionLabel = '${info.version}+${info.buildNumber}');
     } catch (_) {
       if (!mounted) return;
-      setState(() => _versionLabel = 'desconhecida');
+      setState(() => _versionLabel = 'desconhecida'.tr);
     }
   }
 
@@ -154,14 +155,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final leave = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Trocar de conta?'),
-        content: const Text('Você sai desta conta e poderá entrar com outro e-mail, ou voltar depois com o seu.'),
+        title: Text('Trocar de conta?'.tr),
+        content: Text('Você sai desta conta e poderá entrar com outro e-mail, ou voltar depois com o seu.'.tr),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancelar')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Cancelar'.tr)),
           FilledButton(
             key: const Key('switch-account-confirm'),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Sair'),
+            child: Text('Sair'.tr),
           ),
         ],
       ),
@@ -172,15 +173,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _sync() async {
-    setState(() => _status = 'Sincronizando...');
+    setState(() => _status = 'Sincronizando...'.tr);
     try {
       final n = await SyncService.instance.syncAll();
-      setState(() => _status = '$n item(ns) sincronizado(s)');
+      setState(() => _status = '{n} item(ns) sincronizado(s)'.trf({'n': n}));
     } on SessionExpiredException {
-      setState(() => _status = 'Sessão expirada');
+      setState(() => _status = 'Sessão expirada'.tr);
       await _goToLogin();
     } catch (e) {
-      setState(() => _status = 'Offline ou erro: ${errorText(e)}');
+      setState(() => _status = 'Offline ou erro: {e}'.trf({'e': errorText(e)}));
     }
   }
 
@@ -204,7 +205,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erro ao verificar atualização: ${errorText(e)}')),
+        SnackBar(content: Text('Erro ao verificar atualização: {e}'.trf({'e': errorText(e)}))),
       );
     } finally {
       if (mounted) setState(() => _checkingUpdate = false);
@@ -224,7 +225,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   String get _greeting {
     final hour = DateTime.now().hour;
-    final part = hour < 12 ? 'Bom dia' : (hour < 18 ? 'Boa tarde' : 'Boa noite');
+    final part = hour < 12 ? 'Bom dia'.tr : (hour < 18 ? 'Boa tarde'.tr : 'Boa noite'.tr);
     final name = AuthService.instance.userName?.trim().split(' ').first;
     return name == null || name.isEmpty ? part : '$part, $name';
   }
@@ -261,17 +262,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         actions: [
           IconButton(
             key: const Key('open-guide'),
-            tooltip: 'Guia do app',
+            tooltip: 'Guia do app'.tr,
             onPressed: () => _open(const GuideScreen()),
             icon: const Icon(Icons.help_outline_rounded),
           ),
           IconButton(
-            tooltip: 'Sincronizar',
+            tooltip: 'Sincronizar'.tr,
             onPressed: _sync,
             icon: const Icon(Icons.sync_rounded),
           ),
           IconButton(
-            tooltip: 'Sair',
+            tooltip: 'Sair'.tr,
             onPressed: () async {
               await AuthService.instance.logout();
               if (!context.mounted) return;
@@ -286,7 +287,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           padding: EdgeInsets.fromLTRB(16, 4, 16, 24 + bottomInset),
           children: [
             Text(_greeting, style: Theme.of(context).textTheme.headlineSmall),
-            const Text('Bora treinar? Escolha o que vai fazer hoje.', style: TextStyle(color: AppTheme.muted)),
+            Text('Bora treinar? Escolha o que vai fazer hoje.'.tr, style: const TextStyle(color: AppTheme.muted)),
             const SizedBox(height: 16),
             _TodaySummaryCard(
               caloriesToday: _caloriesToday,
@@ -299,33 +300,33 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               VibrantTile(
                 icon: Icons.restore_rounded,
                 gradient: AppTheme.freshGradient,
-                title: 'Corrida interrompida',
-                subtitle: 'Toque para retomar o rastreamento GPS',
+                title: 'Corrida interrompida'.tr,
+                subtitle: 'Toque para retomar o rastreamento GPS'.tr,
                 onTap: () => _open(const CardioScreen(autoResume: true), reloadStats: true),
               ),
             ],
-            const SectionHeader('Treinar'),
+            SectionHeader('Treinar'.tr),
             HeroCard(
               key: const Key('home-workouts-card'),
               gradient: AppTheme.freshGradient,
               padding: const EdgeInsets.all(18),
               onTap: () => _open(const HomeWorkoutsScreen(), reloadStats: true),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.home_rounded, color: Colors.white, size: 42),
-                  SizedBox(width: 14),
+                  const Icon(Icons.home_rounded, color: Colors.white, size: 42),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Treino em casa',
-                            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-                        Text('Sem equipamento · do leve ao extremo · calorias, nível e conquistas',
-                            style: TextStyle(color: Colors.white, fontSize: 12.5)),
+                        Text('Treino em casa'.tr,
+                            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
+                        Text('Sem equipamento · do leve ao extremo · calorias, nível e conquistas'.tr,
+                            style: const TextStyle(color: Colors.white, fontSize: 12.5)),
                       ],
                     ),
                   ),
-                  Icon(Icons.chevron_right_rounded, color: Colors.white),
+                  const Icon(Icons.chevron_right_rounded, color: Colors.white),
                 ],
               ),
             ),
@@ -344,43 +345,43 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 FeatureTile(
                   icon: Icons.fitness_center_rounded,
                   gradient: AppTheme.fireGradient,
-                  title: 'Musculação',
-                  subtitle: 'Ficha da semana, séries e calorias',
+                  title: 'Musculação'.tr,
+                  subtitle: 'Ficha da semana, séries e calorias'.tr,
                   onTap: () => _open(const WorkoutsScreen(), reloadStats: true),
                 ),
                 FeatureTile(
                   icon: Icons.directions_run_rounded,
                   gradient: AppTheme.freshGradient,
-                  title: 'Treino outdoor',
-                  subtitle: 'GPS, ritmo, splits e voz',
+                  title: 'Treino outdoor'.tr,
+                  subtitle: 'GPS, ritmo, splits e voz'.tr,
                   onTap: () => _open(const CardioScreen(), reloadStats: true),
                 ),
                 FeatureTile(
                   icon: Icons.auto_awesome_rounded,
                   gradient: AppTheme.berryGradient,
-                  title: 'Treinos prontos',
-                  subtitle: 'Musculação, corrida, spinning e bike',
+                  title: 'Treinos prontos'.tr,
+                  subtitle: 'Musculação, corrida, spinning e bike'.tr,
                   onTap: () => _open(const TemplatesScreen(), reloadStats: true),
                 ),
                 FeatureTile(
                   icon: Icons.map_rounded,
                   gradient: AppTheme.oceanGradient,
-                  title: 'Histórico',
-                  subtitle: 'Calendário, rotas e replay',
+                  title: 'Histórico'.tr,
+                  subtitle: 'Calendário, rotas e replay'.tr,
                   onTap: () => _open(const CardioHistoryScreen()),
                 ),
                 FeatureTile(
                   icon: Icons.insights_rounded,
                   gradient: AppTheme.goldGradient,
-                  title: 'Estatísticas',
-                  subtitle: 'Calorias, km e rankings',
+                  title: 'Estatísticas'.tr,
+                  subtitle: 'Calorias, km e rankings'.tr,
                   onTap: () => _open(const CalorieStatsScreen()),
                 ),
                 FeatureTile(
                   icon: Icons.monitor_weight_rounded,
                   gradient: AppTheme.nightGradient,
-                  title: 'Evolução',
-                  subtitle: 'Peso, gráfico e balança',
+                  title: 'Evolução'.tr,
+                  subtitle: 'Peso, gráfico e balança'.tr,
                   onTap: () => _open(const WeightScreen()),
                 ),
               ],
@@ -403,8 +404,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Assinatura',
-                              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
+                          Text('Assinatura'.tr,
+                              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
                           Text(_subscription!.summary, style: const TextStyle(color: Colors.white)),
                         ],
                       ),
@@ -414,27 +415,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 ),
               ),
             ],
-            const SectionHeader('Sua conta', gradient: AppTheme.oceanGradient),
+            SectionHeader('Sua conta'.tr, gradient: AppTheme.oceanGradient),
             VibrantTile(
               key: const Key('guide-tile'),
               icon: Icons.lightbulb_rounded,
               gradient: AppTheme.goldGradient,
-              title: 'Guia do app',
-              subtitle: 'Perdido? Veja o que cada coisa faz e como usar',
+              title: 'Guia do app'.tr,
+              subtitle: 'Perdido? Veja o que cada coisa faz e como usar'.tr,
               onTap: () => _open(const GuideScreen()),
             ),
             VibrantTile(
               icon: Icons.person_rounded,
               gradient: AppTheme.berryGradient,
-              title: 'Perfil físico',
-              subtitle: 'Peso, altura, idade e objetivo',
+              title: 'Perfil físico'.tr,
+              subtitle: 'Peso, altura, idade e objetivo'.tr,
               onTap: () => _open(const ProfileScreen(), reloadStats: true),
             ),
             VibrantTile(
               icon: Icons.cloud_sync_rounded,
               gradient: AppTheme.oceanGradient,
-              title: 'Sincronizar dados',
-              subtitle: _status.isEmpty ? 'Envia o que ficou salvo sem internet' : _status,
+              title: 'Sincronizar dados'.tr,
+              subtitle: _status.isEmpty ? 'Envia o que ficou salvo sem internet'.tr : _status,
               onTap: _sync,
             ),
             VibrantTile(
@@ -447,16 +448,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       child: Padding(padding: EdgeInsets.all(11), child: CircularProgressIndicator(strokeWidth: 2.4)),
                     )
                   : null,
-              title: 'Atualização do app',
-              subtitle: 'Versão instalada: $_versionLabel',
+              title: 'Atualização do app'.tr,
+              subtitle: 'Versão instalada: {v}'.trf({'v': _versionLabel}),
               onTap: _checkingUpdate ? null : _checkUpdate,
             ),
             VibrantTile(
               key: const Key('switch-account'),
               icon: Icons.swap_horiz_rounded,
               gradient: AppTheme.fireGradient,
-              title: 'Trocar de conta',
-              subtitle: 'Sair e entrar com outro e-mail (aluno, personal ou academia)',
+              title: 'Trocar de conta'.tr,
+              subtitle: 'Sair e entrar com outro e-mail (aluno, personal ou academia)'.tr,
               onTap: _switchAccount,
             ),
             if (kDebugMode && !_screenshotMode)
@@ -499,11 +500,11 @@ class _TodaySummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(Icons.today_rounded, color: Colors.white, size: 18),
-              SizedBox(width: 6),
-              Text('Hoje', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15)),
+              const Icon(Icons.today_rounded, color: Colors.white, size: 18),
+              const SizedBox(width: 6),
+              Text('Hoje'.tr, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15)),
             ],
           ),
           const SizedBox(height: 14),
@@ -528,7 +529,7 @@ class _TodaySummaryCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
-                    'Total percorrido: ${_decimal(totalKm)} km',
+                    'Total percorrido: {km} km'.trf({'km': _decimal(totalKm)}),
                     style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
                   ),
                 ),

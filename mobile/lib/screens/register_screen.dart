@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -85,7 +86,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       final msg = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
       if (mounted) {
         setState(() => _error = msg.contains('SocketException') || msg.contains('ClientException')
-            ? 'Sem conexão com a internet. Verifique e tente novamente.'
+            ? 'Sem conexão com a internet. Verifique e tente novamente.'.tr
             : msg);
       }
     } finally {
@@ -104,25 +105,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   String get _headline => switch (_profile) {
-        SignupProfile.aluno => 'Treine do seu jeito',
-        SignupProfile.instrutorAutonomo => 'Seus alunos na palma da mão',
-        SignupProfile.academia => 'Sua academia no controle',
+        SignupProfile.aluno => 'Treine do seu jeito'.tr,
+        SignupProfile.instrutorAutonomo => 'Seus alunos na palma da mão'.tr,
+        SignupProfile.academia => 'Sua academia no controle'.tr,
       };
 
   String get _pitch => switch (_profile) {
         SignupProfile.aluno =>
-          'Monte seus treinos ou escolha um pronto de musculação, corrida, spinning ou bike.',
+          'Monte seus treinos ou escolha um pronto de musculação, corrida, spinning ou bike.'.tr,
         SignupProfile.instrutorAutonomo =>
-          'Cadastre seus alunos, monte as fichas e acompanhe treinos, notas e recados de cada um.',
+          'Cadastre seus alunos, monte as fichas e acompanhe treinos, notas e recados de cada um.'.tr,
         SignupProfile.academia =>
-          'Cadastre instrutores e alunos e acompanhe desempenho, notas, reclamações e gráficos da academia.',
+          'Cadastre instrutores e alunos e acompanhe desempenho, notas, reclamações e gráficos da academia.'.tr,
       };
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Criar conta')),
+      appBar: AppBar(title: Text('Criar conta'.tr)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
@@ -132,15 +133,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Você é', style: TextStyle(color: scheme.onSurfaceVariant)),
+                  Text('Você é'.tr, style: TextStyle(color: scheme.onSurfaceVariant)),
                   const SizedBox(height: 8),
                   Row(
                     key: const Key('register-profile'),
                     children: [
                       for (final (profile, label, icon, gradient) in [
-                        (SignupProfile.aluno, 'Aluno', Icons.directions_run_rounded, AppTheme.fireGradient),
-                        (SignupProfile.instrutorAutonomo, 'Personal', Icons.sports_rounded, AppTheme.freshGradient),
-                        (SignupProfile.academia, 'Academia', Icons.store_rounded, AppTheme.brandGradient),
+                        (SignupProfile.aluno, 'Aluno'.tr, Icons.directions_run_rounded, AppTheme.fireGradient),
+                        (SignupProfile.instrutorAutonomo, 'Personal'.tr, Icons.sports_rounded, AppTheme.freshGradient),
+                        (SignupProfile.academia, 'Academia'.tr, Icons.store_rounded, AppTheme.brandGradient),
                       ])
                         Expanded(
                           child: Padding(
@@ -170,13 +171,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       controller: _academyName,
                       textCapitalization: TextCapitalization.words,
                       textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'Nome da academia',
-                        prefixIcon: Icon(Icons.store_mall_directory_outlined),
+                      decoration: InputDecoration(
+                        labelText: 'Nome da academia'.tr,
+                        prefixIcon: const Icon(Icons.store_mall_directory_outlined),
                       ),
                       validator: (v) =>
                           (_profile == SignupProfile.academia && (v == null || v.trim().length < 2))
-                              ? 'Informe o nome da academia'
+                              ? 'Informe o nome da academia'.tr
                               : null,
                     ),
                     const SizedBox(height: 14),
@@ -188,10 +189,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     textInputAction: TextInputAction.next,
                     autofillHints: const [AutofillHints.name],
                     decoration: InputDecoration(
-                      labelText: _profile == SignupProfile.academia ? 'Seu nome (responsável)' : 'Nome',
+                      labelText: _profile == SignupProfile.academia ? 'Seu nome (responsável)'.tr : 'Nome'.tr,
                       prefixIcon: const Icon(Icons.person_outline_rounded),
                     ),
-                    validator: (v) => (v == null || v.trim().length < 2) ? 'Informe seu nome' : null,
+                    validator: (v) => (v == null || v.trim().length < 2) ? 'Informe seu nome'.tr : null,
                   ),
                   const SizedBox(height: 14),
                   TextFormField(
@@ -201,12 +202,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     textInputAction: TextInputAction.next,
                     autocorrect: false,
                     autofillHints: const [AutofillHints.email],
-                    decoration: const InputDecoration(
-                      labelText: 'E-mail',
-                      prefixIcon: Icon(Icons.alternate_email_rounded),
+                    decoration: InputDecoration(
+                      labelText: 'E-mail'.tr,
+                      prefixIcon: const Icon(Icons.alternate_email_rounded),
                     ),
                     validator: (v) => (v == null || !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim()))
-                        ? 'Informe um e-mail válido'
+                        ? 'Informe um e-mail válido'.tr
                         : null,
                   ),
                   const SizedBox(height: 14),
@@ -217,15 +218,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     textInputAction: TextInputAction.next,
                     autofillHints: const [AutofillHints.newPassword],
                     decoration: InputDecoration(
-                      labelText: 'Senha (mínimo 6 caracteres)',
+                      labelText: 'Senha (mínimo 6 caracteres)'.tr,
                       prefixIcon: const Icon(Icons.lock_outline_rounded),
                       suffixIcon: IconButton(
-                        tooltip: _showPassword ? 'Ocultar senha' : 'Mostrar senha',
+                        tooltip: _showPassword ? 'Ocultar senha'.tr : 'Mostrar senha'.tr,
                         icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
                         onPressed: () => setState(() => _showPassword = !_showPassword),
                       ),
                     ),
-                    validator: (v) => (v == null || v.length < 6) ? 'Use pelo menos 6 caracteres' : null,
+                    validator: (v) => (v == null || v.length < 6) ? 'Use pelo menos 6 caracteres'.tr : null,
                   ),
                   const SizedBox(height: 14),
                   TextFormField(
@@ -234,11 +235,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: !_showPassword,
                     textInputAction: TextInputAction.done,
                     onFieldSubmitted: (_) => _loading ? null : _submit(),
-                    decoration: const InputDecoration(
-                      labelText: 'Confirme a senha',
-                      prefixIcon: Icon(Icons.lock_outline_rounded),
+                    decoration: InputDecoration(
+                      labelText: 'Confirme a senha'.tr,
+                      prefixIcon: const Icon(Icons.lock_outline_rounded),
                     ),
-                    validator: (v) => v != _password.text ? 'As senhas não conferem' : null,
+                    validator: (v) => v != _password.text ? 'As senhas não conferem'.tr : null,
                   ),
                   const SizedBox(height: 6),
                   CheckboxListTile(
@@ -247,7 +248,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     controlAffinity: ListTileControlAffinity.leading,
                     contentPadding: EdgeInsets.zero,
                     dense: true,
-                    title: const Text('Lembrar login e senha neste celular'),
+                    title: Text('Lembrar login e senha neste celular'.tr),
                   ),
                   if (_error != null) ...[
                     const SizedBox(height: 12),
@@ -267,13 +268,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     onPressed: _loading ? null : _submit,
                     loading: _loading,
                     icon: Icons.rocket_launch_rounded,
-                    label: 'Criar conta',
+                    label: 'Criar conta'.tr,
                   ),
                   const SizedBox(height: 8),
                   TextButton(
                     key: const Key('have-account'),
                     onPressed: _loading ? null : _goToLogin,
-                    child: const Text('Já tenho conta. Entrar'),
+                    child: Text('Já tenho conta. Entrar'.tr),
                   ),
                   const SizedBox(height: 8),
                   if (_profile == SignupProfile.aluno)
