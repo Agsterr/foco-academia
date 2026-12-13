@@ -103,7 +103,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       return;
     }
     setState(() {
-      _buying = event.startsWith('Pagamento em processamento'.tr);
+      _buying = event.startsWith('Pagamento em processamento');
       _message = event.tr;
     });
   }
@@ -137,7 +137,10 @@ class _PremiumScreenState extends State<PremiumScreen> {
   Widget build(BuildContext context) {
     final status = _status;
     // Conta que nunca assinou: o teste grátis é o da Play Store (cartão cadastrado agora, cobrança só depois).
-    final firstTime = status != null && status.reason == 'NONE' && status.expiresAt == null;
+    // Com a loja carregada, quem diz se há teste grátis é a oferta que a Play mandou.
+    final firstTime = _plans.isNotEmpty
+        ? _plans.any((p) => p.trial)
+        : status != null && status.reason == 'NONE' && status.expiresAt == null;
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.blocked ? 'Assine para continuar'.tr : 'Assinatura'.tr),
@@ -248,12 +251,12 @@ class _PremiumScreenState extends State<PremiumScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              firstTime && !plan.yearly
+                              plan.trial
                                   ? 'Começar 14 dias grátis'.tr
                                   : (plan.yearly ? 'Anual · {p}'.tr : 'Mensal · {p}'.tr).trf({'p': plan.price}),
                               style: const TextStyle(fontWeight: FontWeight.w700),
                             ),
-                            if (firstTime && !plan.yearly)
+                            if (plan.trial)
                               Text('depois {p} por mês'.trf({'p': plan.price}), style: const TextStyle(fontSize: 12))
                             else if (plan.yearly)
                               Text('o melhor preço por mês'.tr, style: const TextStyle(fontSize: 12)),
@@ -272,8 +275,10 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   ),
                 const SizedBox(height: 8),
                 Text(
-                  'Renova automaticamente pelo mesmo valor até você cancelar na Play Store. '
-                  'Teste de 14 dias grátis pela Play Store: cancele em Assinaturas na Play Store antes do fim para não pagar.'.tr,
+                  firstTime
+                      ? '${'Renova automaticamente pelo mesmo valor até você cancelar na Play Store.'.tr} '
+                          '${'Teste de 14 dias grátis pela Play Store: cancele em Assinaturas na Play Store antes do fim para não pagar.'.tr}'
+                      : 'Renova automaticamente pelo mesmo valor até você cancelar na Play Store.'.tr,
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white54, fontSize: 12),
                 ),
