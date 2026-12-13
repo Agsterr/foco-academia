@@ -1,3 +1,4 @@
+import '../../l10n/strings.dart';
 // Leitura de altura e peso digitados no perfil: aceita vírgula ou ponto, entende altura em metros
 // (1,60 vira 160 cm) e confere a faixa antes de enviar, com mensagem clara.
 
@@ -36,7 +37,7 @@ const double maxWeightKg = 500;
 BodyValue checkHeightCm(String text) {
   if (text.trim().isEmpty) return const BodyValue.empty();
   final raw = parseDecimal(text);
-  if (raw == null) return const BodyValue.invalid('Digite só números. Ex.: 170');
+  if (raw == null) return BodyValue.invalid('Digite só números. Ex.: 170'.tr);
   var cm = raw;
   var meters = false;
   if (raw >= 0.5 && raw < 3) {
@@ -44,7 +45,7 @@ BodyValue checkHeightCm(String text) {
     meters = true;
   }
   if (cm < minHeightCm || cm > maxHeightCm) {
-    return const BodyValue.invalid('Altura deve estar entre 50 e 250 cm. Ex.: 170');
+    return BodyValue.invalid('Altura deve estar entre 50 e 250 cm. Ex.: 170'.tr);
   }
   return BodyValue.ok(cm, convertedFromMeters: meters);
 }
@@ -53,9 +54,9 @@ BodyValue checkHeightCm(String text) {
 BodyValue checkWeightKg(String text) {
   if (text.trim().isEmpty) return const BodyValue.empty();
   final kg = parseDecimal(text);
-  if (kg == null) return const BodyValue.invalid('Digite só números. Ex.: 78,5');
+  if (kg == null) return BodyValue.invalid('Digite só números. Ex.: 78,5'.tr);
   if (kg < minWeightKg || kg > maxWeightKg) {
-    return const BodyValue.invalid('Peso deve estar entre 20 e 500 kg. Ex.: 78,5');
+    return BodyValue.invalid('Peso deve estar entre 20 e 500 kg. Ex.: 78,5'.tr);
   }
   return BodyValue.ok(kg);
 }

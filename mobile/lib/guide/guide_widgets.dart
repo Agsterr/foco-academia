@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -26,13 +27,13 @@ Future<void> showGuideTip(BuildContext context, GuideTip tip) {
                 const IconBadge(icon: Icons.lightbulb_rounded, gradient: AppTheme.goldGradient, size: 40, glow: false),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(content.title, style: Theme.of(ctx).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+                  child: Text(content.title.tr, style: Theme.of(ctx).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
                 ),
               ],
             ),
             if (content.intro.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text(content.intro, style: const TextStyle(color: AppTheme.muted, fontSize: 14)),
+              Text(content.intro.tr, style: const TextStyle(color: AppTheme.muted, fontSize: 14)),
             ],
             const SizedBox(height: 16),
             for (final (i, step) in content.steps.indexed)
@@ -54,7 +55,7 @@ Future<void> showGuideTip(BuildContext context, GuideTip tip) {
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(top: 6),
-                        child: Text('${i + 1}. ${step.text}', style: const TextStyle(fontSize: 14.5, height: 1.3)),
+                        child: Text('${i + 1}. ${step.text.tr}', style: const TextStyle(fontSize: 14.5, height: 1.3)),
                       ),
                     ),
                   ],
@@ -63,7 +64,7 @@ Future<void> showGuideTip(BuildContext context, GuideTip tip) {
             const SizedBox(height: 4),
             GradientButton(
               key: const Key('guide-tip-ok'),
-              label: 'Entendi',
+              label: 'Entendi'.tr,
               icon: Icons.check_rounded,
               onPressed: () => Navigator.pop(ctx),
             ),
@@ -96,7 +97,7 @@ class GuideHelpButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IconButton(
         key: Key('guide-help-${tip.name}'),
-        tooltip: 'Como usar esta tela',
+        tooltip: 'Como usar esta tela'.tr,
         icon: const Icon(Icons.help_outline_rounded),
         onPressed: () => showGuideTip(context, tip),
       );

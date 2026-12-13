@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../l10n/strings.dart';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -77,7 +78,7 @@ class PlayerLevel {
 
   double get progress => xpNeeded == 0 ? 1 : (xpInto / xpNeeded).clamp(0.0, 1.0);
 
-  static const titles = ['Iniciante', 'Persistente', 'Dedicado', 'Guerreiro', 'Atleta', 'Elite', 'Lenda'];
+  static List<String> get titles => ['Iniciante'.tr, 'Persistente'.tr, 'Dedicado'.tr, 'Guerreiro'.tr, 'Atleta'.tr, 'Elite'.tr, 'Lenda'.tr];
 
   /// Nível 1 → 2 pede 100 XP, 2 → 3 pede 150, e assim por diante (+50 a cada nível).
   static PlayerLevel fromXp(int xp) {
@@ -114,72 +115,72 @@ class HomeBadge {
 final homeBadges = <HomeBadge>[
   HomeBadge(
     id: 'first',
-    title: 'Primeiro passo',
-    description: 'Conclua seu primeiro treino em casa',
+    title: 'Primeiro passo'.tr,
+    description: 'Conclua seu primeiro treino em casa'.tr,
     icon: Icons.flag_rounded,
     color: AppTheme.green,
     earned: (s) => s.totalWorkouts >= 1,
   ),
   HomeBadge(
     id: 'five',
-    title: 'Pegando o ritmo',
-    description: 'Conclua 5 treinos',
+    title: 'Pegando o ritmo'.tr,
+    description: 'Conclua 5 treinos'.tr,
     icon: Icons.directions_run_rounded,
     color: AppTheme.cyan,
     earned: (s) => s.totalWorkouts >= 5,
   ),
   HomeBadge(
     id: 'twentyfive',
-    title: 'Hábito criado',
-    description: 'Conclua 25 treinos',
+    title: 'Hábito criado'.tr,
+    description: 'Conclua 25 treinos'.tr,
     icon: Icons.verified_rounded,
     color: AppTheme.violet,
     earned: (s) => s.totalWorkouts >= 25,
   ),
   HomeBadge(
     id: 'streak3',
-    title: 'Três dias seguidos',
-    description: 'Treine 3 dias em sequência',
+    title: 'Três dias seguidos'.tr,
+    description: 'Treine 3 dias em sequência'.tr,
     icon: Icons.local_fire_department_rounded,
     color: AppTheme.orange,
     earned: (s) => s.bestStreak >= 3,
   ),
   HomeBadge(
     id: 'streak7',
-    title: 'Semana perfeita',
-    description: 'Treine 7 dias em sequência',
+    title: 'Semana perfeita'.tr,
+    description: 'Treine 7 dias em sequência'.tr,
     icon: Icons.whatshot_rounded,
     color: AppTheme.red,
     earned: (s) => s.bestStreak >= 7,
   ),
   HomeBadge(
     id: 'kcal500',
-    title: 'Queimador',
-    description: 'Gaste 500 kcal no total',
+    title: 'Queimador'.tr,
+    description: 'Gaste 500 kcal no total'.tr,
     icon: Icons.bolt_rounded,
     color: AppTheme.amber,
     earned: (s) => s.totalKcal >= 500,
   ),
   HomeBadge(
     id: 'kcal2500',
-    title: 'Fornalha',
-    description: 'Gaste 2.500 kcal no total',
+    title: 'Fornalha'.tr,
+    description: 'Gaste 2.500 kcal no total'.tr,
     icon: Icons.fireplace_rounded,
     color: AppTheme.pink,
     earned: (s) => s.totalKcal >= 2500,
   ),
   HomeBadge(
     id: 'ex100',
-    title: 'Mil e uma repetições',
-    description: 'Faça 100 exercícios',
+    title: 'Mil e uma repetições'.tr,
+    description: 'Faça 100 exercícios'.tr,
     icon: Icons.fitness_center_rounded,
     color: AppTheme.blue,
     earned: (s) => s.totalExercises >= 100,
   ),
   HomeBadge(
     id: 'extreme',
-    title: 'Sem medo',
-    description: 'Conclua um treino de nível Extremo',
+    title: 'Sem medo'.tr,
+    description: 'Conclua um treino de nível Extremo'.tr,
     icon: Icons.military_tech_rounded,
     color: AppTheme.accent,
     earned: (s) => s.logs.any((l) => l.level == HomeLevel.extremo.name),

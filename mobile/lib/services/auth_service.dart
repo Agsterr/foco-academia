@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../l10n/strings.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -10,7 +11,7 @@ import '../data/services/app_update_service.dart';
 import 'online_auth_gate.dart';
 
 class SessionExpiredException implements Exception {
-  SessionExpiredException([this.message = 'Sessão expirada. Faça login novamente.']);
+  SessionExpiredException([String? message]) : message = message ?? 'Sessão expirada. Faça login novamente.'.tr;
   final String message;
 
   @override
@@ -136,7 +137,7 @@ class AuthService {
   Future<Map<String, dynamic>> previewInvite(String code) async {
     final response = await http.get(Uri.parse('$apiBase/api/auth/invites/${Uri.encodeComponent(code)}'));
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Convite não encontrado'));
+      throw Exception(_errorMessage(response, 'Convite não encontrado'.tr));
     }
     return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
   }
@@ -163,7 +164,7 @@ class AuthService {
       }),
     );
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Não foi possível aceitar o convite'));
+      throw Exception(_errorMessage(response, 'Não foi possível aceitar o convite'.tr));
     }
     final data = jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     await _startSession(data, data['academySlug'] as String? ?? '', email, password, remember);
@@ -384,7 +385,7 @@ class AuthService {
       }),
     );
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Não foi possível criar a conta'));
+      throw Exception(_errorMessage(response, 'Não foi possível criar a conta'.tr));
     }
     await _startSession(jsonDecode(response.body) as Map<String, dynamic>, '', email, password, remember);
   }
@@ -415,7 +416,7 @@ class AuthService {
       }),
     );
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Não foi possível criar a conta'));
+      throw Exception(_errorMessage(response, 'Não foi possível criar a conta'.tr));
     }
     await _startSession(jsonDecode(response.body) as Map<String, dynamic>, '', email, password, remember);
   }
@@ -458,7 +459,7 @@ class AuthService {
     );
     if (response.statusCode != 200) {
       final body = jsonDecode(response.body);
-      throw Exception(body['message'] ?? 'Erro no login');
+      throw Exception(body['message'] ?? 'Erro no login'.tr);
     }
     await _startSession(jsonDecode(response.body) as Map<String, dynamic>, slug, email, password, remember);
   }
@@ -467,7 +468,7 @@ class AuthService {
   /// Devolve false se a pessoa fechou a janela do Google sem escolher uma conta.
   Future<bool> loginWithGoogle({bool silent = false}) async {
     if (!googleEnabled && googleIdTokenProvider == _googleIdToken) {
-      throw Exception('Entrar com o Google não está disponível nesta versão do app.');
+      throw Exception('Entrar com o Google não está disponível nesta versão do app.'.tr);
     }
     final idToken = await googleIdTokenProvider(silent: silent);
     if (idToken == null || idToken.isEmpty) return false;
@@ -483,7 +484,7 @@ class AuthService {
       }),
     );
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Não foi possível entrar com o Google'));
+      throw Exception(_errorMessage(response, 'Não foi possível entrar com o Google'.tr));
     }
     final data = jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     // Sem senha para lembrar: esquece o login por e-mail e passa a renovar a sessão pelo Google.
@@ -517,7 +518,7 @@ class AuthService {
   /// Exclui a conta do aluno (apaga dados pessoais e anonimiza). Pede a senha para confirmar.
   /// Retorna null em caso de sucesso, ou a mensagem de erro.
   Future<String?> deleteAccount(String password) async {
-    if (token == null) return 'Sessão expirada. Entre novamente.';
+    if (token == null) return 'Sessão expirada. Entre novamente.'.tr;
     try {
       final request = http.Request('DELETE', Uri.parse('$apiBase/api/student/account'))
         ..headers.addAll(_headers())
@@ -527,9 +528,9 @@ class AuthService {
         await logout();
         return null;
       }
-      return _errorMessage(response, 'Não foi possível excluir a conta. Tente de novo.');
+      return _errorMessage(response, 'Não foi possível excluir a conta. Tente de novo.'.tr);
     } catch (_) {
-      return 'Sem conexão. Tente de novo.';
+      return 'Sem conexão. Tente de novo.'.tr;
     }
   }
 
@@ -569,7 +570,7 @@ class AuthService {
       final body = jsonDecode(response.body);
       if (body is Map) {
         final msg = (body['message'] as String?) ?? '';
-        if (msg.contains('Academia') ||
+        if (msg.contains('Academia'.tr) ||
             msg.contains('bloqueado') ||
             msg.contains('desativada')) {
           return false;
@@ -622,10 +623,10 @@ class AuthService {
       () => http.get(Uri.parse('$apiBase$path'), headers: _headers()),
     );
     if (response.statusCode == 402) {
-      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'));
+      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'.tr));
     }
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     return jsonDecode(response.body) as Map<String, dynamic>;
   }
@@ -635,14 +636,14 @@ class AuthService {
       () => http.get(Uri.parse('$apiBase$path'), headers: _headers()),
     );
     if (response.statusCode == 402) {
-      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'));
+      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'.tr));
     }
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     final decoded = jsonDecode(response.body);
     if (decoded is List) return decoded;
-    throw Exception('Resposta inválida');
+    throw Exception('Resposta inválida'.tr);
   }
 
   /// Retorna null em 404 (ex.: sem treino outdoor ativo).
@@ -652,10 +653,10 @@ class AuthService {
     );
     if (response.statusCode == 404) return null;
     if (response.statusCode == 402) {
-      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'));
+      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'.tr));
     }
     if (response.statusCode != 200) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     return jsonDecode(response.body) as Map<String, dynamic>;
   }
@@ -669,10 +670,10 @@ class AuthService {
       ),
     );
     if (response.statusCode == 402) {
-      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'));
+      throw PaymentRequiredException(_errorMessage(response, 'Assine o Foco Academia para continuar.'.tr));
     }
     if (response.statusCode != 200 && response.statusCode != 204) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     if (response.body.isEmpty) return {};
     return jsonDecode(response.body) as Map<String, dynamic>;
@@ -687,7 +688,7 @@ class AuthService {
       ),
     );
     if (response.statusCode != 200 && response.statusCode != 204) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
     if (response.body.isEmpty) return {};
     return jsonDecode(response.body) as Map<String, dynamic>;
@@ -697,7 +698,7 @@ class AuthService {
       () => http.delete(Uri.parse('$apiBase$path'), headers: _headers()),
     );
     if (!_isSuccess(response.statusCode)) {
-      throw Exception(_errorMessage(response, 'Erro ${response.statusCode}'));
+      throw Exception(_errorMessage(response, 'Erro {0}'.trf({'0': response.statusCode})));
     }
   }
 

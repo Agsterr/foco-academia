@@ -1,4 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/strings.dart';
 
 import 'cardio_service.dart';
 
@@ -41,5 +42,5 @@ class HealthSyncService {
   }
 
   String statusLabel() =>
-      _optIn ? 'Sincronização de saúde ativa' : 'Desativada';
+      _optIn ? 'Sincronização de saúde ativa' : 'Desativada'.tr;
 }

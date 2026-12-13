@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 import 'dart:io' show File, Platform;
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -34,7 +35,7 @@ class CardioFeedback {
   static bool _ttsReady = false;
 
   static String phaseSpeechLabel(String phase) =>
-      phase.toUpperCase() == 'RUN' ? 'Corrida' : 'Caminhada';
+      phase.toUpperCase() == 'RUN' ? 'Corrida' : 'Caminhada'.tr;
 
   static List<int> phaseVibrationPattern(String phase) =>
       phase.toUpperCase() == 'RUN' ? runVibrationPattern : walkVibrationPattern;
@@ -303,7 +304,7 @@ class CardioFeedback {
   }
 
   static Future<void> playFinish() async {
-    await _speak('Treino concluído');
+    await _speak('Treino concluído'.tr);
     await playBeeps(3);
     await _vibratePattern([0, 450, 400, 450]);
   }

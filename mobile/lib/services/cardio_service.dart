@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../l10n/strings.dart';
 
 import 'auth_service.dart';
 import 'cardio_workout_cache.dart';
@@ -42,7 +43,7 @@ class CardioWorkout {
     final intervals = parseIntervals(json['intervals'] ?? json['intervalsJson']);
     return CardioWorkout(
       id: json['id'] as String,
-      title: json['title'] as String? ?? 'Treino outdoor',
+      title: json['title'] as String? ?? 'Treino outdoor'.tr,
       type: json['type'] as String? ?? 'RUN',
       intervals: intervals,
       active: json['active'] as bool? ?? false,
@@ -56,7 +57,7 @@ class CardioWorkout {
     final intervals = parseIntervals(json['intervals']);
     return CardioWorkout(
       id: json['id'] as String,
-      title: json['title'] as String? ?? 'Treino outdoor',
+      title: json['title'] as String? ?? 'Treino outdoor'.tr,
       type: json['type'] as String? ?? 'INTERVAL',
       intervals: intervals,
       active: json['active'] as bool? ?? false,
@@ -170,22 +171,22 @@ String summarizeIntervals(List<CardioInterval> intervals) {
   final rounds = (intervals.length + 1) ~/ 2;
   final parts = <String>[];
   if (walkSec > 0) {
-    parts.add('${_formatMinutes(walkSec)} caminhada');
+    parts.add('{0} caminhada'.trf({'0': _formatMinutes(walkSec)}));
   }
   if (runSec > 0) {
-    parts.add('${_formatMinutes(runSec)} corrida');
+    parts.add('{0} corrida'.trf({'0': _formatMinutes(runSec)}));
   }
   if (parts.isEmpty) {
-    return '$rounds fases';
+    return '{0} fases'.trf({'0': rounds});
   }
   final cycle = parts.join(' + ');
   if (rounds <= 1) return cycle;
-  return '$cycle · $rounds rodadas';
+  return '{0} · {1} rodadas'.trf({'0': cycle, '1': rounds});
 }
 
 String _formatMinutes(int sec) {
   if (sec <= 0) return '0 min';
-  if (sec % 60 == 0) return '${sec ~/ 60} min';
+  if (sec % 60 == 0) return '{0} min'.trf({'0': sec ~/ 60});
   final m = sec ~/ 60;
   final s = sec % 60;
   if (m == 0) return '${s}s';

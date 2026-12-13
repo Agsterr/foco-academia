@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../services/auth_service.dart';
 import '../services/cardio_service.dart';
@@ -111,7 +112,7 @@ class _CardioHistoryScreenState extends State<CardioHistoryScreen> {
   Widget build(BuildContext context) {
     final monthSessions = _sessionsInFocusMonth;
     return Scaffold(
-      appBar: AppBar(title: const Text('Histórico outdoor')),
+      appBar: AppBar(title: Text('Histórico outdoor'.tr)),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
@@ -140,7 +141,7 @@ class _CardioHistoryScreenState extends State<CardioHistoryScreen> {
                         ],
                         if (_recs != null) ...[
                           Text(
-                            'Recomendações',
+                            'Recomendações'.tr,
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           const SizedBox(height: 6),
@@ -172,8 +173,8 @@ class _CardioHistoryScreenState extends State<CardioHistoryScreen> {
                         ],
                         Text(
                           _consistency != null
-                              ? 'Treinos · ${_consistency!.monthLabel}'
-                              : 'Treinos',
+                              ? 'Treinos · {0}'.trf({'0': _consistency!.monthLabel})
+                              : 'Treinos'.tr,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 8),
@@ -219,7 +220,7 @@ class _CardioHistoryScreenState extends State<CardioHistoryScreen> {
                                   ),
                                 ),
                                 title:
-                                    Text(s.workoutTitle ?? 'Treino outdoor'),
+                                    Text(s.workoutTitle ?? 'Treino outdoor'.tr),
                                 subtitle: Text(
                                   '$km km · ${s.caloriesKcal ?? '--'} kcal'
                                   '${s.gpsQualityLabel != null ? ' · GPS ${s.gpsQualityLabel}' : ''}\n'

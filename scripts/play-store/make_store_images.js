@@ -6,7 +6,34 @@ const path = require('path');
 const SHOTS = process.argv[2];
 const OUT = process.argv[3];
 const FONTS = process.argv[4];
+const LANG = process.argv[5] || 'pt'; // pt | en | es
 fs.mkdirSync(OUT, { recursive: true });
+
+const TEXTS = {
+  en: {
+    '01_inicio': ['Your workout of the day<br>in one tap', 'Calories, km and everything you need on the home screen'],
+    '11_treino_em_casa': ['Home workouts,<br>light to extreme', 'No equipment, with levels, XP and a weekly goal'],
+    '13_treino_em_casa_exercicio': ['See the exercise<br>and the right timing', 'Every move drawn, with timer and rest'],
+    '14_treino_em_casa_resumo': ['Calories, level<br>and achievements', 'Day streaks, XP and medals after every workout'],
+    '02_ficha': ['Your weekly plan<br>at your fingertips', 'Built by your instructor, with every day in color'],
+    '04_treinos_prontos': ['Ready-made workouts<br>for every level', 'Strength, running, spinning and bike'],
+    '05_painel_academia': ['Your gym<br>in numbers', 'Active students, ratings, messages and charts'],
+    '07_convite': ['Invite students<br>with a link', 'The account comes ready and stays on one device'],
+    tag: 'Workouts, running and progress for students. A full dashboard for gyms and personal trainers.',
+  },
+  es: {
+    '01_inicio': ['Tu entreno del día<br>en un toque', 'Calorías, km y todo lo que necesitas en la pantalla de inicio'],
+    '11_treino_em_casa': ['Entrenos en casa,<br>de suave a extremo', 'Sin equipamiento, con nivel, XP y meta semanal'],
+    '13_treino_em_casa_exercicio': ['Mira el ejercicio<br>y el tiempo justo', 'Cada movimiento dibujado, con cronómetro y descanso'],
+    '14_treino_em_casa_resumo': ['Calorías, nivel<br>y logros', 'Racha de días, XP y medallas en cada entreno'],
+    '02_ficha': ['Tu ficha semanal<br>siempre a mano', 'Armada por tu instructor, con cada día en color'],
+    '04_treinos_prontos': ['Entrenos listos<br>para cada nivel', 'Musculación, carrera, spinning y bici'],
+    '05_painel_academia': ['Tu gimnasio<br>en números', 'Alumnos activos, valoraciones, mensajes y gráficos'],
+    '07_convite': ['Invita alumnos<br>con un enlace', 'La cuenta viene lista y queda en un solo dispositivo'],
+    tag: 'Entrenos, carrera y progreso para alumnos. Panel completo para gimnasios y entrenadores personales.',
+  },
+};
+const T = TEXTS[LANG] || null;
 
 const slides = [
   ['01_inicio', 'Seu treino do dia<br>num toque', 'Calorias, km e tudo que você precisa na tela inicial', 'linear-gradient(160deg,#7C5CFF 0%,#C04DFF 50%,#FF4D9D 100%)'],
@@ -70,7 +97,7 @@ background:linear-gradient(120deg,#5B3DF5 0%,#C04DFF 45%,#FF4D9D 75%,#FF7A1A 100
 <div class="blob" style="width:300px;height:300px;bottom:-160px;left:-80px;opacity:.6"></div>
 <div class="logo"><svg viewBox="260 175 600 680"><defs><linearGradient id="n" gradientUnits="userSpaceOnUse" x1="300" y1="215" x2="760" y2="815"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FF4D9D"/></linearGradient></defs><g fill="url(#n)"><rect x="300" y="215" width="150" height="600" rx="75"/><rect x="300" y="215" width="440" height="150" rx="75"/><rect x="300" y="450" width="350" height="140" rx="70"/></g><circle cx="760" cy="740" r="62" fill="#B4F02B"/></svg></div>
 <div class="name">Foco Academia</div>
-<div class="tag">Treinos, corrida e evolução para alunos. Painel completo para academias e personais.</div>
+<div class="tag">${T ? T.tag : 'Treinos, corrida e evolução para alunos. Painel completo para academias e personais.'}</div>
 <div class="phone" style="left:580px;top:70px;transform:rotate(-6deg)"><div><img src="file://${left}"></div></div>
 <div class="phone" style="left:770px;top:40px;transform:rotate(5deg)"><div><img src="file://${right}"></div></div>
 </body></html>`;
@@ -79,7 +106,8 @@ background:linear-gradient(120deg,#5B3DF5 0%,#C04DFF 45%,#FF4D9D 75%,#FF7A1A 100
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  for (const [i, [name, title, sub, bg]] of slides.entries()) {
+  for (const [i, [name, ptTitle, ptSub, bg]] of slides.entries()) {
+    const [title, sub] = T ? T[name] : [ptTitle, ptSub];
     const html = path.join(OUT, `_slide.html`);
     fs.writeFileSync(html, slideHtml(path.join(SHOTS, `${name}.png`), title, sub, bg));
     await page.goto('file://' + html);

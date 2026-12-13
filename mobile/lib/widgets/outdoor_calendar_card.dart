@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../core/theme/app_theme.dart';
 
 import '../services/outdoor_consistency.dart';
@@ -65,7 +66,7 @@ class OutdoorCalendarCard extends StatelessWidget {
               Expanded(
                 child: _MiniStat(
                   value: '${summary.currentStreakDays}',
-                  label: 'sequência',
+                  label: 'sequência'.tr,
                   color: Colors.greenAccent,
                 ),
               ),

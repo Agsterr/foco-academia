@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../l10n/strings.dart';
 
 import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
@@ -441,8 +442,8 @@ class _RouteMapViewState extends State<RouteMapView> {
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              'Volta ${lap.lapNumber}'
-                              '${km >= 0.05 ? ' · ${km.toStringAsFixed(2)} km' : ''}',
+                              'Volta {0}'.trf({'0': lap.lapNumber}) +
+                              (km >= 0.05 ? ' · ${km.toStringAsFixed(2)} km' : ''),
                               style: const TextStyle(
                                 color: Colors.white70,
                                 fontSize: 11,

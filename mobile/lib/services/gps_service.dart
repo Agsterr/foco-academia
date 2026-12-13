@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
@@ -35,7 +36,7 @@ class GpsService {
         foregroundNotificationConfig: ForegroundNotificationConfig(
           notificationTitle: notificationTitle,
           notificationText: notificationText,
-          notificationChannelName: 'Treino outdoor',
+          notificationChannelName: 'Treino outdoor'.tr,
           enableWakeLock: true,
           setOngoing: true,
           notificationIcon:

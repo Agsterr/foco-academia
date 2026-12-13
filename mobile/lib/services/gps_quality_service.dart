@@ -1,4 +1,5 @@
 import 'filter_reason.dart';
+import '../l10n/strings.dart';
 import 'gps_tracking_engine.dart';
 
 class GpsQualityResult {
@@ -83,9 +84,9 @@ class GpsQualityService {
   }
 
   static String _label(double score) {
-    if (score >= 90) return 'Excelente';
+    if (score >= 90) return 'Excelente'.tr;
     if (score >= 75) return 'Boa';
-    if (score >= 55) return 'Razoável';
-    return 'Baixa precisão';
+    if (score >= 55) return 'Razoável'.tr;
+    return 'Baixa precisão'.tr;
   }
 }

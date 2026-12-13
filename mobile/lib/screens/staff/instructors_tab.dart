@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../services/staff_service.dart';
 import 'invite_sheet.dart';
@@ -28,13 +29,13 @@ class _InstructorsTabState extends State<InstructorsTab> {
           children: [
             ListTile(
               leading: const Icon(Icons.link_rounded),
-              title: const Text('Convidar por link (recomendado)'),
-              subtitle: const Text('O instrutor toca no link e cria a própria senha'),
+              title: Text('Convidar por link (recomendado)'.tr),
+              subtitle: Text('O instrutor toca no link e cria a própria senha'.tr),
               onTap: () => Navigator.pop(context, 'invite'),
             ),
             ListTile(
               leading: const Icon(Icons.person_add_alt_1_rounded),
-              title: const Text('Cadastrar com e-mail e senha'),
+              title: Text('Cadastrar com e-mail e senha'.tr),
               onTap: () => Navigator.pop(context, 'create'),
             ),
           ],
@@ -58,13 +59,13 @@ class _InstructorsTabState extends State<InstructorsTab> {
             const Divider(height: 1),
             ListTile(
               leading: const Icon(Icons.phonelink_erase_rounded),
-              title: const Text('Liberar aparelho'),
-              subtitle: const Text('Trocou de celular: libera para entrar no novo'),
+              title: Text('Liberar aparelho'.tr),
+              subtitle: Text('Trocou de celular: libera para entrar no novo'.tr),
               onTap: () => Navigator.pop(context, 'release'),
             ),
             ListTile(
               leading: Icon(i.active ? Icons.block_rounded : Icons.check_circle_outline_rounded),
-              title: Text(i.active ? 'Desativar instrutor' : 'Reativar instrutor'),
+              title: Text(i.active ? 'Desativar instrutor' : 'Reativar instrutor'.tr),
               onTap: () => Navigator.pop(context, 'active'),
             ),
           ],
@@ -75,7 +76,7 @@ class _InstructorsTabState extends State<InstructorsTab> {
     if (choice == 'release') {
       try {
         await widget.service.releaseDevices(i.id);
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Aparelho liberado.')));
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Aparelho liberado.'.tr)));
       } catch (e) {
         if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(friendlyError(e))));
       }
@@ -85,7 +86,7 @@ class _InstructorsTabState extends State<InstructorsTab> {
   Future<void> _create() async {
     final created = await showPersonForm(
       context,
-      title: 'Novo instrutor',
+      title: 'Novo instrutor'.tr,
       onSubmit: (name, email, password, _) =>
           widget.service.createInstructor(name: name, email: email, password: password),
     );
@@ -96,13 +97,13 @@ class _InstructorsTabState extends State<InstructorsTab> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(i.active ? 'Desativar ${i.name}?' : 'Reativar ${i.name}?'),
+        title: Text(i.active ? 'Desativar {0}?'.trf({'0': i.name}) : 'Reativar {0}?'.trf({'0': i.name})),
         content: Text(i.active
             ? 'Ele não consegue mais entrar. Os alunos dele continuam na academia; troque o instrutor deles na aba Alunos.'
-            : 'Ele volta a entrar no app.'),
+            : 'Ele volta a entrar no app.'.tr),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(i.active ? 'Desativar' : 'Reativar')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text('Cancelar'.tr)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(i.active ? 'Desativar' : 'Reativar'.tr)),
         ],
       ),
     );
@@ -123,20 +124,20 @@ class _InstructorsTabState extends State<InstructorsTab> {
         key: const Key('new-instructor'),
         onPressed: _add,
         icon: const Icon(Icons.person_add_alt_1_rounded),
-        label: const Text('Instrutor'),
+        label: Text('Instrutor'.tr),
       ),
       body: AsyncListView<InstructorStats>(
         key: _listKey,
         load: widget.service.instructors,
-        empty: 'Nenhum instrutor ainda. Toque em "Instrutor" para convidar.',
+        empty: 'Nenhum instrutor ainda. Toque em "Instrutor" para convidar.'.tr,
         itemBuilder: (context, i, _) => Card(
           child: ListTile(
             onTap: () => _actions(i),
             leading: PersonAvatar(name: i.name, dimmed: !i.active),
-            title: Text(i.active ? i.name : '${i.name} (desativado)'),
+            title: Text(i.active ? i.name : '{0} (desativado)'.trf({'0': i.name})),
             subtitle: Text(
-              '${i.students} alunos · ${i.sessions30d} treinos em 30 dias'
-              '${i.pendingSuggestions > 0 ? '\n${i.pendingSuggestions} recado(s) sem resposta' : ''}',
+              '{0} alunos · {1} treinos em 30 dias'.trf({'0': i.students, '1': i.sessions30d}) +
+              (i.pendingSuggestions > 0 ? '\n{0} recado(s) sem resposta'.trf({'0': i.pendingSuggestions}) : ''),
               style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
             ),
             isThreeLine: i.pendingSuggestions > 0,

@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -153,11 +154,11 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
     final mapPoints = _points
         .map((p) => RoutePointView(latitude: p.latitude, longitude: p.longitude))
         .toList();
-    final title = s.workoutTitle ?? 'Treino outdoor';
+    final title = s.workoutTitle ?? 'Treino outdoor'.tr;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Replay'),
+        title: Text('Replay'.tr),
         actions: [
           IconButton(
             icon: const Icon(Icons.ios_share),
@@ -183,15 +184,15 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                 );
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'gpx', child: Text('Exportar GPX')),
-              PopupMenuItem(value: 'tcx', child: Text('Exportar TCX')),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'gpx', child: Text('Exportar GPX'.tr)),
+              PopupMenuItem(value: 'tcx', child: Text('Exportar TCX'.tr)),
             ],
           ),
         ],
       ),
       body: _points.length < 2
-          ? const Center(child: Text('Sem pontos suficientes para replay'))
+          ? Center(child: Text('Sem pontos suficientes para replay'.tr))
           : Column(
               children: [
                 RouteMapView(
@@ -200,7 +201,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                   followUser: true,
                   liveLatitude: _current.latitude,
                   liveLongitude: _current.longitude,
-                  statusMessage: _playing ? 'Reproduzindo…' : 'Pausado',
+                  statusMessage: _playing ? 'Reproduzindo…' : 'Pausado'.tr,
                 ),
                 Expanded(
                   child: SingleChildScrollView(
@@ -216,13 +217,13 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          _m('Tempo', _fmt(_elapsedSec)),
+                          _m('Tempo'.tr, _fmt(_elapsedSec)),
                           _m(
-                            'Distância',
+                            'Distância'.tr,
                             '${(_distanceAcc / 1000).toStringAsFixed(2)} km',
                           ),
                           _m(
-                            'Velocidade',
+                            'Velocidade'.tr,
                             '${_instantSpeed.toStringAsFixed(1)} km/h',
                           ),
                         ],
@@ -232,11 +233,11 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           _m(
-                            'Pace',
+                            'Pace'.tr,
                             GpsTrackingEngine.formatPace(_instantPace),
                           ),
                           _m(
-                            'Altitude',
+                            'Altitude'.tr,
                             _current.altitudeMeters != null
                                 ? '${_current.altitudeMeters!.toStringAsFixed(0)} m'
                                 : '--',
@@ -254,7 +255,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          const Text('Velocidade'),
+                          Text('Velocidade'.tr),
                           Expanded(
                             child: Slider(
                               value: _speedFactor,
@@ -310,7 +311,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Risco ${r.overallRiskScore.round()}% · ${r.summary}',
+            'Risco {0}% · {1}'.trf({'0': r.overallRiskScore.round(), '1': r.summary}),
             style: TextStyle(
               color: r.suspiciousActivity
                   ? Colors.orangeAccent
@@ -320,7 +321,7 @@ class _RunReplayScreenState extends State<RunReplayScreen> {
           ),
           if (r.trendLabel != null)
             Text(
-              'Perfil: ${r.trendLabel}',
+              'Perfil: {0}'.trf({'0': r.trendLabel}),
               style: const TextStyle(fontSize: 12, color: Colors.white54),
             ),
           const SizedBox(height: 8),

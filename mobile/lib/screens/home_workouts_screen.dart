@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../guide/guide_service.dart';
 import '../guide/guide_widgets.dart';
 
@@ -59,21 +60,21 @@ class _HomeWorkoutsScreenState extends State<HomeWorkoutsScreen> {
     final bottom = MediaQuery.viewPaddingOf(context).bottom;
     final workouts = [for (final w in homeWorkouts) if (_filter == null || w.level == _filter) w];
     return Scaffold(
-      appBar: AppBar(title: const Text('Treino em casa'), actions: const [GuideHelpButton(GuideTip.homeWorkouts)]),
+      appBar: AppBar(title: Text('Treino em casa'.tr), actions: const [GuideHelpButton(GuideTip.homeWorkouts)]),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.fromLTRB(16, 4, 16, 24 + bottom),
           children: [
             _ProgressCard(stats: _stats),
-            const SectionHeader('Escolha a intensidade'),
+            SectionHeader('Escolha a intensidade'.tr),
             Wrap(
               runSpacing: 8,
               children: [
-                _LevelChip(label: 'Todos', color: AppTheme.brand, selected: _filter == null, onTap: () => setState(() => _filter = null)),
+                _LevelChip(label: 'Todos'.tr, color: AppTheme.brand, selected: _filter == null, onTap: () => setState(() => _filter = null)),
                 for (final l in HomeLevel.values)
                   _LevelChip(
                     key: Key('hw-filter-${l.name}'),
-                    label: l.label,
+                    label: l.label.tr,
                     color: l.color,
                     icon: l.icon,
                     selected: _filter == l,
@@ -84,7 +85,7 @@ class _HomeWorkoutsScreenState extends State<HomeWorkoutsScreen> {
             if (_filter != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8, left: 2),
-                child: Text(_filter!.blurb, style: const TextStyle(color: AppTheme.muted, fontSize: 13)),
+                child: Text(_filter!.blurb.tr, style: const TextStyle(color: AppTheme.muted, fontSize: 13)),
               ),
             const SizedBox(height: 12),
             for (final w in workouts)
@@ -92,7 +93,7 @@ class _HomeWorkoutsScreenState extends State<HomeWorkoutsScreen> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: _WorkoutCard(workout: w, kcal: w.estimateKcal(_weightKg), onTap: () => _open(w)),
               ),
-            const SectionHeader('Conquistas', gradient: AppTheme.goldGradient),
+            SectionHeader('Conquistas'.tr, gradient: AppTheme.goldGradient),
             _BadgesGrid(earned: _stats.earnedBadgeIds),
           ],
         ),
@@ -155,16 +156,16 @@ class _ProgressCard extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
-              Expanded(child: _Stat(icon: Icons.local_fire_department_rounded, value: '${stats.streak}', label: 'dias seguidos')),
-              Expanded(child: _Stat(icon: Icons.bolt_rounded, value: '${stats.totalKcal}', label: 'kcal no total')),
-              Expanded(child: _Stat(icon: Icons.fitness_center_rounded, value: '${stats.totalExercises}', label: 'exercícios')),
+              Expanded(child: _Stat(icon: Icons.local_fire_department_rounded, value: '${stats.streak}', label: 'dias seguidos'.tr)),
+              Expanded(child: _Stat(icon: Icons.bolt_rounded, value: '${stats.totalKcal}', label: 'kcal no total'.tr)),
+              Expanded(child: _Stat(icon: Icons.fitness_center_rounded, value: '${stats.totalExercises}', label: 'exercícios'.tr)),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
-                child: Text('Meta da semana: $week/${HomeWorkoutStats.weeklyGoal}',
+                child: Text('Meta da semana: {0}/{1}'.trf({'0': week, '1': HomeWorkoutStats.weeklyGoal}),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
@@ -211,7 +212,7 @@ class _ProgressCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text('Calorias dos últimos 7 dias', style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 11)),
+          Text('Calorias dos últimos 7 dias'.tr, style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 11)),
         ],
       ),
     );
@@ -324,20 +325,20 @@ class _WorkoutCard extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                         decoration: BoxDecoration(gradient: level.gradient, borderRadius: BorderRadius.circular(10)),
-                        child: Text(level.label.toUpperCase(),
+                        child: Text(level.label.tr.toUpperCase(),
                             style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1)),
                       ),
                       const SizedBox(height: 6),
-                      Text(workout.title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
-                      Text(workout.subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppTheme.muted, fontSize: 12)),
+                      Text(workout.title.tr, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                      Text(workout.subtitle.tr, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppTheme.muted, fontSize: 12)),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 12,
                         runSpacing: 2,
                         children: [
-                          _Meta(icon: Icons.timer_rounded, text: '${workout.minutes} min'),
-                          _Meta(icon: Icons.local_fire_department_rounded, text: '~$kcal kcal'),
-                          _Meta(icon: Icons.fitness_center_rounded, text: '${workout.steps.length} exerc.'),
+                          _Meta(icon: Icons.timer_rounded, text: '{0} min'.trf({'0': workout.minutes})),
+                          _Meta(icon: Icons.local_fire_department_rounded, text: '~{0} kcal'.trf({'0': kcal})),
+                          _Meta(icon: Icons.fitness_center_rounded, text: '{0} exerc.'.trf({'0': workout.steps.length})),
                         ],
                       ),
                     ],
@@ -448,7 +449,7 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
     return GuideTipOnOpen(
       tip: GuideTip.homeWorkoutDetail,
       child: Scaffold(
-      appBar: AppBar(title: Text(workout.title), actions: const [GuideHelpButton(GuideTip.homeWorkoutDetail)]),
+      appBar: AppBar(title: Text(workout.title.tr), actions: const [GuideHelpButton(GuideTip.homeWorkoutDetail)]),
       body: SafeArea(
         child: Column(
           children: [
@@ -466,7 +467,7 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
                             Icon(level.icon, color: Colors.white),
                             const SizedBox(width: 6),
                             Expanded(
-                              child: Text('Nível ${level.label} · ${workout.focus}',
+                              child: Text('${'Nível'.tr} ${level.label.tr} · ${workout.focus.tr}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
@@ -474,7 +475,7 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 6),
-                        Text(workout.subtitle, style: TextStyle(color: Colors.white.withValues(alpha: 0.9))),
+                        Text(workout.subtitle.tr, style: TextStyle(color: Colors.white.withValues(alpha: 0.9))),
                         const SizedBox(height: 16),
                         Row(
                           children: [
@@ -482,19 +483,18 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
                             Expanded(
                               child: _Stat(icon: Icons.local_fire_department_rounded, value: '~${workout.estimateKcal(weightKg)}', label: 'kcal'),
                             ),
-                            Expanded(child: _Stat(icon: Icons.fitness_center_rounded, value: '${workout.steps.length}', label: 'exercícios')),
+                            Expanded(child: _Stat(icon: Icons.fitness_center_rounded, value: '${workout.steps.length}', label: 'exercícios'.tr)),
                           ],
                         ),
                       ],
                     ),
                   ),
-                  const SectionHeader('Exercícios'),
+                  SectionHeader('Exercícios'.tr),
                   for (var i = 0; i < workout.steps.length; i++) _StepTile(index: i + 1, step: workout.steps[i], color: level.color),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Sem equipamento. Use um tapete ou um piso firme e pare se sentir dor. '
-                    'Calorias estimadas pelo seu peso e pela intensidade.',
-                    style: TextStyle(color: Colors.white38, fontSize: 11),
+                  Text(
+                    'Sem equipamento. Use um tapete ou um piso firme e pare se sentir dor. Calorias estimadas pelo seu peso e pela intensidade.'.tr,
+                    style: const TextStyle(color: Colors.white38, fontSize: 11),
                   ),
                 ],
               ),
@@ -503,7 +503,7 @@ class HomeWorkoutDetailScreen extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(16, 4, 16, 12 + (bottom > 0 ? 0 : 4)),
               child: GradientButton(
                 key: const Key('hw-start'),
-                label: 'Começar treino',
+                label: 'Começar treino'.tr,
                 icon: Icons.play_arrow_rounded,
                 gradient: level.gradient,
                 onPressed: () => _start(context),
@@ -543,8 +543,8 @@ class _StepTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$index. ${e.name}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                Text(e.muscle, style: TextStyle(color: e.color, fontSize: 12, fontWeight: FontWeight.w600)),
+                Text('$index. ${e.name.tr}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                Text(e.muscle.tr, style: TextStyle(color: e.color, fontSize: 12, fontWeight: FontWeight.w600)),
               ],
             ),
           ),
@@ -553,7 +553,7 @@ class _StepTile extends StatelessWidget {
             children: [
               Text('${step.workSeconds}s', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
               if (step.restSeconds > 0)
-                Text('+${step.restSeconds}s descanso', style: const TextStyle(color: AppTheme.muted, fontSize: 10)),
+                Text('+{0}s descanso'.trf({'0': step.restSeconds}), style: const TextStyle(color: AppTheme.muted, fontSize: 10)),
             ],
           ),
         ],

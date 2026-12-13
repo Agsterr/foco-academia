@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 
 import 'package:flutter/material.dart';
 import '../guide/guide_service.dart';
@@ -39,11 +40,11 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
   int _elapsed = 0;
   Timer? _timer;
 
-  static const _intensities = {
-    'LEVE': 'Leve',
-    'MODERADA': 'Moderada',
-    'PESADA': 'Pesada',
-    'MUITO_INTENSA': 'Muito intensa',
+  static Map<String, String> get _intensities => {
+    'LEVE': 'Leve'.tr,
+    'MODERADA': 'Moderada'.tr,
+    'PESADA': 'Pesada'.tr,
+    'MUITO_INTENSA': 'Muito intensa'.tr,
   };
 
   @override
@@ -107,7 +108,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
       setState(() => _loading = false);
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Não foi possível abrir o treino')),
+        SnackBar(content: Text('Não foi possível abrir o treino'.tr)),
       );
     }
   }
@@ -133,7 +134,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Não foi possível iniciar: ${errorText(e)}')),
+        SnackBar(content: Text('Não foi possível iniciar: {0}'.trf({'0': errorText(e)}))),
       );
     }
   }
@@ -159,7 +160,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erro ao marcar série: ${errorText(e)}')),
+        SnackBar(content: Text('Erro ao marcar série: {0}'.trf({'0': errorText(e)}))),
       );
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -194,7 +195,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Erro ao finalizar: ${errorText(e)}')),
+        SnackBar(content: Text('Erro ao finalizar: {0}'.trf({'0': errorText(e)}))),
       );
     }
   }
@@ -203,7 +204,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
   Widget build(BuildContext context) {
     if (_loading) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Treino')),
+        appBar: AppBar(title: Text('Treino'.tr)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -211,7 +212,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
     final celebration = _celebration;
     if (celebration != null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Treino concluído')),
+        appBar: AppBar(title: Text('Treino concluído'.tr)),
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -221,9 +222,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                 const Center(child: IconBadge(icon: Icons.emoji_events_rounded, gradient: AppTheme.goldGradient, size: 96)),
                 const SizedBox(height: 8),
                 const SizedBox(height: 12),
-                const Text(
-                  'Parabéns!',
-                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppTheme.lime),
+                Text(
+                  'Parabéns!'.tr,
+                  style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppTheme.lime),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -236,14 +237,14 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                   children: [
                     Expanded(
                       child: _MiniStat(
-                        'Tempo total',
+                        'Tempo total'.tr,
                         formatDuration(celebration.session.totalDurationSeconds),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: _MiniStat(
-                        'Dias na semana',
+                        'Dias na semana'.tr,
                         '${celebration.stats.daysCompletedThisWeek}/7',
                       ),
                     ),
@@ -254,14 +255,14 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                   children: [
                     Expanded(
                       child: _MiniStat(
-                        'Sequência',
-                        '${celebration.stats.currentStreak} dias',
+                        'Sequência'.tr,
+                        '{0} dias'.trf({'0': celebration.stats.currentStreak}),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: _MiniStat(
-                        'Treinos totais',
+                        'Treinos totais'.tr,
                         '${celebration.stats.totalWorkoutsCompleted}',
                       ),
                     ),
@@ -273,28 +274,28 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                     Expanded(
                       child: _MiniStat(
                         'Calorias*',
-                        '${celebration.session.caloriesKcal ?? 0} kcal',
+                        '{0} kcal'.trf({'0': celebration.session.caloriesKcal ?? 0}),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: _MiniStat(
-                        'Hoje',
-                        '${celebration.stats.caloriesToday} kcal',
+                        'Hoje'.tr,
+                        '{0} kcal'.trf({'0': celebration.stats.caloriesToday}),
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  '*Estimativa baseada em MET, peso e intensidade',
-                  style: TextStyle(color: Colors.white38, fontSize: 11),
+                Text(
+                  '*Estimativa baseada em MET, peso e intensidade'.tr,
+                  style: const TextStyle(color: Colors.white38, fontSize: 11),
                   textAlign: TextAlign.center,
                 ),
                 const Spacer(),
                 FilledButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Voltar à ficha semanal'),
+                  child: Text('Voltar à ficha semanal'.tr),
                 ),
                 SizedBox(height: 8 + MediaQuery.viewPaddingOf(context).bottom),
               ],
@@ -317,7 +318,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(day.muscleGroup?.isNotEmpty == true ? day.muscleGroup! : 'Treino'),
+        title: Text(day.muscleGroup?.isNotEmpty == true ? day.muscleGroup! : 'Treino'.tr),
         actions: const [GuideHelpButton(GuideTip.workoutDay)],
       ),
       body: SafeArea(
@@ -381,9 +382,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Progresso', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                      Text('Progresso'.tr, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
                       Text(
-                        '$doneSets/$totalSets séries · ${(progress * 100).round()}%',
+                        '{0}/{1} séries · {2}%'.trf({'0': doneSets, '1': totalSets, '2': (progress * 100).round()}),
                         style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
                       ),
                     ],
@@ -411,11 +412,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                   border: Border.all(color: AppTheme.amber.withValues(alpha: 0.6)),
                   color: AppTheme.amber.withValues(alpha: 0.12),
                 ),
-                child: const Text(
-                  'Este dia não tem exercícios cadastrados. '
-                  'Você pode finalizar o treino para liberar a ficha, '
-                  'ou peça ao instrutor para completar a ficha.',
-                  style: TextStyle(color: Colors.amberAccent, fontSize: 13),
+                child: Text(
+                  'Este dia não tem exercícios cadastrados. Você pode finalizar o treino para liberar a ficha, ou peça ao instrutor para completar a ficha.'.tr,
+                  style: const TextStyle(color: Colors.amberAccent, fontSize: 13),
                 ),
               ),
             ...day.exercises.asMap().entries.map((entry) {
@@ -473,9 +472,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                       spacing: 8,
                       runSpacing: 6,
                       children: [
-                        _InfoPill(icon: Icons.layers_rounded, text: '$sets séries', color: AppTheme.glowOf(gradient)),
+                        _InfoPill(icon: Icons.layers_rounded, text: '{0} séries'.trf({'0': sets}), color: AppTheme.glowOf(gradient)),
                         if (exercise.reps != null && exercise.reps!.isNotEmpty)
-                          _InfoPill(icon: Icons.repeat_rounded, text: '${exercise.reps} reps', color: AppTheme.cyan),
+                          _InfoPill(icon: Icons.repeat_rounded, text: '{0} reps'.trf({'0': exercise.reps}), color: AppTheme.cyan),
                         if (exercise.duration != null && exercise.duration!.isNotEmpty)
                           _InfoPill(icon: Icons.timer_rounded, text: exercise.duration!, color: AppTheme.amber),
                       ],
@@ -498,7 +497,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          'Variação: ${exercise.variationNotes}',
+                          'Variação: {0}'.trf({'0': exercise.variationNotes}),
                           style: const TextStyle(color: Color(0xFFC4B5FD), fontSize: 13),
                         ),
                       ),
@@ -511,9 +510,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                       ),
                     ],
                     const SizedBox(height: 12),
-                    const Text(
-                      'Marque cada série concluída:',
-                      style: TextStyle(color: Colors.white54, fontSize: 13),
+                    Text(
+                      'Marque cada série concluída:'.tr,
+                      style: const TextStyle(color: Colors.white54, fontSize: 13),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -549,14 +548,14 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                 loading: _saving,
                 icon: Icons.play_arrow_rounded,
                 gradient: AppTheme.fireGradient,
-                label: 'Iniciar treino',
+                label: 'Iniciar treino'.tr,
               )
             else if (!_showFinish)
               GradientButton(
                 onPressed: canFinish ? () => setState(() => _showFinish = true) : null,
                 icon: Icons.flag_rounded,
                 gradient: AppTheme.freshGradient,
-                label: hasExercises ? 'Finalizar treino' : 'Finalizar mesmo sem exercícios',
+                label: hasExercises ? 'Finalizar treino' : 'Finalizar mesmo sem exercícios'.tr,
               )
             else ...[
               Container(
@@ -569,9 +568,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text(
-                      'Como foi o treino?',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    Text(
+                      'Como foi o treino?'.tr,
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 10),
                     Wrap(
@@ -587,9 +586,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                       ],
                     ),
                     const SizedBox(height: 14),
-                    const Text(
-                      'Intensidade (estimativa de calorias)',
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                    Text(
+                      'Intensidade (estimativa de calorias)'.tr,
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -608,9 +607,9 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                     TextField(
                       controller: _commentCtrl,
                       maxLines: 2,
-                      decoration: const InputDecoration(
-                        hintText: 'Comentário opcional...',
-                        border: OutlineInputBorder(),
+                      decoration: InputDecoration(
+                        hintText: 'Comentário opcional...'.tr,
+                        border: const OutlineInputBorder(),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -619,7 +618,7 @@ class _WorkoutDayScreenState extends State<WorkoutDayScreen> {
                       icon: Icons.celebration_rounded,
                       onPressed: _saving ? null : _finish,
                       loading: _saving,
-                      label: 'Confirmar e celebrar',
+                      label: 'Confirmar e celebrar'.tr,
                     ),
                   ],
                 ),
@@ -674,7 +673,7 @@ class _SetChip extends StatelessWidget {
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    'Série $setNumber',
+                    'Série {0}'.trf({'0': setNumber}),
                     style: TextStyle(
                       fontSize: 13,
                       color: done ? const Color(0xFF052E1B) : Colors.white70,

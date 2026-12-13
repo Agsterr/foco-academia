@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -58,61 +59,61 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
   Widget build(BuildContext context) {
     final s = _stats;
     return Scaffold(
-      appBar: AppBar(title: const Text('Estatísticas')),
+      appBar: AppBar(title: Text('Estatísticas'.tr)),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : s == null
-              ? Center(child: Text(_error ?? 'Sem dados'))
+              ? Center(child: Text(_error ?? 'Sem dados'.tr))
               : RefreshIndicator(
                   onRefresh: _load,
                   child: ListView(
                     padding: scrollablePadding(context),
                     children: [
-                      const SectionHeader('Quilômetros', gradient: AppTheme.oceanGradient),
+                      SectionHeader('Quilômetros'.tr, gradient: AppTheme.oceanGradient),
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Expanded(child: _Tile('Total', '${s.totalKm.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
+                          Expanded(child: _Tile('Total'.tr, '${s.totalKm.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
                           const SizedBox(width: 8),
-                          Expanded(child: _Tile('Hoje', '${s.kmToday.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
+                          Expanded(child: _Tile('Hoje'.tr, '${s.kmToday.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Expanded(child: _Tile('7 dias', '${s.kmLast7Days.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
+                          Expanded(child: _Tile('7 dias'.tr, '${s.kmLast7Days.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
                           const SizedBox(width: 8),
-                          Expanded(child: _Tile('30 dias', '${s.kmLast30Days.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
+                          Expanded(child: _Tile('30 dias'.tr, '${s.kmLast30Days.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Expanded(child: _Tile('12 meses', '${s.kmLast12Months.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
+                          Expanded(child: _Tile('12 meses'.tr, '${s.kmLast12Months.toStringAsFixed(1)} km', icon: Icons.route_rounded)),
                           const SizedBox(width: 8),
-                          Expanded(child: _Tile('Corridas', '${s.cardioSessions}', gradient: AppTheme.freshGradient, icon: Icons.directions_run_rounded)),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      const SectionHeader('Calorias', gradient: AppTheme.fireGradient),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Expanded(child: _Tile('Hoje', '${s.caloriesToday} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
-                          const SizedBox(width: 8),
-                          Expanded(child: _Tile('7 dias', '${s.caloriesLast7Days} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Expanded(child: _Tile('30 dias', '${s.caloriesLast30Days} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
-                          const SizedBox(width: 8),
-                          Expanded(child: _Tile('12 meses', '${s.caloriesLast12Months} kcal', gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                          Expanded(child: _Tile('Corridas'.tr, '${s.cardioSessions}', gradient: AppTheme.freshGradient, icon: Icons.directions_run_rounded)),
                         ],
                       ),
                       const SizedBox(height: 16),
-                      const SectionHeader('Km por dia (7 dias)', gradient: AppTheme.oceanGradient),
+                      SectionHeader('Calorias'.tr, gradient: AppTheme.fireGradient),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(child: _Tile('Hoje'.tr, '{0} kcal'.trf({'0': s.caloriesToday}), gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                          const SizedBox(width: 8),
+                          Expanded(child: _Tile('7 dias'.tr, '{0} kcal'.trf({'0': s.caloriesLast7Days}), gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(child: _Tile('30 dias'.tr, '{0} kcal'.trf({'0': s.caloriesLast30Days}), gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                          const SizedBox(width: 8),
+                          Expanded(child: _Tile('12 meses'.tr, '{0} kcal'.trf({'0': s.caloriesLast12Months}), gradient: AppTheme.fireGradient, icon: Icons.local_fire_department_rounded)),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      SectionHeader('Km por dia (7 dias)'.tr, gradient: AppTheme.oceanGradient),
                       const SizedBox(height: 8),
                       ...s.weekly.map((b) {
                         final maxKm = s.weekly.map((e) => e.km).fold<double>(0, (a, v) => v > a ? v : a);
@@ -146,7 +147,7 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                         );
                       }),
                       const SizedBox(height: 16),
-                      const SectionHeader('Km por mês', gradient: AppTheme.brandGradient),
+                      SectionHeader('Km por mês'.tr, gradient: AppTheme.brandGradient),
                       const SizedBox(height: 8),
                       ...s.monthly.reversed.take(6).map((b) {
                         final maxKm = s.monthly.map((e) => e.km).fold<double>(0, (a, v) => v > a ? v : a);
@@ -180,12 +181,12 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                         );
                       }),
                       const SizedBox(height: 16),
-                      const SectionHeader('Histórico de distâncias', gradient: AppTheme.freshGradient),
+                      SectionHeader('Histórico de distâncias'.tr, gradient: AppTheme.freshGradient),
                       const SizedBox(height: 8),
                       if (s.recentDistances.isEmpty)
-                        const Text(
-                          'Nenhuma corrida/caminhada registrada ainda.',
-                          style: TextStyle(color: Colors.white54, fontSize: 13),
+                        Text(
+                          'Nenhuma corrida/caminhada registrada ainda.'.tr,
+                          style: const TextStyle(color: Colors.white54, fontSize: 13),
                         )
                       else
                         ...s.recentDistances.map(
@@ -224,7 +225,7 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                                     ),
                                     if (r.caloriesKcal != null)
                                       Text(
-                                        '${r.caloriesKcal} kcal',
+                                        '{0} kcal'.trf({'0': r.caloriesKcal}),
                                         style: const TextStyle(color: Colors.orangeAccent, fontSize: 12),
                                       ),
                                   ],
@@ -234,15 +235,15 @@ class _CalorieStatsScreenState extends State<CalorieStatsScreen> {
                           ),
                         ),
                       const SizedBox(height: 16),
-                      const SectionHeader('Ranking pessoal', gradient: AppTheme.goldGradient),
+                      SectionHeader('Ranking pessoal'.tr, gradient: AppTheme.goldGradient),
                       const SizedBox(height: 8),
-                      _Tile('Maior distância', '${s.maxDistanceKm.toStringAsFixed(2)} km', gradient: AppTheme.goldGradient, icon: Icons.route_rounded),
+                      _Tile('Maior distância'.tr, '${s.maxDistanceKm.toStringAsFixed(2)} km', gradient: AppTheme.goldGradient, icon: Icons.route_rounded),
                       const SizedBox(height: 8),
-                      _Tile('Maior gasto calórico', '${s.maxCaloriesSingleSession} kcal', gradient: AppTheme.goldGradient, icon: Icons.local_fire_department_rounded),
+                      _Tile('Maior gasto calórico'.tr, '{0} kcal'.trf({'0': s.maxCaloriesSingleSession}), gradient: AppTheme.goldGradient, icon: Icons.local_fire_department_rounded),
                       const SizedBox(height: 8),
-                      _Tile('Maior duração', '${s.maxDurationMinutes} min', gradient: AppTheme.goldGradient, icon: Icons.timer_rounded),
+                      _Tile('Maior duração'.tr, '{0} min'.trf({'0': s.maxDurationMinutes}), gradient: AppTheme.goldGradient, icon: Icons.timer_rounded),
                       const SizedBox(height: 8),
-                      _Tile('Sequência', '${s.currentStreakDays} dias', gradient: AppTheme.goldGradient, icon: Icons.bolt_rounded),
+                      _Tile('Sequência'.tr, '{0} dias'.trf({'0': s.currentStreakDays}), gradient: AppTheme.goldGradient, icon: Icons.bolt_rounded),
                       const SizedBox(height: 12),
                       Text(
                         s.estimateDisclaimer,

@@ -1,4 +1,5 @@
 import '../services/auth_service.dart';
+import '../l10n/strings.dart';
 
 const weekDayOrder = [
   'MONDAY',
@@ -10,32 +11,32 @@ const weekDayOrder = [
   'SUNDAY',
 ];
 
-const weekDayLabels = {
-  'MONDAY': 'Segunda',
-  'TUESDAY': 'Terça',
-  'WEDNESDAY': 'Quarta',
-  'THURSDAY': 'Quinta',
-  'FRIDAY': 'Sexta',
-  'SATURDAY': 'Sábado',
-  'SUNDAY': 'Domingo',
+Map<String, String> get weekDayLabels => {
+  'MONDAY': 'Segunda'.tr,
+  'TUESDAY': 'Terça'.tr,
+  'WEDNESDAY': 'Quarta'.tr,
+  'THURSDAY': 'Quinta'.tr,
+  'FRIDAY': 'Sexta'.tr,
+  'SATURDAY': 'Sábado'.tr,
+  'SUNDAY': 'Domingo'.tr,
 };
 
-const weekDayShort = {
-  'MONDAY': 'Seg',
-  'TUESDAY': 'Ter',
-  'WEDNESDAY': 'Qua',
-  'THURSDAY': 'Qui',
-  'FRIDAY': 'Sex',
-  'SATURDAY': 'Sáb',
-  'SUNDAY': 'Dom',
+Map<String, String> get weekDayShort => {
+  'MONDAY': 'Seg'.tr,
+  'TUESDAY': 'Ter'.tr,
+  'WEDNESDAY': 'Qua'.tr,
+  'THURSDAY': 'Qui'.tr,
+  'FRIDAY': 'Sex'.tr,
+  'SATURDAY': 'Sáb'.tr,
+  'SUNDAY': 'Dom'.tr,
 };
 
-const ratingLabels = {
-  'MUITO_BOM': 'Muito bom',
+Map<String, String> get ratingLabels => {
+  'MUITO_BOM': 'Muito bom'.tr,
   'BOM': 'Bom',
-  'FACIL': 'Fácil',
-  'RUIM': 'Ruim',
-  'MUITO_RUIM': 'Muito ruim',
+  'FACIL': 'Fácil'.tr,
+  'RUIM': 'Ruim'.tr,
+  'MUITO_RUIM': 'Muito ruim'.tr,
 };
 
 const ratingLevels = ['MUITO_BOM', 'BOM', 'FACIL', 'RUIM', 'MUITO_RUIM'];
@@ -210,7 +211,7 @@ class WorkoutProgram {
   /// Rótulo de origem mostrado na lista "Meus treinos".
   String get originLabel {
     if (!ownedByStudent) {
-      return instructorName == null ? 'Da academia' : 'Da academia · $instructorName';
+      return instructorName == null ? 'Da academia' : 'Da academia · {0}'.trf({'0': instructorName});
     }
     return templateKey == null ? 'Criado por você' : 'Treino pronto';
   }
@@ -338,7 +339,7 @@ class SessionComplete {
     return SessionComplete(
       session: WorkoutSession.fromJson(json['session'] as Map<String, dynamic>),
       stats: StudentStats.fromJson(json['stats'] as Map<String, dynamic>),
-      message: json['message'] as String? ?? 'Treino concluído!',
+      message: json['message'] as String? ?? 'Treino concluído!'.tr,
     );
   }
 }
@@ -381,15 +382,15 @@ class WorkoutTemplate {
       );
 }
 
-const templateModalities = {
-  'MUSCULACAO': 'Musculação',
-  'CORRIDA': 'Corrida',
+Map<String, String> get templateModalities => {
+  'MUSCULACAO': 'Musculação'.tr,
+  'CORRIDA': 'Corrida'.tr,
   'SPINNING': 'Spinning',
   'BIKE': 'Bike',
 };
 
-const templateLevels = {
-  'INICIANTE': 'Iniciante',
+Map<String, String> get templateLevels => {
+  'INICIANTE': 'Iniciante'.tr,
   'INTERMEDIARIO': 'Intermediário',
   'AVANCADO': 'Avançado',
 };
@@ -448,7 +449,7 @@ class WorkoutService {
           for (final (i, d) in days.indexed)
             {
               'weekDay': d.weekDay,
-              'muscleGroup': d.isRest ? 'Descanso' : (d.title.trim().isEmpty ? null : d.title.trim()),
+              'muscleGroup': d.isRest ? 'Descanso'.tr : (d.title.trim().isEmpty ? null : d.title.trim()),
               'restDay': d.isRest,
               'sortOrder': i + 1,
               'exercises': [

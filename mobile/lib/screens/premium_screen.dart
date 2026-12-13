@@ -103,7 +103,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
       return;
     }
     setState(() {
-      _buying = event.startsWith('Pagamento em processamento');
+      _buying = event.startsWith('Pagamento em processamento'.tr);
       _message = event.tr;
     });
   }
@@ -228,9 +228,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
                       border: Border.all(color: AppTheme.outline),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Text(
-                      'A assinatura é feita pela Play Store. Instale o Foco Academia pela Play Store '
-                      'para assinar — seus treinos continuam na mesma conta.',
+                    child: Text(
+                      'A assinatura é feita pela Play Store. Instale o Foco Academia pela Play Store para assinar — seus treinos continuam na mesma conta.'.tr,
                       textAlign: TextAlign.center,
                     ),
                   )
@@ -272,11 +271,11 @@ class _PremiumScreenState extends State<PremiumScreen> {
                     child: Text('Já assinei — restaurar compra'.tr),
                   ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'Renova automaticamente pelo mesmo valor até você cancelar na Play Store. '
-                  'Teste de 14 dias grátis pela Play Store: cancele em Assinaturas na Play Store antes do fim para não pagar.',
+                  'Teste de 14 dias grátis pela Play Store: cancele em Assinaturas na Play Store antes do fim para não pagar.'.tr,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white54, fontSize: 12),
+                  style: const TextStyle(color: Colors.white54, fontSize: 12),
                 ),
               ],
             ),

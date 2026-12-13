@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../services/staff_service.dart';
 import 'staff_home_screen.dart';
@@ -83,7 +84,7 @@ class _PersonFormState extends State<_PersonForm> {
               Text(widget.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),
               Text(
-                'Passe o e-mail e a senha para a pessoa entrar no app.',
+                'Passe o e-mail e a senha para a pessoa entrar no app.'.tr,
                 style: TextStyle(color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
@@ -91,7 +92,7 @@ class _PersonFormState extends State<_PersonForm> {
                 key: const Key('person-name'),
                 controller: _name,
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(labelText: 'Nome'),
+                decoration: InputDecoration(labelText: 'Nome'.tr),
                 validator: (v) => (v == null || v.trim().length < 2) ? 'Informe o nome' : null,
               ),
               const SizedBox(height: 12),
@@ -100,7 +101,7 @@ class _PersonFormState extends State<_PersonForm> {
                 controller: _email,
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
-                decoration: const InputDecoration(labelText: 'E-mail'),
+                decoration: InputDecoration(labelText: 'E-mail'.tr),
                 validator: (v) => (v == null || !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim()))
                     ? 'Informe um e-mail válido'
                     : null,
@@ -109,14 +110,14 @@ class _PersonFormState extends State<_PersonForm> {
               TextFormField(
                 key: const Key('person-password'),
                 controller: _password,
-                decoration: const InputDecoration(labelText: 'Senha inicial (mínimo 6)'),
+                decoration: InputDecoration(labelText: 'Senha inicial (mínimo 6)'.tr),
                 validator: (v) => (v == null || v.length < 6) ? 'Use pelo menos 6 caracteres' : null,
               ),
               if (widget.instructors.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: _instructorId,
-                  decoration: const InputDecoration(labelText: 'Instrutor responsável'),
+                  decoration: InputDecoration(labelText: 'Instrutor responsável'.tr),
                   items: [
                     for (final i in widget.instructors) DropdownMenuItem(value: i.id, child: Text(i.name)),
                   ],
@@ -133,7 +134,7 @@ class _PersonFormState extends State<_PersonForm> {
                 onPressed: _saving ? null : _save,
                 child: _saving
                     ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Text('Cadastrar'),
+                    : Text('Cadastrar'.tr),
               ),
             ],
           ),

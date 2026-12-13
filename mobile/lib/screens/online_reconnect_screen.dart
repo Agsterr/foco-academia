@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/strings.dart';
 
 import 'package:flutter/material.dart';
 
@@ -64,7 +65,7 @@ class _OnlineReconnectScreenState extends State<OnlineReconnectScreen> {
         if (!mounted) return;
         setState(() {
           _loading = false;
-          _error = 'Sem conexão com o servidor. Assim que a internet voltar, o app continua sozinho.';
+          _error = 'Sem conexão com o servidor. Assim que a internet voltar, o app continua sozinho.'.tr;
         });
         return;
       }
@@ -109,7 +110,7 @@ class _OnlineReconnectScreenState extends State<OnlineReconnectScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                _error == null ? 'Validando sua sessão...' : 'Aguardando internet',
+                _error == null ? 'Validando sua sessão...' : 'Aguardando internet'.tr,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
               ),
@@ -132,7 +133,7 @@ class _OnlineReconnectScreenState extends State<OnlineReconnectScreen> {
               const Spacer(),
               OutlinedButton(
                 onPressed: _loading ? null : _reconnect,
-                child: const Text('Tentar agora'),
+                child: Text('Tentar agora'.tr),
               ),
               const SizedBox(height: 12),
               TextButton(
@@ -142,7 +143,7 @@ class _OnlineReconnectScreenState extends State<OnlineReconnectScreen> {
                         await AuthService.instance.logout();
                         await _goToLogin();
                       },
-                child: const Text('Sair e entrar com outra conta'),
+                child: Text('Sair e entrar com outra conta'.tr),
               ),
             ],
           ),

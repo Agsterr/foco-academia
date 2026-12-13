@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../l10n/strings.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -41,7 +42,7 @@ class CardioWorkoutCache {
       if (intervals.isEmpty) return null;
       return CardioWorkout(
         id: json['id'] as String,
-        title: json['title'] as String? ?? 'Treino outdoor',
+        title: json['title'] as String? ?? 'Treino outdoor'.tr,
         type: json['type'] as String? ?? 'INTERVAL',
         intervals: intervals,
       );

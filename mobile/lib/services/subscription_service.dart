@@ -184,9 +184,9 @@ class SubscriptionService {
             _events.add(e.toString().replaceFirst('Exception: ', ''));
           }
         case PurchaseStatus.error:
-          _events.add(p.error?.message ?? 'Não foi possível concluir a compra.');
+          _events.add(p.error?.message ?? 'Não foi possível concluir a compra.'.tr);
         case PurchaseStatus.canceled:
-          _events.add('Compra cancelada.');
+          _events.add('Compra cancelada.'.tr);
       }
       if (finish && p.pendingCompletePurchase) {
         await store.complete(p);

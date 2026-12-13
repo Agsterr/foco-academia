@@ -1,4 +1,5 @@
 import 'premium_screen.dart';
+import '../l10n/strings.dart';
 import 'package:flutter/material.dart';
 import '../guide/guide_service.dart';
 import '../guide/guide_widgets.dart';
@@ -55,7 +56,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
         _stats = results[1] as StudentStats;
         _loading = false;
         if (_program == null) {
-          _error = 'Você ainda não tem um treino ativo. Monte o seu ou escolha um treino pronto.';
+          _error = 'Você ainda não tem um treino ativo. Monte o seu ou escolha um treino pronto.'.tr;
         }
       });
     } on SessionExpiredException {
@@ -103,12 +104,12 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Musculação'),
+        title: Text('Musculação'.tr),
         actions: [
           const GuideHelpButton(GuideTip.workouts),
           IconButton(
             key: const Key('open-my-programs'),
-            tooltip: 'Meus treinos',
+            tooltip: 'Meus treinos'.tr,
             onPressed: _loading ? null : _openMyPrograms,
             icon: const Icon(Icons.list_alt_rounded),
           ),
@@ -126,7 +127,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                 padding: EdgeInsets.fromLTRB(16, 16, 16, 24 + bottomInset),
                 children: [
                   Text(
-                    _program?.title ?? 'Minha ficha semanal',
+                    _program?.title ?? 'Minha ficha semanal'.tr,
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   if (_program?.description != null) ...[
@@ -144,7 +145,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                           child: _StatCard(
                             icon: Icons.calendar_month_rounded,
                             value: '${_stats!.daysCompletedThisWeek}',
-                            label: 'dias na semana',
+                            label: 'dias na semana'.tr,
                             gradient: AppTheme.oceanGradient,
                           ),
                         ),
@@ -153,7 +154,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                           child: _StatCard(
                             icon: Icons.local_fire_department_rounded,
                             value: '${_stats!.currentStreak}',
-                            label: 'sequência',
+                            label: 'sequência'.tr,
                             gradient: AppTheme.fireGradient,
                           ),
                         ),
@@ -162,7 +163,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                           child: _StatCard(
                             icon: Icons.emoji_events_rounded,
                             value: '${_stats!.totalWorkoutsCompleted}',
-                            label: 'treinos',
+                            label: 'treinos'.tr,
                             gradient: AppTheme.berryGradient,
                           ),
                         ),
@@ -193,7 +194,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                                   if (mounted) _load();
                                 },
                                 icon: Icons.workspace_premium_rounded,
-                                label: 'Assinar',
+                                label: 'Assinar'.tr,
                               ),
                             ] else if (_program == null) ...[
                               const SizedBox(height: 16),
@@ -205,13 +206,13 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                                   if (mounted) _load(silent: true);
                                 },
                                 icon: Icons.auto_awesome_rounded,
-                                label: 'Ver treinos prontos',
+                                label: 'Ver treinos prontos'.tr,
                               ),
                               const SizedBox(height: 10),
                               OutlinedButton.icon(
                                 onPressed: _openMyPrograms,
                                 icon: const Icon(Icons.edit_note_rounded),
-                                label: const Text('Montar meu treino'),
+                                label: Text('Montar meu treino'.tr),
                               ),
                             ],
                           ],
@@ -220,7 +221,7 @@ class _WorkoutsScreenState extends State<WorkoutsScreen> {
                     ),
                   ],
                   if (_program != null) ...[
-                    const SectionHeader('Sua semana', gradient: AppTheme.fireGradient),
+                    SectionHeader('Sua semana'.tr, gradient: AppTheme.fireGradient),
                     for (final (i, day) in _program!.orderedDays.indexed)
                       _DayCard(day: day, index: i, onTap: day.restDay ? null : () => _openDay(day)),
                   ],
@@ -258,9 +259,9 @@ class _DayCard extends StatelessWidget {
     final glow = AppTheme.glowOf(gradient);
 
     final (String? status, Color statusColor, IconData? statusIcon) = completed
-        ? ('Feito', AppTheme.green, Icons.check_circle_rounded)
+        ? ('Feito'.tr, AppTheme.green, Icons.check_circle_rounded)
         : inProgress
-            ? ('Em andamento', AppTheme.amber, Icons.play_circle_fill_rounded)
+            ? ('Em andamento'.tr, AppTheme.amber, Icons.play_circle_fill_rounded)
             : (null, AppTheme.muted, null);
 
     return Opacity(
@@ -307,15 +308,15 @@ class _DayCard extends StatelessWidget {
                       ),
                       Text(
                         isRest
-                            ? 'Descanso'
-                            : (day.muscleGroup?.isNotEmpty == true ? day.muscleGroup! : 'Treino'),
+                            ? 'Descanso'.tr
+                            : (day.muscleGroup?.isNotEmpty == true ? day.muscleGroup! : 'Treino'.tr),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
                       if (!isRest)
                         Text(
-                          day.exercises.isEmpty ? 'Sem exercícios' : '${day.exercises.length} exercícios',
+                          day.exercises.isEmpty ? 'Sem exercícios' : '{0} exercícios'.trf({'0': day.exercises.length}),
                           style: TextStyle(
                             color: day.exercises.isEmpty ? AppTheme.amber : AppTheme.muted,
                             fontSize: 13,

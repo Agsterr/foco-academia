@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import 'package:flutter/services.dart';
 import '../guide/guide_service.dart';
 import '../guide/guide_widgets.dart';
@@ -46,21 +47,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
   /// O perfil não carregou (sem internet, servidor fora): mostra "Tentar de novo" junto do aviso.
   bool _loadFailed = false;
 
-  static const _goals = {
-    'EMAGRECER': 'Emagrecer',
-    'GANHAR_MASSA': 'Ganhar massa',
-    'CONDICIONAMENTO': 'Condicionamento',
-    'CORRIDA': 'Corrida',
-    'ALONGAMENTO': 'Alongamento',
-    'MANUTENCAO': 'Manutenção',
+  static Map<String, String> get _goals => {
+    'EMAGRECER': 'Emagrecer'.tr,
+    'GANHAR_MASSA': 'Ganhar massa'.tr,
+    'CONDICIONAMENTO': 'Condicionamento'.tr,
+    'CORRIDA': 'Corrida'.tr,
+    'ALONGAMENTO': 'Alongamento'.tr,
+    'MANUTENCAO': 'Manutenção'.tr,
   };
 
-  static const _activities = {
-    'SEDENTARIO': 'Sedentário',
-    'LEVE': 'Leve',
-    'MODERADO': 'Moderado',
-    'INTENSO': 'Intenso',
-    'MUITO_INTENSO': 'Muito intenso',
+  static Map<String, String> get _activities => {
+    'SEDENTARIO': 'Sedentário'.tr,
+    'LEVE': 'Leve'.tr,
+    'MODERADO': 'Moderado'.tr,
+    'INTENSO': 'Intenso'.tr,
+    'MUITO_INTENSO': 'Muito intenso'.tr,
   };
 
   @override
@@ -138,7 +139,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _weightError = null;
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Peso da balança: ${formatKg(rounded)} kg. Toque em Salvar para guardar.')),
+      SnackBar(content: Text('Peso da balança: {0} kg. Toque em Salvar para guardar.'.trf({'0': formatKg(rounded)}))),
     );
   }
 
@@ -172,7 +173,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Perfil atualizado')),
+        SnackBar(content: Text('Perfil atualizado'.tr)),
       );
       Navigator.of(context).pop();
     } on SessionExpiredException {
@@ -198,24 +199,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
       barrierDismissible: false,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
-          title: const Text('Excluir conta?'),
+          title: Text('Excluir conta?'.tr),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Seus treinos, rotas de GPS, peso, perfil e assinatura neste app serão '
-                'apagados para sempre. Se você assina o Foco Academia, cancele também '
-                'na Google Play (Pagamentos e assinaturas).',
+              Text(
+                'Seus treinos, rotas de GPS, peso, perfil e assinatura neste app serão apagados para sempre. Se você assina o Foco Academia, cancele também na Google Play (Pagamentos e assinaturas).'.tr,
               ),
               const SizedBox(height: 16),
               TextField(
                 controller: passwordCtrl,
                 obscureText: true,
                 enabled: !busy,
-                decoration: const InputDecoration(
-                  labelText: 'Digite sua senha para confirmar',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: 'Digite sua senha para confirmar'.tr,
+                  border: const OutlineInputBorder(),
                 ),
               ),
               if (error != null) ...[
@@ -227,7 +226,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           actions: [
             TextButton(
               onPressed: busy ? null : () => Navigator.pop(ctx, false),
-              child: const Text('Cancelar'),
+              child: Text('Cancelar'.tr),
             ),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: Colors.redAccent),
@@ -235,7 +234,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ? null
                   : () async {
                       if (passwordCtrl.text.isEmpty) {
-                        setLocal(() => error = 'Digite sua senha');
+                        setLocal(() => error = 'Digite sua senha'.tr);
                         return;
                       }
                       setLocal(() {
@@ -252,7 +251,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         });
                       }
                     },
-              child: Text(busy ? 'Excluindo...' : 'Excluir conta'),
+              child: Text(busy ? 'Excluindo...' : 'Excluir conta'.tr),
             ),
           ],
         ),
@@ -281,9 +280,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       lastDate: today,
       // Para data de nascimento é mais rápido escolher o ano primeiro e depois o dia.
       initialDatePickerMode: DatePickerMode.year,
-      helpText: 'Data de nascimento',
-      cancelText: 'Cancelar',
-      confirmText: 'Escolher',
+      helpText: 'Data de nascimento'.tr,
+      cancelText: 'Cancelar'.tr,
+      confirmText: 'Escolher'.tr,
     );
     if (picked == null || !mounted) return;
     setState(() {
@@ -296,9 +295,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String get _heightHelper {
     final h = checkHeightCm(_heightCtrl.text);
     if (h.convertedFromMeters && h.value != null) {
-      return 'Entendi ${_heightCtrl.text.trim()} m como ${formatCm(h.value!)} cm.';
+      return 'Entendi {0} m como {1} cm.'.trf({'0': _heightCtrl.text.trim(), '1': formatCm(h.value!)});
     }
-    return 'Em centímetros. Ex.: 170 (se digitar 1,70, eu converto).';
+    return 'Em centímetros. Ex.: 170 (se digitar 1,70, eu converto).'.tr;
   }
 
   /// Aviso embaixo do campo de data: dia que não existe, futuro ou data pela metade ao salvar.
@@ -306,7 +305,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final check = checkBirthDate(_birthCtrl.text);
     if (check.error != null) return check.error;
     if (_birthIncomplete && !check.complete && _birthCtrl.text.trim().isNotEmpty) {
-      return 'Complete a data: dia, mês e ano. Ex.: 15/03/1988';
+      return 'Complete a data: dia, mês e ano. Ex.: 15/03/1988'.tr;
     }
     return null;
   }
@@ -352,23 +351,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Perfil físico'), actions: const [GuideHelpButton(GuideTip.profile)]),
+      appBar: AppBar(title: Text('Perfil físico'.tr), actions: const [GuideHelpButton(GuideTip.profile)]),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: scrollablePadding(context),
               children: [
-                const Text(
-                  'Usados na estimativa de calorias (MET). Sempre uma estimativa.',
-                  style: TextStyle(color: Colors.white54, fontSize: 13),
+                Text(
+                  'Usados na estimativa de calorias (MET). Sempre uma estimativa.'.tr,
+                  style: const TextStyle(color: Colors.white54, fontSize: 13),
                 ),
                 const SizedBox(height: 16),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Health Connect / Apple Health'),
-                  subtitle: const Text(
-                    'Opt-in para espelhar treinos outdoor no app de saúde do aparelho',
-                    style: TextStyle(fontSize: 12),
+                  subtitle: Text(
+                    'Opt-in para espelhar treinos outdoor no app de saúde do aparelho'.tr,
+                    style: const TextStyle(fontSize: 12),
                   ),
                   value: _healthOptIn,
                   onChanged: (v) async {
@@ -378,7 +377,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     } catch (_) {
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Não foi possível salvar essa opção. Tente de novo.')),
+                        SnackBar(content: Text('Não foi possível salvar essa opção. Tente de novo.'.tr)),
                       );
                     }
                   },
@@ -391,15 +390,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
                   onChanged: (_) => setState(() => _weightError = null),
                   decoration: InputDecoration(
-                    labelText: 'Peso (kg)',
-                    helperText: 'Em quilos. Ex.: 78,5. Ou toque no ícone para pegar da balança.',
+                    labelText: 'Peso (kg)'.tr,
+                    helperText: 'Em quilos. Ex.: 78,5. Ou toque no ícone para pegar da balança.'.tr,
                     helperMaxLines: 2,
                     errorText: _weightError,
                     errorMaxLines: 2,
                     border: const OutlineInputBorder(),
                     suffixIcon: IconButton(
                       key: const Key('weight-scale'),
-                      tooltip: 'Pegar o peso da balança Bluetooth',
+                      tooltip: 'Pegar o peso da balança Bluetooth'.tr,
                       icon: const Icon(Icons.bluetooth_searching_rounded),
                       onPressed: _readScale,
                     ),
@@ -413,7 +412,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
                   onChanged: (_) => setState(() => _heightError = null),
                   decoration: InputDecoration(
-                    labelText: 'Altura (cm)',
+                    labelText: 'Altura (cm)'.tr,
                     helperText: _heightHelper,
                     helperMaxLines: 2,
                     errorText: _heightError,
@@ -430,18 +429,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   inputFormatters: const [BrDateInputFormatter()],
                   onChanged: (_) => setState(() => _birthIncomplete = false),
                   decoration: InputDecoration(
-                    labelText: 'Data de nascimento',
+                    labelText: 'Data de nascimento'.tr,
                     // Rótulo sempre no alto: o formato DD/MM/AAAA fica visível dentro do campo desde o início.
                     floatingLabelBehavior: FloatingLabelBehavior.always,
                     hintText: 'DD/MM/AAAA',
-                    helperText: 'Ex.: 15/03/1988. Digite só os números ou toque no calendário.',
+                    helperText: 'Ex.: 15/03/1988. Digite só os números ou toque no calendário.'.tr,
                     helperMaxLines: 2,
                     errorText: _birthErrorText,
                     errorMaxLines: 2,
                     border: const OutlineInputBorder(),
                     suffixIcon: IconButton(
                       key: const Key('birth-calendar'),
-                      tooltip: 'Abrir calendário',
+                      tooltip: 'Abrir calendário'.tr,
                       icon: const Icon(Icons.calendar_month_rounded),
                       onPressed: _pickBirthDate,
                     ),
@@ -450,23 +449,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: _sex,
-                  decoration: const InputDecoration(
-                    labelText: 'Sexo',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: 'Sexo'.tr,
+                    border: const OutlineInputBorder(),
                   ),
-                  items: const [
-                    DropdownMenuItem(value: 'MASCULINO', child: Text('Masculino')),
-                    DropdownMenuItem(value: 'FEMININO', child: Text('Feminino')),
-                    DropdownMenuItem(value: 'NAO_INFORMADO', child: Text('Não informado')),
+                  items: [
+                    DropdownMenuItem(value: 'MASCULINO', child: Text('Masculino'.tr)),
+                    DropdownMenuItem(value: 'FEMININO', child: Text('Feminino'.tr)),
+                    DropdownMenuItem(value: 'NAO_INFORMADO', child: Text('Não informado'.tr)),
                   ],
                   onChanged: (v) => setState(() => _sex = v),
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: _activity,
-                  decoration: const InputDecoration(
-                    labelText: 'Nível de atividade',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: 'Nível de atividade'.tr,
+                    border: const OutlineInputBorder(),
                   ),
                   items: [
                     for (final e in _activities.entries)
@@ -477,9 +476,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: _goal,
-                  decoration: const InputDecoration(
-                    labelText: 'Objetivo',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: 'Objetivo'.tr,
+                    border: const OutlineInputBorder(),
                   ),
                   items: [
                     for (final e in _goals.entries)
@@ -514,7 +513,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             key: const Key('profile-retry'),
                             onPressed: _loading ? null : _load,
                             icon: const Icon(Icons.refresh_rounded),
-                            label: const Text('Tentar de novo'),
+                            label: Text('Tentar de novo'.tr),
                           ),
                         ],
                       ],
@@ -524,7 +523,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const SizedBox(height: 20),
                 FilledButton(
                   onPressed: _saving ? null : _save,
-                  child: Text(_saving ? 'Salvando...' : 'Salvar'),
+                  child: Text(_saving ? 'Salvando...' : 'Salvar'.tr),
                 ),
                 if (AuthService.instance.role == 'ALUNO') ...[
                   const SizedBox(height: 32),
@@ -533,15 +532,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   TextButton.icon(
                     onPressed: _confirmDeleteAccount,
                     icon: const Icon(Icons.delete_forever_rounded, color: Colors.redAccent),
-                    label: const Text(
-                      'Excluir minha conta',
-                      style: TextStyle(color: Colors.redAccent),
+                    label: Text(
+                      'Excluir minha conta'.tr,
+                      style: const TextStyle(color: Colors.redAccent),
                     ),
                   ),
-                  const Text(
-                    'Apaga seus treinos, rotas de GPS, peso e perfil. Não dá para desfazer.',
+                  Text(
+                    'Apaga seus treinos, rotas de GPS, peso e perfil. Não dá para desfazer.'.tr,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white38, fontSize: 12),
+                    style: const TextStyle(color: Colors.white38, fontSize: 12),
                   ),
                 ],
               ],

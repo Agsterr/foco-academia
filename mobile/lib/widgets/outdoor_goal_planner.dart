@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 import '../core/theme/app_theme.dart';
 
 import '../services/calorie_estimator.dart';
@@ -218,16 +219,16 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Seu objetivo hoje',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+            Text(
+              'Seu objetivo hoje'.tr,
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
             ),
             const SizedBox(height: 4),
             Text(
               widget.usingDefaultWeight
                   ? 'Peso não cadastrado — cálculos usam 70 kg. Atualize no perfil ou na balança.'
-                  : 'Cálculos com ${widget.weightKg.toStringAsFixed(1)} kg'
-                      '${widget.heightCm != null ? ' · ${widget.heightCm!.toStringAsFixed(0)} cm' : ''}',
+                  : 'Cálculos com {0} kg'.trf({'0': widget.weightKg.toStringAsFixed(1)}) +
+                      (widget.heightCm != null ? ' · ${widget.heightCm!.toStringAsFixed(0)} cm' : ''),
               style: TextStyle(
                 fontSize: 12,
                 color: widget.usingDefaultWeight
@@ -242,11 +243,11 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
               children: modes.map((mode) {
                 final selected = widget.goal.mode == mode;
                 final label = switch (mode) {
-                  OutdoorGoalMode.free => 'Livre',
+                  OutdoorGoalMode.free => 'Livre'.tr,
                   OutdoorGoalMode.coach => 'Coach',
                   OutdoorGoalMode.intervals => 'Intervalado',
-                  OutdoorGoalMode.distanceKm => 'Distância',
-                  OutdoorGoalMode.caloriesKcal => 'Calorias',
+                  OutdoorGoalMode.distanceKm => 'Distância'.tr,
+                  OutdoorGoalMode.caloriesKcal => 'Calorias'.tr,
                 };
                 return ChoiceChip(
                   label: Text(label),
@@ -303,7 +304,7 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
                   Expanded(
                     child: IntervalPhaseDurationField(
                       key: const Key('interval-walk-field'),
-                      label: 'Caminhada',
+                      label: 'Caminhada'.tr,
                       seconds: widget.goal.walkSec,
                       onChanged: (sec) {
                         widget.onChanged(_goalWithPhase(walkSec: sec));
@@ -315,7 +316,7 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
                   Expanded(
                     child: IntervalPhaseDurationField(
                       key: const Key('interval-run-field'),
-                      label: 'Corrida',
+                      label: 'Corrida'.tr,
                       seconds: widget.goal.runSec,
                       onChanged: (sec) {
                         widget.onChanged(_goalWithPhase(runSec: sec));
@@ -344,11 +345,11 @@ class _OutdoorGoalPlannerState extends State<OutdoorGoalPlanner> {
                       controller: _kmCtrl,
                       keyboardType:
                           const TextInputType.numberWithOptions(decimal: true),
-                      decoration: const InputDecoration(
-                        labelText: 'Distância',
+                      decoration: InputDecoration(
+                        labelText: 'Distância'.tr,
                         hintText: 'ex. 7.5',
                         suffixText: 'km',
-                        border: OutlineInputBorder(),
+                        border: const OutlineInputBorder(),
                         isDense: true,
                       ),
                       onChanged: _onIntervalKmChanged,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 import '../../guide/guide_service.dart';
 import '../../guide/guide_widgets.dart';
 import '../premium_screen.dart';
@@ -123,7 +124,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
                     children: [
                       Text(_error!, textAlign: TextAlign.center),
                       const SizedBox(height: 16),
-                      FilledButton(onPressed: _loadAccess, child: const Text('Tentar de novo')),
+                      FilledButton(onPressed: _loadAccess, child: Text('Tentar de novo'.tr)),
                     ],
                   ),
                 ),
@@ -134,15 +135,15 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
     final isInstructor = AuthService.instance.role == 'INSTRUTOR';
     final tabs = <_StaffTab>[
       if (access.manager)
-        _StaffTab('Painel', Icons.insights_rounded, DashboardTab(service: _service)),
+        _StaffTab('Painel'.tr, Icons.insights_rounded, DashboardTab(service: _service)),
       _StaffTab(
-        access.manager ? 'Alunos' : 'Meus alunos',
+        access.manager ? 'Alunos'.tr : 'Meus alunos'.tr,
         Icons.groups_rounded,
         StudentsTab(service: _service, manager: access.manager, personal: access.personal, canBuildPrograms: isInstructor),
       ),
       if (access.manager && !access.personal)
-        _StaffTab('Instrutores', Icons.badge_rounded, InstructorsTab(service: _service)),
-      _StaffTab('Retorno', Icons.forum_rounded, FeedbackTab(service: _service, manager: access.manager)),
+        _StaffTab('Instrutores'.tr, Icons.badge_rounded, InstructorsTab(service: _service)),
+      _StaffTab('Retorno'.tr, Icons.forum_rounded, FeedbackTab(service: _service, manager: access.manager)),
     ];
     final index = _tab.clamp(0, tabs.length - 1);
 
@@ -154,7 +155,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
             Text(tabs[index].label),
             if (access.academyName != null)
               Text(
-                access.personal ? 'Personal · ${access.academyName}' : access.academyName!,
+                access.personal ? 'Personal · {0}'.trf({'0': access.academyName}) : access.academyName!,
                 style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
           ],
@@ -179,7 +180,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> with WidgetsBindingOb
           key: const Key('staff-logout'),
           onPressed: _logout,
           icon: const Icon(Icons.logout, size: 20),
-          label: const Text('Sair'),
+          label: Text('Sair'.tr),
         ),
       );
 }
@@ -195,21 +196,21 @@ class _StaffTab {
 String friendlyError(Object e) {
   final msg = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
   if (msg.contains('SocketException') || msg.contains('ClientException') || msg.contains('Failed host lookup')) {
-    return 'Sem conexão com a internet. Verifique e tente novamente.';
+    return 'Sem conexão com a internet. Verifique e tente novamente.'.tr;
   }
   return msg;
 }
 
 /// "há 3 dias", "hoje", "nunca".
 String relativeDay(DateTime? at, {DateTime? now}) {
-  if (at == null) return 'nunca treinou';
+  if (at == null) return 'nunca treinou'.tr;
   final today = DateUtils.dateOnly(now ?? DateTime.now());
   final days = today.difference(DateUtils.dateOnly(at)).inDays;
   if (days <= 0) return 'hoje';
   if (days == 1) return 'ontem';
-  if (days < 30) return 'há $days dias';
+  if (days < 30) return 'há {0} dias'.trf({'0': days});
   final months = days ~/ 30;
-  return months == 1 ? 'há 1 mês' : 'há $months meses';
+  return months == 1 ? 'há 1 mês' : 'há {0} meses'.trf({'0': months});
 }
 
 /// Lista com carregamento, erro e "puxar para atualizar".
@@ -260,7 +261,7 @@ class AsyncListViewState<T> extends State<AsyncListView<T>> {
               const SizedBox(height: 60),
               Text(friendlyError(snap.error!), textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              Center(child: FilledButton(onPressed: reload, child: const Text('Tentar de novo'))),
+              Center(child: FilledButton(onPressed: reload, child: Text('Tentar de novo'.tr))),
             ],
           );
         }

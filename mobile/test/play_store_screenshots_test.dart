@@ -455,12 +455,12 @@ void main() {
     AuthService.instance.role = 'GESTOR';
     await _shot(tester, '05_painel_academia', const StaffHomeScreen());
     await _shot(tester, '06_alunos', const StaffHomeScreen(), interact: (t) async {
-      await t.tap(find.text('Alunos').last);
+      await t.tap(find.text('Alunos'.tr).last);
       await _settle(t);
     });
     AuthService.instance.role = 'INSTRUTOR';
     await _shot(tester, '07_convite', const StaffHomeScreen(), interact: (t) async {
-      await t.tap(find.text('Alunos').last);
+      await t.tap(find.text('Alunos'.tr).last);
       await _settle(t);
       await t.tap(find.byKey(const Key('new-student')));
       await _settle(t);
@@ -513,7 +513,7 @@ void main() {
       await _settle(t);
       await t.enterText(find.byKey(const Key('exercise-search')), 'Remada baixa');
       await t.pump();
-      await t.tap(find.byTooltip('Ver o movimento').first);
+      await t.tap(find.byTooltip('Ver o movimento'.tr).first);
       for (var i = 0; i < 4; i++) {
         await t.pump(const Duration(milliseconds: 250));
       }
@@ -540,7 +540,7 @@ void main() {
     await _shot(tester, '21_permissao_necessaria', startOutdoor, interact: (t) async {
       await t.tap(find.text('Iniciar'));
       await t.pump(const Duration(milliseconds: 400));
-      await t.tap(find.text('Agora não'));
+      await t.tap(find.text('Agora não'.tr));
       for (var i = 0; i < 3; i++) {
         await t.pump(const Duration(milliseconds: 400));
       }

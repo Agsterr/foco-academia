@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/ui/insets.dart';
 import '../services/ble_scale_service.dart';
@@ -82,7 +83,7 @@ class ScaleScanSheetState extends State<ScaleScanSheet> {
   Future<void> _selectDevice(BleScaleCandidate d) async {
     setState(() {
       _selectedId = d.remoteId;
-      _status = 'Aguardando peso de ${d.name}… Pise na balança.';
+      _status = 'Aguardando peso de {0}… Pise na balança.'.trf({'0': d.name});
       _error = null;
       _busy = true;
     });
@@ -168,7 +169,7 @@ class ScaleScanSheetState extends State<ScaleScanSheet> {
               const SizedBox(height: 8),
               OutlinedButton(
                 onPressed: _busy ? null : _start,
-                child: const Text('Tentar de novo'),
+                child: Text('Tentar de novo'.tr),
               ),
             ],
             const SizedBox(height: 12),
@@ -222,7 +223,7 @@ class ScaleScanSheetState extends State<ScaleScanSheet> {
                           title: Text(d.name),
                           subtitle: Text(
                             [
-                              'Sinal ${d.rssi} dBm',
+                              'Sinal {0} dBm'.trf({'0': d.rssi}),
                               if (d.hint != null) d.hint!,
                               if (d.liveWeightKg != null)
                                 '${d.liveWeightKg!.toStringAsFixed(1)} kg',
@@ -245,7 +246,7 @@ class ScaleScanSheetState extends State<ScaleScanSheet> {
                 BleScaleService.instance.stopScan();
                 Navigator.of(context).pop();
               },
-              child: const Text('Cancelar'),
+              child: Text('Cancelar'.tr),
             ),
           ],
         ),

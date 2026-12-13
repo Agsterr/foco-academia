@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import '../../l10n/strings.dart';
 
 /// Máscara de data brasileira (DD/MM/AAAA) para campos de texto.
 ///
@@ -110,10 +111,10 @@ BirthDateCheck checkBirthDate(String text, {DateTime? now}) {
   final year = int.parse(digits.substring(4, 8));
   final date = DateTime(year, month, day);
   if (date.year != year || date.month != month || date.day != day) {
-    return const BirthDateCheck.invalid('Esse dia não existe nesse mês. Confira a data.');
+    return BirthDateCheck.invalid('Esse dia não existe nesse mês. Confira a data.'.tr);
   }
-  if (year < 1900) return const BirthDateCheck.invalid('Ano inválido. Use a partir de 1900.');
+  if (year < 1900) return BirthDateCheck.invalid('Ano inválido. Use a partir de 1900.'.tr);
   final onlyDay = DateTime(today.year, today.month, today.day);
-  if (date.isAfter(onlyDay)) return const BirthDateCheck.invalid('A data não pode ser no futuro.');
+  if (date.isAfter(onlyDay)) return BirthDateCheck.invalid('A data não pode ser no futuro.'.tr);
   return BirthDateCheck.ok(date);
 }

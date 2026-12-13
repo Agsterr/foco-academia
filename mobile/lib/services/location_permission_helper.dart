@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+import '../l10n/strings.dart';
 
 import 'package:battery_plus/battery_plus.dart';
 import 'package:flutter/foundation.dart';
@@ -29,13 +30,13 @@ class EnergyThreatStatus {
 
   String? get shortWarning {
     if (powerSaverOn && batteryOptimized) {
-      return 'Economia + otimização ativas: com a tela apagada o GPS atrasa e a rota fica torta';
+      return 'Economia + otimização ativas: com a tela apagada o GPS atrasa e a rota fica torta'.tr;
     }
     if (powerSaverOn) {
-      return 'Economia ligada: com a tela apagada o GPS fica impreciso e a rota sai torta';
+      return 'Economia ligada: com a tela apagada o GPS fica impreciso e a rota sai torta'.tr;
     }
     if (batteryOptimized) {
-      return 'Otimização de bateria ativa — permita “sem restrições” para este app';
+      return 'Otimização de bateria ativa — permita “sem restrições” para este app'.tr;
     }
     return null;
   }
@@ -149,13 +150,13 @@ class LocationPermissionHelper {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Fechar'),
+            child: Text('Fechar'.tr),
           ),
           if (openSettings || openLocation)
             FilledButton(
               key: const Key('permission-blocked-settings'),
               onPressed: () => Navigator.pop(ctx, true),
-              child: Text(openLocation ? 'Ligar o GPS' : 'Abrir configurações'),
+              child: Text(openLocation ? 'Ligar o GPS' : 'Abrir configurações'.tr),
             ),
         ],
       ),
@@ -176,23 +177,19 @@ class LocationPermissionHelper {
       final ok = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Localização para o treino'),
-          content: const Text(
-            'O treino outdoor só funciona com a localização: é ela que mede '
-            'a rota, a distância e o ritmo. Sem essa permissão o treino '
-            'não começa.\n\n'
-            'Na próxima etapa o Android vai pedir a permissão: toque em '
-            '“Permitir”. Com a tela apagada, usamos a localização somente '
-            'enquanto o treino estiver ativo.',
+          title: Text('Localização para o treino'.tr),
+          content: Text(
+            'O treino outdoor só funciona com a localização: é ela que mede a rota, a distância e o ritmo. Sem essa permissão o treino não começa.\n\n'.tr +
+            'Na próxima etapa o Android vai pedir a permissão: toque em “Permitir”. Com a tela apagada, usamos a localização somente enquanto o treino estiver ativo.'.tr,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Agora não'),
+              child: Text('Agora não'.tr),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Continuar'),
+              child: Text('Continuar'.tr),
             ),
           ],
         ),
@@ -201,10 +198,8 @@ class LocationPermissionHelper {
         if (context.mounted) {
           await _explainBlocked(
             context,
-            title: 'O treino não começou',
-            message: 'Sem a permissão de localização não dá para gravar o '
-                'treino outdoor. Toque em iniciar de novo e permita a '
-                'localização quando o Android pedir.',
+            title: 'O treino não começou'.tr,
+            message: 'Sem a permissão de localização não dá para gravar o treino outdoor. Toque em iniciar de novo e permita a localização quando o Android pedir.'.tr,
           );
         }
         return false;
@@ -216,9 +211,9 @@ class LocationPermissionHelper {
       final notif = await Permission.notification.request();
       if (!notif.isGranted && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'Ative notificações para gravar o GPS com a tela apagada',
+              'Ative notificações para gravar o GPS com a tela apagada'.tr,
             ),
           ),
         );
@@ -235,7 +230,7 @@ class LocationPermissionHelper {
       final forever = permission == LocationPermission.deniedForever;
       await _explainBlocked(
         context,
-        title: 'O treino não começou',
+        title: 'O treino não começou'.tr,
         message: forever
             ? 'A localização está bloqueada para o app e o treino outdoor '
                 'não funciona sem ela. Abra as configurações, entre em '
@@ -258,20 +253,19 @@ class LocationPermissionHelper {
       final proceed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Localização em segundo plano'),
-          content: const Text(
-            'Para gravar a rota com a tela apagada ou o app minimizado, '
-            'permita o acesso à localização o tempo todo.\n\n'
-            'Usamos isso apenas durante o treino outdoor.',
+          title: Text('Localização em segundo plano'.tr),
+          content: Text(
+            'Para gravar a rota com a tela apagada ou o app minimizado, permita o acesso à localização o tempo todo.\n\n'.tr +
+            'Usamos isso apenas durante o treino outdoor.'.tr,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Continuar sem isso'),
+              child: Text('Continuar sem isso'.tr),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Permitir'),
+              child: Text('Permitir'.tr),
             ),
           ],
         ),
@@ -285,19 +279,18 @@ class LocationPermissionHelper {
             final open = await showDialog<bool>(
               context: context,
               builder: (ctx) => AlertDialog(
-                title: const Text('Abrir configurações'),
-                content: const Text(
-                  'Escolha "Permitir o tempo todo" (ou Always) nas '
-                  'configurações de localização deste aplicativo.',
+                title: Text('Abrir configurações'.tr),
+                content: Text(
+                  'Escolha "Permitir o tempo todo" (ou Always) nas configurações de localização deste aplicativo.'.tr,
                 ),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(ctx, false),
-                    child: const Text('Agora não'),
+                    child: Text('Agora não'.tr),
                   ),
                   FilledButton(
                     onPressed: () => Navigator.pop(ctx, true),
-                    child: const Text('Abrir configurações'),
+                    child: Text('Abrir configurações'.tr),
                   ),
                 ],
               ),
@@ -309,10 +302,9 @@ class LocationPermissionHelper {
         }
       } else if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'Sem localização em segundo plano, a precisão pode cair '
-              'com a tela apagada',
+              'Sem localização em segundo plano, a precisão pode cair com a tela apagada'.tr,
             ),
           ),
         );
@@ -324,9 +316,8 @@ class LocationPermissionHelper {
       if (!context.mounted) return false;
       await _explainBlocked(
         context,
-        title: 'GPS desligado',
-        message: 'O GPS do aparelho está desligado. Ligue a localização '
-            'e toque em iniciar de novo.',
+        title: 'GPS desligado'.tr,
+        message: 'O GPS do aparelho está desligado. Ligue a localização e toque em iniciar de novo.'.tr,
         openLocation: true,
       );
       return false;
@@ -354,24 +345,20 @@ class LocationPermissionHelper {
         context: context,
         barrierDismissible: false,
         builder: (ctx) => AlertDialog(
-          title: const Text('Economia de energia ligada'),
-          content: const Text(
-            'Com a Economia de energia ligada, o celular reduz o GPS '
-            'quando a tela apaga. O app continua gravando, mas os pontos '
-            'chegam atrasados ou imprecisos — e a rota no mapa fica torta '
-            'ou em zigue-zague.\n\n'
-            'Desligue a Economia só durante o treino. Toque em '
-            '“Desligar agora” para ir direto ao interruptor.\n\n'
-            'Ao finalizar, podemos te levar de volta para religar.',
+          title: Text('Economia de energia ligada'.tr),
+          content: Text(
+            'Com a Economia de energia ligada, o celular reduz o GPS quando a tela apaga. O app continua gravando, mas os pontos chegam atrasados ou imprecisos — e a rota no mapa fica torta ou em zigue-zague.\n\n'.tr +
+            'Desligue a Economia só durante o treino. Toque em “Desligar agora” para ir direto ao interruptor.\n\n'.tr +
+            'Ao finalizar, podemos te levar de volta para religar.'.tr,
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Continuar assim'),
+              child: Text('Continuar assim'.tr),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Desligar agora'),
+              child: Text('Desligar agora'.tr),
             ),
           ],
         ),
@@ -382,11 +369,11 @@ class LocationPermissionHelper {
         threats = await readEnergyThreats();
         if (threats.powerSaverOn && context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               content: Text(
-                'Economia ainda ligada — desligue o interruptor na tela que abriu',
+                'Economia ainda ligada — desligue o interruptor na tela que abriu'.tr,
               ),
-              duration: Duration(seconds: 4),
+              duration: const Duration(seconds: 4),
             ),
           );
         }
@@ -398,20 +385,18 @@ class LocationPermissionHelper {
       final allow = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('Sem restrições de bateria'),
-          content: const Text(
-            'Além da Economia, o Android pode restringir só este app.\n\n'
-            'Permita “Sem restrições” / “Não otimizar” para o Foco Academia '
-            'manter o GPS estável com a tela apagada.',
+          title: Text('Sem restrições de bateria'.tr),
+          content: Text(
+            ('Além da Economia, o Android pode restringir só este app.\n\n'.tr + 'Permita “Sem restrições” / “Não otimizar” para o Foco Academia manter o GPS estável com a tela apagada.'.tr),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Agora não'),
+              child: Text('Agora não'.tr),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Permitir'),
+              child: Text('Permitir'.tr),
             ),
           ],
         ),
@@ -443,21 +428,19 @@ class LocationPermissionHelper {
     final go = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Religar economia de energia?'),
-        content: const Text(
-          'O treino terminou. Quer voltar à tela da Economia de energia '
-          'para ligar de novo o interruptor?\n\n'
-          'O app não liga automaticamente (o Android não permite), '
-          'mas te leva direto ao botão.',
+        title: Text('Religar economia de energia?'.tr),
+        content: Text(
+          'O treino terminou. Quer voltar à tela da Economia de energia para ligar de novo o interruptor?\n\n'.tr +
+          'O app não liga automaticamente (o Android não permite), mas te leva direto ao botão.'.tr,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Deixar desligada'),
+            child: Text('Deixar desligada'.tr),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Religar agora'),
+            child: Text('Religar agora'.tr),
           ),
         ],
       ),

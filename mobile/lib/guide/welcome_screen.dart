@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/strings.dart';
 
 import '../core/theme/app_theme.dart';
 import '../core/ui/vibrant.dart';
@@ -47,23 +48,23 @@ class WelcomeScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Como você quer o seu treino de academia?',
+              Text('Como você quer o seu treino de academia?'.tr,
                   style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 12),
               VibrantTile(
                 key: const Key('welcome-gym-build'),
                 icon: Icons.edit_note_rounded,
                 gradient: AppTheme.fireGradient,
-                title: 'Montar a minha ficha',
-                subtitle: 'Você escolhe os exercícios e vê o movimento de cada um.',
+                title: 'Montar a minha ficha'.tr,
+                subtitle: 'Você escolhe os exercícios e vê o movimento de cada um.'.tr,
                 onTap: () => Navigator.pop(ctx, 1),
               ),
               VibrantTile(
                 key: const Key('welcome-gym-ready'),
                 icon: Icons.auto_awesome_rounded,
                 gradient: AppTheme.berryGradient,
-                title: 'Usar um treino pronto',
-                subtitle: 'Escolha o nível e comece, sem montar nada.',
+                title: 'Usar um treino pronto'.tr,
+                subtitle: 'Escolha o nível e comece, sem montar nada.'.tr,
                 onTap: () => Navigator.pop(ctx, 2),
               ),
             ],
@@ -86,7 +87,7 @@ class WelcomeScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('É só aguardar o convite', style: Theme.of(ctx).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              Text('É só aguardar o convite'.tr, style: Theme.of(ctx).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
               const Text(
                 'Peça ao seu instrutor o link de convite. Ao tocar nele, o app abre e você já entra com a ficha pronta. '
@@ -95,12 +96,12 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               GradientButton(
-                label: 'Enquanto isso, treinar em casa',
+                label: 'Enquanto isso, treinar em casa'.tr,
                 icon: Icons.home_rounded,
                 gradient: AppTheme.freshGradient,
                 onPressed: () => Navigator.pop(ctx, true),
               ),
-              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Entendi')),
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Entendi'.tr)),
             ],
           ),
         ),
@@ -137,14 +138,14 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
                     Text(
-                      name == null || name.isEmpty ? 'Bem-vindo!' : 'Bem-vindo, $name!',
+                      name == null || name.isEmpty ? 'Bem-vindo!' : 'Bem-vindo, {0}!'.trf({'0': name}),
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       linked
                           ? 'Seu instrutor ou sua academia já cuida da sua ficha. O que você quer fazer agora?'
-                          : 'Vamos começar pelo que importa. O que você quer treinar? Eu te levo direto e explico como usar.',
+                          : 'Vamos começar pelo que importa. O que você quer treinar? Eu te levo direto e explico como usar.'.tr,
                       style: const TextStyle(color: AppTheme.muted, fontSize: 15),
                     ),
                     const SizedBox(height: 20),
@@ -153,16 +154,16 @@ class WelcomeScreen extends StatelessWidget {
                         key: const Key('welcome-my-plan'),
                         icon: Icons.fitness_center_rounded,
                         gradient: AppTheme.fireGradient,
-                        title: 'Ver o meu treino de hoje',
-                        subtitle: 'A ficha que o seu instrutor montou',
+                        title: 'Ver o meu treino de hoje'.tr,
+                        subtitle: 'A ficha que o seu instrutor montou'.tr,
                         onTap: () => _go(context, const WorkoutsScreen()),
                       ),
                     VibrantTile(
                       key: const Key('welcome-home'),
                       icon: Icons.home_rounded,
                       gradient: AppTheme.freshGradient,
-                      title: 'Treino em casa',
-                      subtitle: 'Sem equipamento, com bonequinho mostrando como fazer',
+                      title: 'Treino em casa'.tr,
+                      subtitle: 'Sem equipamento, com bonequinho mostrando como fazer'.tr,
                       onTap: () => _go(context, const HomeWorkoutsScreen()),
                     ),
                     if (!linked) ...[
@@ -170,8 +171,8 @@ class WelcomeScreen extends StatelessWidget {
                         key: const Key('welcome-gym'),
                         icon: Icons.fitness_center_rounded,
                         gradient: AppTheme.fireGradient,
-                        title: 'Musculação na academia',
-                        subtitle: 'Monte a sua ficha ou use um treino pronto',
+                        title: 'Musculação na academia'.tr,
+                        subtitle: 'Monte a sua ficha ou use um treino pronto'.tr,
                         onTap: () => _gym(context),
                       ),
                     ],
@@ -179,8 +180,8 @@ class WelcomeScreen extends StatelessWidget {
                       key: const Key('welcome-outdoor'),
                       icon: Icons.directions_run_rounded,
                       gradient: AppTheme.oceanGradient,
-                      title: 'Correr ou pedalar ao ar livre',
-                      subtitle: 'GPS, ritmo, distância e aviso por voz',
+                      title: 'Correr ou pedalar ao ar livre'.tr,
+                      subtitle: 'GPS, ritmo, distância e aviso por voz'.tr,
                       onTap: () => _go(context, const CardioScreen()),
                     ),
                     if (!linked)
@@ -188,15 +189,15 @@ class WelcomeScreen extends StatelessWidget {
                         key: const Key('welcome-instructor'),
                         icon: Icons.person_rounded,
                         gradient: AppTheme.berryGradient,
-                        title: 'Meu instrutor vai passar o treino',
-                        subtitle: 'Veja como receber a ficha dele',
+                        title: 'Meu instrutor vai passar o treino'.tr,
+                        subtitle: 'Veja como receber a ficha dele'.tr,
                         onTap: () => _waitInstructor(context),
                       ),
                     const SizedBox(height: 8),
                     TextButton(
                       key: const Key('welcome-explore'),
                       onPressed: () => _go(context, const GuideScreen()),
-                      child: const Text('Só quero conhecer o app'),
+                      child: Text('Só quero conhecer o app'.tr),
                     ),
                   ],
                 ),

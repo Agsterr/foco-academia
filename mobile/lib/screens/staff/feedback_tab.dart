@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
 import '../../services/staff_service.dart';
 import 'dashboard_tab.dart';
@@ -28,9 +29,9 @@ class _FeedbackTabState extends State<FeedbackTab> {
             width: double.infinity,
             child: SegmentedButton<int>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: 0, label: Text('Recados'), icon: Icon(Icons.mark_chat_unread_rounded)),
-                ButtonSegment(value: 1, label: Text('Notas'), icon: Icon(Icons.star_rounded)),
+              segments: [
+                ButtonSegment(value: 0, label: Text('Recados'.tr), icon: const Icon(Icons.mark_chat_unread_rounded)),
+                ButtonSegment(value: 1, label: Text('Notas'.tr), icon: const Icon(Icons.star_rounded)),
               ],
               selected: {_view},
               onSelectionChanged: (v) => setState(() => _view = v.first),
@@ -74,7 +75,7 @@ class _SuggestionsListState extends State<_SuggestionsList> {
     try {
       await widget.service.respond(s.id, text, manager: widget.manager);
       _listKey.currentState?.reload();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Resposta enviada.')));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Resposta enviada.'.tr)));
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(friendlyError(e))));
     }
@@ -86,7 +87,7 @@ class _SuggestionsListState extends State<_SuggestionsList> {
     return AsyncListView<SuggestionEntry>(
       key: _listKey,
       load: () => widget.service.suggestions(manager: widget.manager),
-      empty: _onlyPending ? 'Nenhum recado esperando resposta.' : 'Nenhum recado ainda.',
+      empty: _onlyPending ? 'Nenhum recado esperando resposta.' : 'Nenhum recado ainda.'.tr,
       filter: (s) => !_onlyPending || s.pending,
       header: (context, all, _) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
@@ -94,12 +95,12 @@ class _SuggestionsListState extends State<_SuggestionsList> {
           spacing: 8,
           children: [
             ChoiceChip(
-              label: Text('Sem resposta (${all.where((s) => s.pending).length})'),
+              label: Text('Sem resposta ({0})'.trf({'0': all.where((s) => s.pending).length})),
               selected: _onlyPending,
               onSelected: (_) => setState(() => _onlyPending = true),
             ),
             ChoiceChip(
-              label: Text('Todos (${all.length})'),
+              label: Text('Todos ({0})'.trf({'0': all.length})),
               selected: !_onlyPending,
               onSelected: (_) => setState(() => _onlyPending = false),
             ),
@@ -140,11 +141,11 @@ class _SuggestionsListState extends State<_SuggestionsList> {
                   Text(s.message),
                   if (widget.manager && s.instructorName != null) ...[
                     const SizedBox(height: 6),
-                    Text('Instrutor: ${s.instructorName}', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
+                    Text('Instrutor: {0}'.trf({'0': s.instructorName}), style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
                   ],
                   const SizedBox(height: 8),
                   if (s.pending)
-                    Text('Toque para responder', style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w600))
+                    Text('Toque para responder'.tr, style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w600))
                   else
                     Container(
                       width: double.infinity,
@@ -153,7 +154,7 @@ class _SuggestionsListState extends State<_SuggestionsList> {
                         color: scheme.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text('Resposta: ${s.response}'),
+                      child: Text('Resposta: {0}'.trf({'0': s.response})),
                     ),
                 ],
               ),
@@ -202,17 +203,17 @@ class _ResponseDialogState extends State<_ResponseDialog> {
               autofocus: true,
               maxLines: 4,
               minLines: 2,
-              decoration: const InputDecoration(hintText: 'Sua resposta (o aluno vê no app)'),
+              decoration: InputDecoration(hintText: 'Sua resposta (o aluno vê no app)'.tr),
             ),
           ],
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text('Cancelar'.tr)),
         FilledButton(
           key: const Key('send-response'),
           onPressed: () => Navigator.pop(context, _controller.text.trim()),
-          child: const Text('Enviar'),
+          child: Text('Enviar'.tr),
         ),
       ],
     );
@@ -230,7 +231,7 @@ class _RatingsList extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return AsyncListView<RatingEntry>(
       load: () => service.ratings(manager: manager),
-      empty: 'Os alunos ainda não avaliaram treinos.',
+      empty: 'Os alunos ainda não avaliaram treinos.'.tr,
       header: (context, all, _) {
         if (all.isEmpty) return const SizedBox.shrink();
         final counts = <String, int>{};
@@ -251,7 +252,7 @@ class _RatingsList extends StatelessWidget {
                     Text(avg.toStringAsFixed(1).replaceAll('.', ','),
                         style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                     const SizedBox(width: 8),
-                    Text('média de ${all.length} avaliações', style: TextStyle(color: scheme.onSurfaceVariant)),
+                    Text('média de {0} avaliações'.trf({'0': all.length}), style: TextStyle(color: scheme.onSurfaceVariant)),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -273,7 +274,7 @@ class _RatingsList extends StatelessWidget {
             subtitle: Text(
               [
                 if (r.workout != null && r.workout!.isNotEmpty) r.workout!,
-                if (manager && r.instructorName != null) 'Instrutor: ${r.instructorName}',
+                if (manager && r.instructorName != null) 'Instrutor: {0}'.trf({'0': r.instructorName}),
                 if (r.at != null) relativeDay(r.at),
                 if (r.comment != null && r.comment!.isNotEmpty) '"${r.comment}"',
               ].join('\n'),
