@@ -2,6 +2,7 @@ import 'dart:async';
 import '../l10n/strings.dart';
 
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
 import 'auth_service.dart';
 
@@ -75,14 +76,40 @@ class SubscriptionStatus {
 
 /// Plano à venda, com o preço que a Play Store mostra no país do usuário.
 class StorePlan {
-  const StorePlan({required this.id, required this.title, required this.price, this.details});
+  const StorePlan({required this.id, required this.title, required this.price, this.trial = false, this.details});
 
   final String id;
   final String title;
+  /// Mensalidade cobrada depois de qualquer período grátis.
   final String price;
+
+  /// A compra começa com o teste grátis da Play Store.
+  final bool trial;
   final ProductDetails? details;
 
   bool get yearly => id.contains('anual');
+}
+
+/// A Play devolve uma entrada por plano e por oferta do mesmo produto. Fica uma por produto: a com
+/// teste grátis quando a conta ainda pode usar (a Play só envia ofertas elegíveis).
+List<StorePlan> onePlanPerProduct(Iterable<StorePlan> all) {
+  final byId = <String, StorePlan>{};
+  for (final plan in all) {
+    final current = byId[plan.id];
+    if (current == null || (plan.trial && !current.trial)) byId[plan.id] = plan;
+  }
+  return byId.values.toList()..sort((a, b) => a.yearly ? 1 : (b.yearly ? -1 : 0));
+}
+
+StorePlan _planFrom(ProductDetails p) {
+  var price = p.price;
+  var trial = false;
+  if (p is GooglePlayProductDetails && p.subscriptionIndex != null) {
+    final phases = p.productDetails.subscriptionOfferDetails![p.subscriptionIndex!].pricingPhases;
+    trial = phases.first.priceAmountMicros == 0;
+    price = phases.last.formattedPrice;
+  }
+  return StorePlan(id: p.id, title: p.title, price: price, trial: trial, details: p);
 }
 
 /// Loja de compras (Google Play). Interface para os testes não dependerem do plugin.
@@ -105,10 +132,7 @@ class PlayStoreGateway implements StoreGateway {
   @override
   Future<List<StorePlan>> plans(List<String> ids) async {
     final response = await _iap.queryProductDetails(ids.toSet());
-    return [
-      for (final p in response.productDetails)
-        StorePlan(id: p.id, title: p.title, price: p.price, details: p),
-    ]..sort((a, b) => a.yearly ? 1 : (b.yearly ? -1 : 0));
+    return onePlanPerProduct(response.productDetails.map(_planFrom));
   }
 
   @override

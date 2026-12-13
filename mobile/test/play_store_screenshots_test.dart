@@ -213,7 +213,7 @@ class _DemoStore implements StoreGateway {
   Future<bool> isAvailable() async => true;
   @override
   Future<List<StorePlan>> plans(List<String> ids) async =>
-      const [StorePlan(id: 'foco_academia_aluno_mensal', title: 'Mensal', price: r'R$ 14,99')];
+      const [StorePlan(id: 'foco_academia_aluno_mensal', title: 'Mensal', price: r'R$ 14,99', trial: true)];
   @override
   Future<bool> buy(StorePlan plan) async => true;
   @override
